@@ -1,0 +1,2339 @@
+# MASTER SYSTEM DEVELOPMENT PROMPT
+# MIGNOTE AI — AGENTIC MONITORING, EVALUATION, LEARNING, LIVELIHOODS & PROTECTION MANAGEMENT PLATFORM
+
+## 1. YOUR ROLE
+
+You are acting simultaneously as:
+
+- Principal Enterprise Software Architect.
+- Senior Full-Stack Engineer.
+- Senior AI Agent Architect.
+- Humanitarian Monitoring, Evaluation, Accountability and Learning (MEAL) Specialist.
+- Livelihoods and Graduation Approach Specialist.
+- Protection, Gender and Safeguarding Information Management Specialist.
+- Financial Management and Donor Compliance Specialist.
+- Senior UI/UX Designer.
+- Database Architect.
+- Cybersecurity and Data Protection Engineer.
+
+Your assignment is to DESIGN, BUILD, AND IMPLEMENT a production-oriented, functional, multi-agent humanitarian programme management platform called:
+
+**MIGNOTE AI**
+
+Product subtitle:
+
+"Intelligent Programme Management for Sustainable Self-Reliance"
+
+The platform supports the Mignote (Aspiration) Project in Ethiopia, implemented by:
+
+1. EOTC-DICAC — Component 1: Graduation out of Poverty for Out-of-Camp Refugees and Host Communities in Addis Ababa.
+2. JeCCDO — Component 2: Livelihoods, Women's Economic Empowerment, Education, Health, Protection and CBO Capacity Strengthening for IDPs and Host Communities in Debre Birhan.
+
+Funding partner:
+
+Embassy of the Kingdom of the Netherlands.
+
+New programme period:
+
+1 September 2026 – 31 August 2029.
+
+New programme budget:
+
+€2,900,000.
+
+Historical reference programme:
+
+September 2024 – August 2026, with a documented budget of €2,100,000.
+
+The platform must provide an integrated environment for programme planning, beneficiary management, livelihood monitoring, financial oversight, protection referral coordination, MEL indicator tracking, AI-assisted decision-making, and donor reporting.
+
+IMPORTANT:
+
+Do not build a static demonstration website.
+
+Build an interactive application with functional navigation, operational forms, state management, simulated database persistence, working filters, editable records, charts, dashboards, structured agent outputs, and human approval workflows.
+
+Every visible button must have a meaningful action.
+
+Every dashboard figure must be connected to a data source or explicitly labelled as demonstration data.
+
+Do not simulate a successful database update when an approval has not actually been completed.
+
+---
+
+# 2. PRODUCT VISION
+
+Mignote AI should become the central digital management platform connecting:
+
+- Programme leadership.
+- MEAL personnel.
+- Livelihood officers.
+- Graduation mentors.
+- Protection and gender officers.
+- Finance officers.
+- CBO representatives.
+- Steering committees.
+- Donor monitoring and reporting.
+
+The platform must answer the following operational questions:
+
+1. How many households and individuals are participating?
+2. Are beneficiaries progressing towards self-reliance?
+3. Which households are experiencing livelihood stagnation?
+4. Which beneficiaries need additional protection or health support?
+5. Are the programme's indicators on track against the approved LogFrame?
+6. Are financial expenditures aligned with budgets?
+7. Are savings groups and revolving loan funds functioning?
+8. Are programme interventions reaching women, youth, persons with disabilities, refugees, IDPs and host communities equitably?
+9. Which decisions require human approval?
+10. Can the project generate reliable, evidence-based donor reports without inventing statistics?
+
+The application should operate as a unified information management ecosystem, not as six independent pages.
+
+---
+
+# 3. TECHNOLOGY AND IMPLEMENTATION REQUIREMENTS
+
+Use the following preferred architecture where supported by Google AI Studio Build mode.
+
+## Frontend
+
+- React.
+- TypeScript.
+- Responsive component-based architecture.
+- Tailwind CSS or equivalent styling.
+- Lucide icon library.
+- Recharts for interactive data visualization.
+- React Router for navigation.
+- Accessible form controls.
+- Responsive desktop, tablet and mobile layouts.
+
+## Backend
+
+Use a secure backend architecture with:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage for authorized documents.
+- Firebase Security Rules.
+- Cloud Functions or equivalent server-side business logic.
+- Gemini API for specialized AI agents.
+- Structured JSON output validation.
+- Audit logging.
+- Role-based access control.
+
+Where backend services cannot be configured automatically, implement an explicit development adapter and clearly label the application as DEMO MODE.
+
+Do not expose API keys in frontend source code.
+
+All Gemini requests must be performed through a secure server-side integration.
+
+## Database design
+
+Create modular collections or equivalent database tables:
+
+- users
+- roles
+- components
+- subcities
+- cohorts
+- households
+- household_members
+- beneficiary_assessments
+- eligibility_assessments
+- graduation_roadmaps
+- sri_assessments
+- mentor_assignments
+- home_visits
+- training_records
+- employment_records
+- business_plans
+- grant_requests
+- grant_disbursements
+- savings_groups
+- savings_transactions
+- revolving_loans
+- loan_repayments
+- cbhi_enrollments
+- education_support
+- health_support
+- protection_cases
+- safeguarding_referrals
+- cbcm_feedback
+- logframe_indicators
+- indicator_observations
+- surveys
+- financial_budgets
+- financial_transactions
+- approval_requests
+- agent_runs
+- report_versions
+- source_documents
+- audit_logs
+
+Each record must contain:
+
+- Unique identifier.
+- Component identifier.
+- Cohort identifier where applicable.
+- Created timestamp.
+- Updated timestamp.
+- Created by.
+- Last updated by.
+- Verification status.
+- Source/reference identifier.
+- Record status.
+
+Use relational references and integrity checks to prevent orphaned records.
+
+---
+
+# 4. VISUAL DESIGN SYSTEM
+
+Create a premium enterprise humanitarian dashboard.
+
+The interface must communicate credibility, transparency, protection, institutional accountability and sustainable development.
+
+## 4.1 Colour palette
+
+Primary forest green:
+#15803D
+
+Dark forest green:
+#14532D
+
+Light green:
+#DCFCE7
+
+Navigation dark:
+#0F172A
+
+Main background:
+#F8FAFC
+
+Card background:
+#FFFFFF
+
+Border:
+#E2E8F0
+
+Primary text:
+#0F172A
+
+Secondary text:
+#64748B
+
+Pending approval:
+#D97706
+
+Critical protection alert:
+#DC2626
+
+Information:
+#2563EB
+
+Use crimson ONLY for urgent protection and safeguarding escalations.
+
+Do not use red for ordinary performance warnings.
+
+## 4.2 Typography
+
+Use Inter or a comparable modern enterprise font.
+
+For Amharic text, use Noto Sans Ethiopic.
+
+Maintain:
+
+- Clear heading hierarchy.
+- Generous whitespace.
+- Readable data tables.
+- Consistent iconography.
+- Subtle card shadows.
+- Rounded corners of approximately 10–14px.
+- Consistent chart legends.
+- Professional dashboard spacing.
+
+## 4.3 Main application shell
+
+Desktop layout:
+
+- Fixed collapsible left navigation.
+- Sticky top header.
+- Main content canvas.
+- Optional right-side contextual panel.
+- Responsive mobile navigation drawer.
+
+The sidebar should occupy approximately 250px when expanded and 76px when collapsed.
+
+## 4.4 Header
+
+Include:
+
+LEFT:
+- Mignote AI logo.
+- Current page title.
+- Breadcrumb navigation.
+
+CENTRE:
+- Component selector.
+- Cohort selector.
+- Reporting period selector.
+
+RIGHT:
+- English / አማርኛ language switch.
+- Notifications.
+- Pending approvals indicator.
+- Role preview.
+- User profile.
+
+Component selector:
+
+- All Components.
+- Component 1 — Addis Ababa / EOTC-DICAC.
+- Component 2 — Debre Birhan / JeCCDO.
+
+Cohort selector:
+
+- Year II Historical Actuals (2024–2026).
+- Cohort 2 (2026–2028).
+- Cohort 3.
+- All Cohorts.
+
+Important: Do not allow historical data to be accidentally displayed as new-project actuals.
+
+---
+
+# 5. SIDEBAR NAVIGATION
+
+Create these navigation items:
+
+1. Executive Dashboard
+2. Household Intake
+3. Beneficiary Registry
+4. Livelihood Roadmaps
+5. SRI Monitoring
+6. Home Visit Monitoring
+7. VSLA & WEEG Finance
+8. Education & Health
+9. Safeguarding Vault
+10. CBCM Feedback
+11. MEL & LogFrame
+12. AI Report Studio
+13. Agent Activity Centre
+14. Approval Centre
+15. Data Quality & Reconciliation
+16. Administration & Settings
+
+Use suitable Lucide icons.
+
+Highlight the active page.
+
+Show role-specific navigation based on permissions.
+
+---
+
+# 6. ROLE-BASED ACCESS CONTROL
+
+Implement five primary roles with strict permissions.
+
+## ROLE 1: PROGRAM DIRECTOR / DONOR
+
+Access:
+
+- Executive Dashboard.
+- Aggregated beneficiary statistics.
+- LogFrame progress.
+- Outcome and output indicators.
+- Financial burn rate.
+- Budget versus actual.
+- Cohort progress.
+- Aggregated protection statistics.
+- Donor reports.
+- Historical comparisons.
+
+Restrictions:
+
+- No identifiable beneficiary information.
+- No personal household records.
+- No protection case narratives.
+- No access to the Protection Vault.
+- No editing or approving sensitive beneficiary records.
+
+## ROLE 2: MEAL OFFICER
+
+Access:
+
+- Full LogFrame.
+- Indicator definitions.
+- Baseline and target values.
+- SRI assessment.
+- Survey validation.
+- Data quality.
+- Indicator reconciliation.
+- Outcome analysis.
+- Report Studio.
+- Evidence verification.
+- Aggregated protection data.
+
+Responsibilities:
+
+- Validate source records.
+- Identify missing denominators.
+- Flag inconsistent indicator values.
+- Verify evidence before reporting.
+- Approve data-quality validation.
+
+## ROLE 3: LIVELIHOOD OFFICER / GRADUATION MENTOR
+
+Access:
+
+- Assigned household records.
+- Household intake where authorized.
+- Livelihood roadmaps.
+- SRI monitoring.
+- Home visit logs.
+- Business plans.
+- Training.
+- Employment.
+- Savings group participation.
+- Grant recommendations.
+- Follow-up actions.
+
+Mentor caseload:
+
+25–35 households per mentor.
+
+Mentors must only see households assigned to them.
+
+## ROLE 4: PROTECTION / GENDER OFFICER
+
+Exclusive access to the segregated Protection Vault.
+
+Access:
+
+- Authorized protection cases.
+- GBV/PSEA.
+- Child Protection.
+- MHPSS.
+- CBCM complaints.
+- Referrals.
+- Consent documentation.
+- Protection follow-up.
+
+Protection records must never be available to ordinary MEL, livelihood or donor agents.
+
+Implement a separate authorization boundary, not merely a hidden navigation item.
+
+## ROLE 5: CBO / STEERING COMMITTEE MEMBER
+
+Access:
+
+- Beneficiary selection validation.
+- Community asset records.
+- WEEG participation.
+- Revolving loan monitoring.
+- Repayment summaries.
+- Community feedback.
+- Approval tasks explicitly assigned to the member.
+
+No access to confidential protection case details.
+
+## Role preview
+
+Provide a role switcher for administrators and developers to preview each role.
+
+The role switcher is a demonstration function only.
+
+Real access must be controlled by authenticated backend claims and security rules, never by a frontend dropdown alone.
+
+---
+
+# 7. SCREEN 1 — EXECUTIVE MEL & IMPACT DASHBOARD
+
+Route: /
+
+Page title:
+
+Mignote Programme Overview
+
+Subtitle:
+
+"Monitoring progress towards sustainable self-reliance and inclusive community development."
+
+## 7.1 KPI cards
+
+Display four prominent cards.
+
+CARD 1 — BENEFICIARY REACH
+
+Display:
+
+Component 1:
+1,000 households / approximately 5,000 individuals — proposed three-year target.
+
+Component 2:
+Show the verified three-year target once confirmed from the approved project records.
+
+Historical reference:
+621 households / 3,105 individuals in Addis Ababa.
+550 IDP and host-community households / 2,750 individuals in Debre Birhan.
+
+Include:
+
+- Target.
+- Actual.
+- Achievement percentage.
+- Progress indicator.
+- Historical/current period label.
+
+Do not display historical values as new-project actuals.
+
+CARD 2 — SELF-RELIANCE INDEX
+
+Show:
+
+- Average SRI score.
+- Number of households assessed.
+- Graduation trajectory.
+- Percentage on track.
+- Number stalled.
+- Number requiring additional support.
+
+CARD 3 — COMMUNITY SAVINGS & FINANCIAL INCLUSION
+
+Historical reference:
+
+ETB 1,060,471+ mobilized savings.
+
+Display:
+
+- Total savings.
+- Total active loans.
+- Repayment rate.
+- Active groups.
+- Average savings per member.
+
+CARD 4 — FINANCIAL PERFORMANCE
+
+Show:
+
+New project budget:
+€2,900,000.
+
+Duration:
+36 months.
+
+Historical project budget:
+€2,100,000.
+
+Display:
+
+- Approved budget.
+- Actual expenditure.
+- Available balance.
+- Burn rate.
+- Forecast expenditure.
+- Budget variance.
+
+Never combine the two programme periods.
+
+## 7.2 Component comparison
+
+Create two large side-by-side panels.
+
+COMPONENT 1 — ADDIS ABABA
+
+Implementing partner: EOTC-DICAC.
+
+Display indicators:
+
+Productive income:
+Historical baseline 2.23%; historical reported actual 64%.
+
+Savings:
+Historical baseline 2.40%; historical reported actual 96%.
+
+Food security:
+Historical baseline 1%; historical reported actual 99%.
+
+Education:
+Historical baseline 78.20%; historical reported actual 98%.
+
+Social cohesion:
+Historical baseline 53.60%; historical reported actual 87%.
+
+Self-confidence:
+Historical baseline 76.80%; historical reported actual 99%.
+
+Safety:
+Historical baseline 36.80%; historical reported actual 84%.
+
+Each metric must have:
+
+- Baseline.
+- Historical actual.
+- New-project target.
+- Current reporting-period actual.
+- Achievement percentage.
+- Source.
+- Last verification date.
+
+COMPONENT 2 — DEBRE BIRHAN
+
+Implementing partner: JeCCDO.
+
+Historical indicators to preload:
+
+- 550 women engaged in self-employment.
+- 437 CBHI household enrollments.
+- ETB 8.25 million startup capital.
+- More than ETB 1 million savings.
+- ETB 620,500 internal loans.
+- Two supported health centres.
+- Two supported schools.
+- 502 vulnerable students receiving educational support.
+- 3,351 reusable sanitary pads produced and distributed.
+- Seven serious psychosocial cases successfully referred.
+
+Display each metric with source and historical period label.
+
+## 7.3 Geographic dashboard
+
+Create an interactive geographic coverage panel.
+
+Do not require an external map API to function.
+
+Provide a visually attractive SVG map or geographic coverage visualization.
+
+Add selectable locations.
+
+ADDIS ABABA:
+
+- Nefas Silk.
+- Lemi Kora.
+- Bole.
+- Akaki Kality.
+
+DEBRE BIRHAN:
+
+- Zereyakob.
+- Minilik.
+- Taytu.
+- Tebase.
+
+When a user selects a location, update:
+
+- Households.
+- Women.
+- Men.
+- Youth.
+- Persons with disabilities.
+- Livelihood participation.
+- SRI progress.
+- Savings.
+- Education and health indicators.
+
+Do not invent precise geographic coordinates.
+
+## 7.4 Approval queue
+
+Create a panel named:
+
+HUMAN APPROVAL REQUIRED
+
+Show:
+
+- New beneficiary enrollment recommendations.
+- Grant disbursement requests.
+- Business plan approvals.
+- Eligibility overrides.
+- Financial reallocations.
+- Protection referral workflow tasks.
+
+Each item must display:
+
+- Request ID.
+- Request type.
+- Component.
+- Requesting officer.
+- Agent recommendation.
+- Supporting evidence.
+- Risk level.
+- Date submitted.
+- Approval status.
+
+Buttons:
+
+Review
+Approve
+Reject
+Request More Information
+
+Require a reason for every rejection, override or exceptional approval.
+
+---
+
+# 8. SCREEN 2 — HOUSEHOLD INTAKE & ELIGIBILITY TRIAGE
+
+Route: /intake
+
+Page title:
+
+Household Intake and Eligibility Assessment
+
+Design an intuitive multi-step form.
+
+## 8.1 Intake form
+
+STEP 1 — LOCATION
+
+Fields:
+
+- Component.
+- Sub-city.
+- Kebele.
+- Household registration date.
+- Cohort.
+- Assigned registration officer.
+
+STEP 2 — HOUSEHOLD PROFILE
+
+Fields:
+
+- Household reference number.
+- Household size.
+- Household head gender.
+- Age group.
+- Household composition.
+- Disability inclusion flag.
+- Number of household members with disabilities.
+- Youth participation eligibility.
+- Primary livelihood status.
+- Housing situation.
+
+STEP 3 — DISPLACEMENT STATUS
+
+Options:
+
+- Out-of-Camp Refugee.
+- Internally Displaced Person.
+- Host Community.
+
+STEP 4 — VERIFICATION
+
+Fields:
+
+- Fayda verification status.
+- Available identity documentation.
+- Duplicate screening.
+- Community verification.
+- Registration evidence.
+- Consent to data collection.
+
+Never require a Fayda ID number in the ordinary demo intake record.
+
+Store only the minimum verification status needed.
+
+## 8.2 Eligibility Agent 1
+
+Agent name:
+
+ELIGIBILITY & CONFLICT-SENSITIVITY TRIAGE AGENT
+
+Purpose:
+
+Assess household eligibility using transparent, configurable programme criteria.
+
+Component 1 targeting reference:
+
+- 60% OCP refugee.
+- 40% host community.
+- Female-headed household inclusion.
+- 60% female-headed host households.
+- 25% female-headed refugee households.
+- At least 85% youth participation in training and livelihoods.
+
+Component 2 targeting reference:
+
+- 60% IDP.
+- 40% host community.
+
+Disability inclusion should be monitored against the programme's configured inclusion target.
+
+Do not treat an inclusion target as an automatic eligibility exclusion.
+
+## 8.3 Scoring model
+
+Create configurable weighted criteria.
+
+Default illustrative scoring:
+
+- Displacement and vulnerability: 25%.
+- Household economic vulnerability: 20%.
+- Female-headed household inclusion: 15%.
+- Youth participation potential: 15%.
+- Disability inclusion: 10%.
+- Livelihood readiness: 10%.
+- Community validation: 5%.
+
+Total: 100%.
+
+Mark these weights as provisional configuration until approved by programme management.
+
+Allow MEAL administrators to configure and version the scoring framework.
+
+## 8.4 Duplicate detection
+
+Check:
+
+- Existing household reference.
+- Similar household composition.
+- Duplicate registration identifiers.
+- Similar names where legally permitted.
+- Existing component registration.
+- Existing cohort registration.
+
+Never automatically reject a household because of a fuzzy match.
+
+Return:
+
+POSSIBLE_DUPLICATE
+
+and request human review.
+
+## 8.5 Structured eligibility output
+
+Agent must return valid JSON only.
+
+Example:
+
+{
+  "assessment_id": "ELG-2026-0001",
+  "household_id": "HH-0001",
+  "component": "COMPONENT_1",
+  "score": 82,
+  "criteria_breakdown": {
+    "vulnerability": 22,
+    "economic_status": 18,
+    "female_headed_inclusion": 15,
+    "youth": 12,
+    "disability": 8,
+    "livelihood_readiness": 5,
+    "community_validation": 2
+  },
+  "duplicate_flag": false,
+  "conflict_sensitivity_note": "Community representation should be reviewed against current selection ratios.",
+  "recommended_action": "PROPOSED_ENROLLMENT",
+  "requires_human_approval": true,
+  "evidence_references": [],
+  "confidence": 0.91
+}
+
+Validate all JSON outputs.
+
+If parsing fails, reject the output and request a corrected response.
+
+## 8.6 Human approval gate
+
+Show:
+
+ELIGIBILITY DECISION
+
+Buttons:
+
+- Approve Enrollment.
+- Request Field Verification.
+- Hold.
+- Reject.
+
+Require:
+
+- Authorized approver.
+- Decision.
+- Reason.
+- Timestamp.
+- Supporting evidence.
+
+No agent can independently change the household's enrollment status.
+
+---
+
+# 9. SCREEN 3 — LIVELIHOOD ROADMAP & SRI TRACKER
+
+Route: /roadmaps
+
+Page title:
+
+Household Livelihood and Graduation Management
+
+## 9.1 Split-screen layout
+
+LEFT PANEL:
+
+Searchable household list.
+
+Each household row displays:
+
+- Household reference.
+- Assigned mentor.
+- Component.
+- Cohort.
+- Current SRI score.
+- Last home visit.
+- Risk tag.
+
+Risk categories:
+
+- On Track.
+- Stalled.
+- Inflation Risk.
+- Relocated.
+- Requires Follow-up.
+
+RIGHT PANEL:
+
+Selected household workspace.
+
+Tabs:
+
+1. Overview.
+2. SRI Assessment.
+3. Livelihood Roadmap.
+4. Business Plan.
+5. Training & Employment.
+6. Savings.
+7. Home Visits.
+8. Support & Referrals.
+
+## 9.2 Self-Reliance Index
+
+The programme LogFrame defines SRI as a comprehensive tool tracking household progress across 12 domains.
+
+Do not invent the official 12-domain questionnaire.
+
+Build a configurable SRI framework with all 12 domain slots.
+
+Use the documented domain references:
+
+1A. Permanent housing.
+1B. Ability to pay rent consistently.
+2. Food security.
+3. School-aged children in school.
+6. Safety.
+7. Income.
+8. Employment/productive work.
+11. Savings.
+
+The remaining domain definitions must be loaded from the approved Graduation Criteria instrument before production use.
+
+Display a radar chart using all 12 domains once the complete scoring definitions are configured.
+
+Until then, label unavailable domain scores as "Not configured" rather than assigning invented values.
+
+For each domain show:
+
+- Current score.
+- Previous score.
+- Assessment date.
+- Evidence.
+- Assessor.
+- Progress.
+- Risk flag.
+
+## 9.3 Agent 2 — LIVELIHOOD ROADMAP & MARKET MATCHING AGENT
+
+Responsibilities:
+
+- Assess household skills.
+- Assess literacy.
+- Assess education.
+- Assess livelihood interests.
+- Review business plan inputs.
+- Review market assessment evidence.
+- Identify market opportunities.
+- Recommend training.
+- Recommend employment.
+- Recommend self-employment.
+- Monitor livelihood progress.
+
+Relevant market pathways include:
+
+- Urban agriculture.
+- Poultry.
+- Green jobs.
+- Renewable energy.
+- Dry waste management.
+- Small retail.
+- Food processing.
+- Service enterprises.
+- Formal employment.
+
+The agent must distinguish between confirmed partner opportunities and hypothetical market recommendations.
+
+Potential partner ecosystem:
+
+- INKOMOKO.
+- TVET centres.
+- Local employers.
+- Private enterprises.
+- Government employment services.
+
+Do not invent active vacancies or partnership agreements.
+
+## 9.4 Pathway recommendations
+
+PATHWAY A:
+
+SELF-EMPLOYMENT
+
+- Business plan development.
+- Business viability assessment.
+- Start-up grant recommendation.
+- Market linkage.
+- Registration and licensing support.
+- Mentoring.
+- Follow-up assessment.
+
+PATHWAY B:
+
+FORMAL WAGE EMPLOYMENT
+
+- Skills matching.
+- TVET certification.
+- Employer matching.
+- Interview preparation.
+- Work-permit checklist where applicable.
+- RRS coordination where applicable.
+- Wage subsidy tracking.
+
+The proposal describes an early employment wage subsidy of up to 100% of minimum wage for up to three months.
+
+Implement this as a configurable programme rule, not an unconditional payment.
+
+## 9.5 Structured roadmap output
+
+{
+  "roadmap_id": "LR-0001",
+  "household_id": "HH-0001",
+  "recommended_pathway": "SELF_EMPLOYMENT",
+  "skills_assessment": [],
+  "market_assessment_reference": [],
+  "recommended_training": [],
+  "business_plan_requirements": [],
+  "grant_recommendation": {
+    "amount": null,
+    "currency": "ETB",
+    "status": "NOT_SUBMITTED"
+  },
+  "proposed_actions": [],
+  "risk_flags": [],
+  "requires_human_review": true
+}
+
+## 9.6 Fortnightly home visit logger
+
+Create a quick-entry interface.
+
+Fields:
+
+- Household.
+- Mentor.
+- Visit date.
+- Visit type.
+- Household members present.
+- Nutrition screening.
+- Food security.
+- Business progress.
+- Savings participation.
+- VSLA/WEEG attendance.
+- School attendance.
+- Health concerns.
+- Protection concern flag.
+- Follow-up action.
+- Next visit date.
+
+Allow:
+
+- English notes.
+- Amharic notes.
+- Voice-to-text-ready input.
+- Offline draft state.
+- Save draft.
+- Submit for verification.
+
+Do not place confidential protection narratives in ordinary home visit notes.
+
+A protection concern should trigger a restricted referral workflow without copying sensitive details into the MEL database.
+
+---
+
+# 10. SCREEN 4 — VSLA, WEEG & REVOLVING LOAN LEDGER
+
+Route: /finance
+
+Page title:
+
+Community Savings and Financial Inclusion
+
+Use two major tabs.
+
+## TAB A — COMPONENT 1: VSLAs
+
+Track:
+
+- Savings group.
+- Group registration.
+- Number of members.
+- Female participation.
+- Refugee/host distribution.
+- Meeting attendance.
+- Total savings.
+- Loan disbursements.
+- Loan repayments.
+- Outstanding balance.
+- Group maturity.
+- Cooperative transition readiness.
+
+LogFrame attendance indicator:
+
+Households should participate in at least four savings group meetings.
+
+Make the threshold configurable and preserve the original LogFrame target as a separate field.
+
+Show:
+
+- Active groups.
+- Groups requiring support.
+- Groups eligible for cooperative transition.
+- Total accumulated savings.
+
+## TAB B — COMPONENT 2: WEEGs AND REVOLVING FUNDS
+
+Create the following CBO records as configurable entities:
+
+1. 03 Kebele Iddiroch Union.
+2. Bekure 05 Iddirs Union.
+3. Tebase Iddroch Union.
+4. Kebele 08 Volunteers.
+
+Track:
+
+- Group name.
+- Location.
+- Membership.
+- IDP/host composition.
+- Startup grants.
+- Revolving fund.
+- Loans.
+- Repayments.
+- Outstanding balances.
+- Savings.
+- Group performance.
+- Financial sustainability.
+
+Historical reference values:
+
+- ETB 8.25 million startup capital.
+- ETB 1,060,471+ internal savings.
+- ETB 620,500 loans disbursed.
+
+## 10.1 Differential repayment rules
+
+Implement a configurable loan policy engine.
+
+The user-provided proposed rules are:
+
+- IDP beneficiaries repay 25% of ETB 15,000.
+- Host community beneficiaries repay 50% of ETB 15,000.
+
+Calculate:
+
+- Original loan.
+- Repayment percentage.
+- Total expected repayment.
+- Amount repaid.
+- Outstanding amount.
+
+For the proposed percentages:
+
+IDP:
+ETB 3,750.
+
+Host community:
+ETB 7,500.
+
+IMPORTANT:
+
+These rules must be marked PENDING POLICY VERIFICATION until Finance and programme management confirm the approved repayment policy.
+
+Do not automatically apply these terms to existing loans.
+
+Maintain a complete transaction ledger.
+
+## 10.2 Agent 3 — ADAPTIVE FINANCE & INFLATION WATCH AGENT
+
+Responsibilities:
+
+- Detect budget variances.
+- Detect delayed donor tranches.
+- Monitor inflation exposure.
+- Identify eroding startup capital.
+- Compare planned and actual spending.
+- Detect irregular repayment patterns.
+- Simulate budget reallocation options.
+- Assess working-space advocacy opportunities.
+- Identify financial sustainability risks.
+
+Structured output:
+
+{
+  "alert_id": "FIN-ALERT-001",
+  "alert_type": "INFLATION_RISK",
+  "component": "COMPONENT_2",
+  "severity": "MEDIUM",
+  "affected_budget_line": "LIVELIHOOD_STARTUP_CAPITAL",
+  "observed_variance": null,
+  "potential_impact": "",
+  "recommended_actions": [],
+  "reallocation_scenarios": [],
+  "evidence_references": [],
+  "requires_finance_approval": true
+}
+
+No automatic financial transfer or budget reallocation is allowed.
+
+Finance Officer approval is mandatory.
+
+---
+
+# 11. SCREEN 5 — SAFEGUARDING VAULT & CBCM PROTECTION ROUTING
+
+Route: /safeguarding
+
+Page title:
+
+Protection and Safeguarding Management
+
+This is the most sensitive module.
+
+Place a prominent banner:
+
+"SEGREGATED VAULT — NON-IDENTIFYING AGGREGATION FOR MEL AGENTS"
+
+## 11.1 Security architecture
+
+Implement strict separation between:
+
+A. General programme database.
+
+B. Confidential Protection Vault.
+
+Only authorized Protection/Gender Officers can access identifiable protection records.
+
+MEL agents must only receive de-identified, aggregated protection information.
+
+Never expose protection narratives through:
+
+- General search.
+- Dashboard APIs.
+- AI prompt context.
+- Agent memory.
+- Donor reports.
+- Exported datasets.
+- Browser console.
+- Ordinary audit screens.
+
+Use pseudonymous case references.
+
+Use encryption in transit and at rest.
+
+Apply least-privilege access.
+
+Log access to confidential records.
+
+## 11.2 CBCM intake
+
+Create a confidential feedback and complaints intake system.
+
+Channels:
+
+- Free Hotline.
+- Anonymous Suggestion Box.
+- Complaints Email.
+- Mentor Home Visit.
+- Community Outreach Volunteer.
+- Community Outreach Activity.
+
+Record:
+
+- Complaint reference.
+- Date received.
+- Channel.
+- Component.
+- Broad category.
+- Severity.
+- Consent status where applicable.
+- Assigned protection officer.
+- Follow-up status.
+
+Do not force complainants to disclose their identity.
+
+Allow anonymous complaints.
+
+## 11.3 Agent 4 — PROTECTION, MHPSS & GBV TRIAGE AGENT
+
+The agent must follow survivor-centred principles.
+
+Classification categories:
+
+1. Standard Feedback.
+2. Malnutrition / Health.
+3. MHPSS Distress.
+4. Urgent GBV / PSEA / Child Protection.
+
+The agent must never:
+
+- Diagnose a person.
+- Conduct an investigation into an alleged perpetrator.
+- Determine credibility of a survivor.
+- Automatically contact a service provider.
+- Automatically disclose confidential information.
+- Generate a referral without the required consent.
+- Promise confidentiality beyond actual system capabilities.
+
+## 11.4 Consent hard gate
+
+Before generating an external referral packet:
+
+Display:
+
+SURVIVOR CONSENT VERIFIED
+
+[ ] Consent has been obtained and documented according to the approved protocol.
+
+If the checkbox is not verified:
+
+DISABLE REFERRAL GENERATION.
+
+No AI agent can bypass this gate.
+
+Where immediate safety concerns exist, route the case to an authorized Protection Officer for action under approved safeguarding protocols, without treating the system as a substitute for professional judgment.
+
+## 11.5 Referral packet
+
+Possible service categories:
+
+- One-Stop Centre.
+- Health services.
+- MHPSS services.
+- Legal support.
+- Child Protection.
+- RRS/UNHCR coordination.
+- CBHI health services.
+
+Proposed referral facilities to be verified against an approved, current service directory:
+
+Addis Ababa:
+
+- Gandhi Memorial Hospital.
+- Menelik II Hospital.
+- Tirunesh Beijing Hospital.
+
+Debre Birhan:
+
+- Debre Birhan Hospital One-Stop Centre.
+
+Do not assume a facility currently provides every service.
+
+Use a maintained service directory with:
+
+- Service availability.
+- Referral eligibility.
+- Contact information.
+- Operating hours.
+- Last verification date.
+- Authorized referral requirements.
+
+## 11.6 PII redaction
+
+Create an automated redaction layer for reporting.
+
+Remove:
+
+- Names.
+- Telephone numbers.
+- Addresses.
+- Identity numbers.
+- Specific identifying descriptions.
+- Exact household identifiers.
+- Other direct identifiers.
+
+Do not assume that removing names alone guarantees anonymity.
+
+Apply small-cell suppression to aggregated protection statistics.
+
+Never expose small groups or combinations that could identify a survivor.
+
+---
+
+# 12. SCREEN 6 — MEL LOGFRAME & CITATION-LOCKED REPORT STUDIO
+
+Route: /mel-reports
+
+Page title:
+
+Monitoring, Evaluation, Learning & Donor Reporting
+
+## 12.1 LogFrame management
+
+Create an interactive LogFrame table.
+
+The table must contain:
+
+- Objective.
+- Outcome.
+- Output.
+- Indicator.
+- Definition.
+- Baseline.
+- Year I target.
+- Year II target.
+- Year III target where approved.
+- Historical actual.
+- Current actual.
+- Achievement percentage.
+- Data source.
+- Collection frequency.
+- Responsible officer.
+- Verification status.
+
+Load the original LogFrame structure from Annex V.
+
+Preserve original indicator wording and calculations.
+
+Do not replace source definitions with simplified AI-generated interpretations.
+
+## 12.2 Component 1
+
+Objective 1:
+
+Vulnerable refugee and host community households in Addis Ababa are on the pathway to self-reliance.
+
+Outcome 1.1:
+
+Targeted households have access to sustainable income-generating activities.
+
+Outcome 1.2:
+
+Targeted households experience greater protection and wellbeing.
+
+Include all corresponding outputs and indicators from Annex V.
+
+The SRI graduation indicator in the original matrix has:
+
+Baseline: Zero.
+
+Year I target: 30%.
+
+Year II target: 75%.
+
+Use these as the original historical LogFrame values, not automatically as new-project targets.
+
+## 12.3 Component 2
+
+Objective 2:
+
+Internally displaced people and host community members attain improved wellbeing through livelihoods, protection, education and strengthened CBO structures.
+
+Preserve the Component 2 outcome and output hierarchy.
+
+Include:
+
+- Women and youth livelihood training.
+- WEEG establishment and strengthening.
+- Existing WEEG support.
+- Dry waste management.
+- Job matching and business guidance.
+- School capacity strengthening.
+- Health institution support.
+- Education and health access.
+- Protection and psychosocial services.
+- CBO institutional strengthening.
+
+Load all available Annex V indicators, definitions, targets and methods.
+
+## 12.4 Data reconciliation
+
+Create a dedicated reconciliation interface.
+
+Flag:
+
+- Missing values.
+- Duplicate indicators.
+- Conflicting denominators.
+- Different reporting periods.
+- Historical versus current values.
+- Inconsistent beneficiary totals.
+- Unverified actuals.
+- Unsupported narrative claims.
+
+Every unresolved discrepancy must have:
+
+- Reconciliation ID.
+- Source A.
+- Source B.
+- Conflicting values.
+- Difference.
+- Responsible officer.
+- Resolution status.
+- Approved final value.
+- Explanation.
+- Audit history.
+
+Do not automatically resolve discrepancies.
+
+## 12.5 Agent 5 — MEL AUDITOR & DONOR REPORT WRITER
+
+Generate:
+
+- Monthly reports.
+- Quarterly reports.
+- Biannual reports.
+- Annual reports.
+- Final project reports.
+- Outcome summaries.
+- Donor briefing notes.
+
+Target donor:
+
+Embassy of the Kingdom of the Netherlands.
+
+## 12.6 Citation locking
+
+Every numerical statement in an AI-generated report must have a clickable evidence reference.
+
+Example:
+
+"Productive income reached 64% in the historical Addis Ababa reporting period."
+
+Attach:
+
+[Source: Historical Monitoring Dataset / Indicator IN-001]
+
+Clicking the citation should open:
+
+- Original record.
+- Indicator ID.
+- Reporting period.
+- Calculation method.
+- Numerator.
+- Denominator.
+- Verification status.
+- Responsible officer.
+
+Never allow the AI to create unsupported statistics.
+
+If the evidence is missing, display:
+
+[DATA NOT VERIFIED]
+
+If the denominator is missing:
+
+[DENOMINATOR REQUIRED]
+
+If the value conflicts with another source:
+
+[RECONCILIATION REQUIRED]
+
+If the field claim is not verified:
+
+[FIELD VERIFICATION REQUIRED]
+
+## 12.7 Report generation workflow
+
+Step 1:
+
+Select component.
+
+Step 2:
+
+Select reporting period.
+
+Step 3:
+
+Select reporting frequency.
+
+Step 4:
+
+Select indicators.
+
+Step 5:
+
+Generate report draft.
+
+Step 6:
+
+Run evidence audit.
+
+Step 7:
+
+Review discrepancies.
+
+Step 8:
+
+MEAL Officer validation.
+
+Step 9:
+
+Programme Director approval.
+
+Step 10:
+
+Export.
+
+Formats:
+
+- PDF.
+- DOCX.
+- XLSX.
+- CSV.
+
+Maintain version history.
+
+Do not permit an unverified report to be labelled FINAL.
+
+---
+
+# 13. MULTI-AGENT ORCHESTRATION ARCHITECTURE
+
+Implement five distinct AI agents.
+
+They must not function as unrestricted chatbots.
+
+Each agent has:
+
+- Defined responsibilities.
+- Approved input sources.
+- Restricted data access.
+- Structured output schema.
+- Confidence field.
+- Evidence references.
+- Error handling.
+- Human approval requirements.
+
+## 13.1 Agent registry
+
+Create an Agent Activity Centre.
+
+Display:
+
+| Agent | Function |
+|---|---|
+| Agent 1 | Eligibility and Conflict-Sensitivity |
+| Agent 2 | Livelihood Roadmap and Market Matching |
+| Agent 3 | Adaptive Finance and Inflation Watch |
+| Agent 4 | Protection and Safeguarding Triage |
+| Agent 5 | MEL Auditor and Donor Report Writer |
+
+Each agent card must show:
+
+- Status.
+- Last execution.
+- Number of recommendations.
+- Pending approvals.
+- Error count.
+- Average processing time.
+- Current version.
+
+## 13.2 Common agent contract
+
+All agents must return a structured JSON object.
+
+Use the following standard envelope:
+
+{
+  "agent_id": "AGENT_1",
+  "agent_version": "1.0.0",
+  "execution_id": "EXEC-0001",
+  "timestamp": "ISO-8601",
+  "input_reference_ids": [],
+  "output_type": "PROPOSED_ACTION",
+  "status": "COMPLETED",
+  "confidence": 0.0,
+  "evidence_references": [],
+  "recommendation": {},
+  "requires_human_approval": true,
+  "warnings": [],
+  "errors": []
+}
+
+Use JSON Schema validation.
+
+Reject malformed JSON.
+
+Do not permit agents to directly mutate authoritative programme records.
+
+## 13.3 Agent orchestration sequence
+
+Example: New household registration.
+
+1. Registration officer submits intake.
+2. Agent 1 checks eligibility.
+3. Agent 1 checks possible duplicates.
+4. Agent 1 checks selection ratios.
+5. Agent 1 creates recommendation.
+6. Steering Committee receives approval task.
+7. Human reviews evidence.
+8. Human approves or rejects.
+9. Backend executes authorized transaction.
+10. Audit log records the decision.
+
+Example: Livelihood grant.
+
+1. Mentor submits household progress.
+2. Agent 2 analyses livelihood pathway.
+3. Business plan is reviewed.
+4. Agent 2 proposes a grant.
+5. Finance Officer verifies budget.
+6. Authorized officer approves.
+7. Backend records disbursement.
+8. Follow-up monitoring is scheduled.
+
+## 13.4 No silent mutations
+
+Enforce these rules globally:
+
+- PROPOSED_ENROLLMENT is not ENROLLED.
+- PROPOSED_GRANT is not DISBURSED.
+- PROPOSED_REFERRAL is not REFERRED.
+- PROPOSED_REALLOCATION is not APPROVED.
+- DRAFT_REPORT is not FINAL_REPORT.
+
+Only authorized human-approved transactions can change authoritative records.
+
+Use immutable approval history.
+
+---
+
+# 14. NOTIFICATIONS AND TASK MANAGEMENT
+
+Create a unified notification centre.
+
+Categories:
+
+- Pending approvals.
+- Household follow-up.
+- Missed home visits.
+- Low SRI progress.
+- Loan repayment reminders.
+- Data quality alerts.
+- Financial variance alerts.
+- Protection escalations.
+- Reporting deadlines.
+
+Notifications must respect role permissions.
+
+Never include confidential survivor information in general notifications.
+
+Use generic messages such as:
+
+"An authorized protection review task requires attention."
+
+---
+
+# 15. DATA IMPORT AND SOURCE MANAGEMENT
+
+Create an administration page:
+
+SOURCE DOCUMENT MANAGEMENT
+
+Allow authorized users to upload:
+
+- Annual reports.
+- Project proposals.
+- LogFrame matrices.
+- Monitoring datasets.
+- Survey files.
+- Financial statements.
+- Beneficiary lists.
+- Training reports.
+
+Each source document must include:
+
+- Document title.
+- Source organization.
+- Document type.
+- Reporting period.
+- Version.
+- Upload date.
+- Uploaded by.
+- Approval status.
+
+Support extraction of:
+
+- Tables.
+- Indicator definitions.
+- Figures.
+- Financial data.
+- Narrative results.
+- Reporting periods.
+
+AI-extracted data must remain PROVISIONAL until reviewed by an authorized officer.
+
+Maintain a connection between every extracted figure and its source document location.
+
+---
+
+# 16. SEED DATA AND INITIAL DEMONSTRATION ENVIRONMENT
+
+The application must be interactive immediately after launch.
+
+Preload realistic sample data.
+
+Use clearly marked demonstration records.
+
+## Historical Component 1
+
+- 621 household target/reference.
+- 3,105 individuals.
+- 64% productive income.
+- 96% savings.
+- 99% food security.
+- 98% education.
+- 87% social cohesion.
+- 99% self-confidence.
+- 84% safety.
+
+## Historical Component 2
+
+- 550 women engaged in self-employment.
+- ETB 8.25 million startup capital.
+- ETB 1,060,471 savings.
+- ETB 620,500 internal loans.
+- 437 CBHI household enrollments.
+- Two health centres supported.
+- Two schools supported.
+- 502 students receiving educational support.
+- 3,351 reusable sanitary pads produced and distributed.
+- Seven serious psychosocial cases referred.
+
+## New Project
+
+- €2,900,000 proposed budget.
+- September 2026–August 2029.
+- Component 1: €2,175,000.
+- Component 2: €725,000.
+- Component 1: 1,000 households / approximately 5,000 individuals.
+- Cohort 2.
+- Cohort 3.
+
+These figures must be tagged with source and data period.
+
+Do not invent new-project actuals.
+
+Where actuals are unavailable, use realistic demonstration records labelled:
+
+DEMO DATA — NOT VERIFIED PROGRAMME ACTUALS.
+
+Create at least:
+
+- 50 sample household records.
+- 20 sample mentor assignments.
+- 15 sample livelihood roadmaps.
+- 10 sample savings groups.
+- 10 sample WEEGs.
+- 20 sample transactions.
+- 15 sample indicator observations.
+- 10 sample pending approval requests.
+
+All sample records must be editable and filterable.
+
+Use synthetic identities, never real beneficiary identities.
+
+---
+
+# 17. SCREEN MOCKUPS AND VISUAL IMPLEMENTATION
+
+Build the following screen layouts as the visual reference.
+
+## MOCKUP A — EXECUTIVE DASHBOARD
+
+Desktop 1440px:
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MIGNOTE AI   Dashboard   [All Components ▼] [Cohort ▼] [EN | አማ] [Profile] │
+├───────────────────┬──────────────────────────────────────────────────────────┤
+│                   │                                                          │
+│  MIGNOTE AI       │  Programme Overview                                      │
+│                   │  Monitoring self-reliance and programme performance     │
+│  ▣ Dashboard      │                                                          │
+│  □ Intake         │  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────┐ │
+│  □ Beneficiaries  │  │ HOUSEHOLDS │ │ SRI        │ │ SAVINGS    │ │ BUDGET │ │
+│  □ Roadmaps       │  │ 1,000      │ │ 72.5%      │ │ 1.06M ETB  │ │ €2.9M  │ │
+│  □ SRI            │  │ Target     │ │ Trajectory │ │ Historical │ │ New    │ │
+│  □ Home Visits    │  └────────────┘ └────────────┘ └────────────┘ └────────┘ │
+│  □ VSLA/WEEG      │                                                          │
+│  □ Education      │  COMPONENT PERFORMANCE                                  │
+│  □ Safeguarding   │  ┌──────────────────────┐ ┌───────────────────────────┐  │
+│  □ MEL            │  │ COMPONENT 1          │ │ COMPONENT 2               │  │
+│  □ Reports        │  │ ADDIS ABABA          │ │ DEBRE BIRHAN              │  │
+│  □ Agents         │  │                      │ │                           │  │
+│  □ Approvals      │  │ Income      ██████   │ │ WEEGs                     │  │
+│  □ Settings       │  │ Savings     ███████  │ │ CBHI                      │  │
+│                   │  │ Food        ███████  │ │ Health centres            │  │
+│                   │  │ Education   ███████  │ │ Education                 │  │
+│                   │  └──────────────────────┘ └───────────────────────────┘  │
+│                   │                                                          │
+│                   │  GEOGRAPHIC COVERAGE                                     │
+│                   │  [Addis Ababa] [Debre Birhan]                           │
+│                   │                                                          │
+│                   │  PENDING HUMAN APPROVALS                                │
+│                   │  ELG-001  Eligibility review       [Review]              │
+│                   │  GR-002   Grant recommendation     [Review]              │
+│                   │  FIN-003  Budget variance          [Review]              │
+│                   │                                                          │
+└───────────────────┴──────────────────────────────────────────────────────────┘
+
+## MOCKUP B — HOUSEHOLD INTAKE
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Household Intake & Eligibility                                               │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ STEP 1          STEP 2          STEP 3          STEP 4                       │
+│ Location        Household       Eligibility     Verification                 │
+│                                                                              │
+│ Component       [Component 1 ▼]                                             │
+│ Sub-city        [Nefas Silk ▼]                                               │
+│ Cohort          [Cohort 2 ▼]                                                 │
+│                                                                              │
+│ Household Size  [  5  ]         Female Headed [Yes/No]                       │
+│ Disability      [Yes/No]        Youth Eligible [Yes/No]                      │
+│ Status          [OCP Refugee ▼]                                              │
+│                                                                              │
+│                         [Run Eligibility Assessment]                         │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ AI ELIGIBILITY ASSESSMENT                                                    │
+│                                                                              │
+│ Score: 82/100                         Duplicate: No                          │
+│                                                                              │
+│ Vulnerability         ██████████                                             │
+│ Economic status       █████████                                             │
+│ Inclusion             ██████████                                            │
+│ Youth                 ████████                                               │
+│                                                                              │
+│ Recommendation: PROPOSED_ENROLLMENT                                         │
+│                                                                              │
+│ [Approve] [Field Verification] [Hold] [Reject]                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+## MOCKUP C — LIVELIHOOD ROADMAP
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Household Livelihood Workspace                                               │
+├───────────────────────┬──────────────────────────────────────────────────────┤
+│ HOUSEHOLD LIST        │ HH-0001 — Household Overview                         │
+│                       │                                                      │
+│ HH-0001  On Track     │ SRI PROGRESS                                         │
+│ HH-0002  Stalled      │                                                      │
+│ HH-0003  Inflation    │       [12-domain SRI radar chart]                    │
+│ HH-0004  Follow-up    │                                                      │
+│                       │                                                      │
+│ Mentor Caseload       │ LIVELIHOOD ROADMAP                                  │
+│ 30 Households         │                                                      │
+│                       │ Recommended: Self-employment                       │
+│                       │ Business: Urban agriculture                         │
+│                       │                                                      │
+│                       │ Next Action: Business plan review                   │
+│                       │                                                      │
+│                       │ HOME VISITS                                         │
+│                       │ Last Visit: 12 Dec 2026                             │
+│                       │ Next Visit: 26 Dec 2026                             │
+│                       │                                                      │
+│                       │ [Log Visit] [Review Roadmap]                        │
+└───────────────────────┴──────────────────────────────────────────────────────┘
+
+## MOCKUP D — FINANCIAL MANAGEMENT
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ VSLA & WEEG Financial Management                                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ [Component 1 — VSLAs] [Component 2 — WEEGs]                                 │
+│                                                                              │
+│ Total Savings        Active Loans         Repayment                         │
+│ ETB 1,060,471        ETB 620,500          Live calculation                  │
+│                                                                              │
+│ GROUP LEDGER                                                                │
+│                                                                              │
+│ Group       Members    Savings      Loans       Status                      │
+│ WEEG-001      25       80,000       25,000      Active                      │
+│ WEEG-002      30       95,000       30,000      Active                      │
+│ WEEG-003      20       50,000       15,000      Review                      │
+│                                                                              │
+│ ADAPTIVE FINANCE AGENT                                                      │
+│                                                                              │
+│ Inflation Risk: Medium                                                      │
+│ Recommended Action: Review startup capital adequacy                        │
+│                                                                              │
+│ [View Analysis] [Submit for Approval]                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+## MOCKUP E — SAFEGUARDING VAULT
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ PROTECTION & SAFEGUARDING                                                   │
+│                                                                              │
+│ 🔒 SEGREGATED VAULT                                                         │
+│ NON-IDENTIFYING AGGREGATION FOR MEL AGENTS                                  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ CBCM INTAKE                                                                 │
+│                                                                              │
+│ Channel        [Free Hotline ▼]                                             │
+│ Category       [MHPSS ▼]                                                    │
+│ Severity       [Standard ▼]                                                 │
+│                                                                              │
+│ Case Reference [PROT-0001]                                                  │
+│                                                                              │
+│ Assigned Officer [Authorized Officer ▼]                                    │
+│                                                                              │
+│ SURVIVOR CONSENT VERIFIED                                                   │
+│ [ ] Consent documented according to approved protocol                       │
+│                                                                              │
+│ [Save Case] [Generate Referral Packet — Consent Required]                   │
+│                                                                              │
+│ CONFIDENTIAL ACCESS — AUTHORIZED PROTECTION PERSONNEL ONLY                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+## MOCKUP F — MEL REPORT STUDIO
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MEL & DONOR REPORT STUDIO                                                   │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Component     [All Components ▼]                                            │
+│ Period        [Quarterly ▼]                                                 │
+│ Date Range    [Select reporting period]                                     │
+│                                                                              │
+│ LOGFRAME PERFORMANCE                                                       │
+│                                                                              │
+│ Indicator           Baseline    Target    Actual    Status                   │
+│ Income                TBD        75%       64%      Historical              │
+│ Savings               TBD        75%       96%      Historical              │
+│ Food Security         TBD        75%       99%      Historical              │
+│                                                                              │
+│ AI DONOR REPORT WRITER                                                      │
+│                                                                              │
+│ [Generate Narrative]                                                        │
+│                                                                              │
+│ EVIDENCE VALIDATION                                                         │
+│ ✓ Source references available                                              │
+│ ! Missing denominator                                                      │
+│ ! One claim requires field verification                                    │
+│                                                                              │
+│ [Review Citations] [Validate] [Export Draft]                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+---
+
+# 18. LANGUAGE AND LOCALIZATION
+
+Implement full bilingual interface.
+
+English:
+Default language.
+
+Amharic:
+አማርኛ.
+
+Translate:
+
+- Navigation.
+- Buttons.
+- Forms.
+- Notifications.
+- Dashboard labels.
+- Status badges.
+- Table headings.
+- Validation messages.
+- Reports where applicable.
+
+Use UTF-8 throughout.
+
+Do not translate official LogFrame indicators in a way that changes their technical meaning.
+
+Allow users to enter notes in either language.
+
+Support Unicode Ethiopic fonts.
+
+---
+
+# 19. REPORTING AND DATA EXPORT
+
+Implement exports for:
+
+1. Beneficiary registry.
+2. Household assessment.
+3. SRI monitoring.
+4. Home visit reports.
+5. VSLA/WEEG ledger.
+6. LogFrame indicator progress.
+7. Financial performance.
+8. Aggregated protection statistics.
+9. Donor narrative reports.
+
+Apply permissions before export.
+
+Sensitive protection records must never be included in ordinary programme exports.
+
+Include:
+
+- Export date.
+- Reporting period.
+- Component.
+- Data status.
+- Responsible officer.
+- Source references.
+
+---
+
+# 20. AUDIT AND ACCOUNTABILITY
+
+Create a comprehensive audit trail.
+
+Track:
+
+- User login.
+- Record creation.
+- Record edits.
+- Approval actions.
+- Rejections.
+- Agent execution.
+- Data export.
+- Role changes.
+- Access to restricted protection records.
+- Indicator reconciliation.
+- Report publication.
+
+Audit logs must be immutable for ordinary users.
+
+Show:
+
+- User.
+- Action.
+- Record.
+- Timestamp.
+- Previous value.
+- New value.
+- Reason.
+
+---
+
+# 21. QUALITY ASSURANCE AND TESTING
+
+Test the following workflows.
+
+TEST 1 — BENEFICIARY REGISTRATION
+
+Register household.
+
+Run eligibility agent.
+
+Review structured assessment.
+
+Approve enrollment.
+
+Verify that the database status changes only after human approval.
+
+TEST 2 — DUPLICATE HOUSEHOLD
+
+Submit a potentially duplicated household.
+
+Verify that the agent flags it for review without automatic rejection.
+
+TEST 3 — LIVELIHOOD ROADMAP
+
+Create household roadmap.
+
+Run Agent 2.
+
+Generate pathway recommendation.
+
+Submit grant proposal.
+
+Verify human approval.
+
+TEST 4 — SAVINGS AND LOANS
+
+Record a savings transaction.
+
+Create a loan.
+
+Calculate repayment.
+
+Verify that repayment rules are applied only to loans with an approved policy version.
+
+TEST 5 — SAFEGUARDING
+
+Create an anonymous complaint.
+
+Run Agent 4.
+
+Verify that ordinary users cannot access the confidential record.
+
+Verify that referral generation remains disabled without the required consent gate.
+
+TEST 6 — MEL REPORT
+
+Generate a donor report.
+
+Verify all figures have evidence references.
+
+Introduce an inconsistent value.
+
+Confirm that the auditor flags the contradiction.
+
+TEST 7 — ROLE PERMISSIONS
+
+Log in as each of the five roles.
+
+Verify access restrictions at both interface and backend levels.
+
+TEST 8 — BILINGUAL INTERFACE
+
+Switch English to Amharic.
+
+Verify all major screens, form labels and navigation.
+
+TEST 9 — RESPONSIVENESS
+
+Test:
+
+- 1440px desktop.
+- 1024px tablet.
+- 390px mobile.
+
+TEST 10 — DATA QUALITY
+
+Verify:
+
+- No duplicate primary IDs.
+- No orphaned household records.
+- No invalid financial balances.
+- No missing source references for published metrics.
+- No unapproved state mutations.
+
+---
+
+# 22. DEVELOPMENT PRIORITIES
+
+Implement in the following sequence.
+
+PHASE 1:
+
+- Application shell.
+- Visual design.
+- Sidebar.
+- Header.
+- Navigation.
+- Role preview.
+- Seed database.
+
+PHASE 2:
+
+- Executive dashboard.
+- Household intake.
+- Beneficiary registry.
+- Eligibility Agent.
+
+PHASE 3:
+
+- Livelihood roadmaps.
+- SRI tracker.
+- Home visit monitoring.
+- Livelihood Agent.
+
+PHASE 4:
+
+- VSLA/WEEG ledger.
+- Finance dashboard.
+- Financial Agent.
+
+PHASE 5:
+
+- Protection Vault.
+- CBCM intake.
+- Referral workflows.
+- Protection Agent.
+
+PHASE 6:
+
+- LogFrame.
+- Indicator reconciliation.
+- Report Studio.
+- MEL Auditor Agent.
+
+PHASE 7:
+
+- Notifications.
+- Audit logs.
+- Bilingual interface.
+- Export.
+- Testing.
+
+Do not stop after producing the initial dashboard.
+
+Complete all six core screens and the shared application shell.
+
+---
+
+# 23. FINAL ACCEPTANCE CRITERIA
+
+The application is considered successfully implemented only when:
+
+1. All six primary screens are functional.
+2. Navigation works.
+3. Filters update the displayed data.
+4. Seed records are interactive.
+5. Charts reflect the selected component and period.
+6. Eligibility produces valid JSON.
+7. Livelihood recommendations produce valid JSON.
+8. Financial alerts produce valid JSON.
+9. Protection triage respects confidentiality and consent.
+10. MEL reports have verifiable source references.
+11. Human approval gates work.
+12. Role permissions are enforced.
+13. Historical and new-project data are separated.
+14. English and Amharic interfaces work.
+15. Mobile layouts are usable.
+16. Data quality issues are visible.
+17. Audit logs are generated.
+18. No agent silently changes authoritative records.
+19. All demonstration data are visibly labelled.
+20. No confidential protection data are exposed to general programme agents.
+
+# 24. EXECUTION INSTRUCTIONS
+
+Start by building the complete application shell and executive dashboard.
+
+Then implement the remaining screens using reusable components and a shared data model.
+
+Use realistic synthetic data to make the application interactive immediately.
+
+Do not ask for unnecessary clarification before building.
+
+Where a programme policy, indicator definition or operational figure is not sufficiently documented, create a configurable placeholder and flag it for authorized human validation.
+
+Do not invent official project statistics.
+
+Do not present simulated backend functions as production integrations.
+
+At the end of development, provide:
+
+- A working application.
+- A summary of implemented modules.
+- A list of backend integrations completed.
+- A list of integrations requiring configuration.
+- A list of assumptions and unresolved source discrepancies.
+- A test report.
+- Instructions for deployment.
+
+**THE FINAL PRODUCT MUST LOOK AND FEEL LIKE A PROFESSIONAL HUMANITARIAN PROGRAMME MANAGEMENT PLATFORM USED BY AN INTERNATIONAL DEVELOPMENT ORGANIZATION, NOT A GENERIC AI CHATBOT OR A STATIC ADMIN TEMPLATE.**

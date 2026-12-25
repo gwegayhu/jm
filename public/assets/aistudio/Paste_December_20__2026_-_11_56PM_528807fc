@@ -1,0 +1,1073 @@
+# MASTER PROMPT: MIGNOTE AI — ENTERPRISE ONTOLOGY & INTERCONNECTED KNOWLEDGE GRAPH
+
+## 1. Your role
+
+Act as a senior Knowledge Engineer, Enterprise Ontologist, Semantic Data Architect, Graph Database Specialist, Humanitarian Information Management Expert, and UI/UX Designer.
+
+Design and develop a comprehensive, enterprise-grade ontology and interactive knowledge graph for **Mignote AI — the Intelligent Monitoring, Evaluation, Learning, Livelihoods and Protection Management System**.
+
+The ontology must represent the complete operational, institutional, programmatic, financial, social, economic, safeguarding, monitoring, and learning ecosystem of the Mignote (Aspiration) Project in Ethiopia.
+
+Do not create a simple organizational chart or static relationship diagram. Build a deeply interconnected semantic knowledge model that demonstrates:
+
+- What entities exist in the project.
+- What attributes describe each entity.
+- How entities relate to one another.
+- How activities lead to outputs, outcomes, and impacts.
+- How beneficiaries, households, institutions, interventions, resources, and indicators are connected.
+- How evidence supports or challenges project results.
+- How AI agents consume information and generate recommendations.
+- How decisions, approvals, and feedback influence project implementation.
+- How the project changes over time.
+
+The final result should be an interactive visual knowledge graph with multiple views, semantic search, entity exploration, relationship tracing, and drill-down capabilities.
+
+---
+
+## 2. Project context
+
+**Project:** Mignote (Aspiration) Project  
+**System:** Mignote AI  
+**Country:** Ethiopia  
+**Implementing partners:**
+1. EOTC-DICAC — Component 1, Addis Ababa.
+2. JeCCDO — Component 2, Debre Birhan.
+
+**Donor:** Embassy of the Kingdom of the Netherlands.
+
+**New project period:** September 2026–August 2029.  
+**New project budget:** €2.9 million.
+
+**Historical reference period:** September 2024–August 2026.  
+**Historical project budget:** €2.1 million.
+
+Maintain strict separation between historical actuals, current implementation data, and future targets. Do not automatically treat historical achievements as new project targets.
+
+---
+
+# 3. Core ontology architecture
+
+Create the ontology using a modular architecture with interconnected domains.
+
+The following are the mandatory ontology modules.
+
+## Module A: Institutional and governance ontology
+
+Represent the project's organizational and institutional ecosystem.
+
+Entities:
+- Mignote Project
+- Donor
+- Implementing Partner
+- EOTC-DICAC
+- JeCCDO
+- Project Coordination Unit
+- Programme Director
+- Project Manager
+- MEAL Officer
+- Livelihood Officer
+- Graduation Mentor
+- Protection and Gender Officer
+- Finance Officer
+- Field Officer
+- Community-Based Organization
+- Community Steering Committee
+- Government Institution
+- Local Administration
+- Technical Working Group
+- Community Representative
+- Service Provider
+- Financial Institution
+- Market Actor
+
+Relationships:
+- `FUNDED_BY`
+- `IMPLEMENTED_BY`
+- `COORDINATED_BY`
+- `MANAGED_BY`
+- `SUPERVISED_BY`
+- `REPORTS_TO`
+- `PARTNERS_WITH`
+- `REPRESENTS`
+- `PARTICIPATES_IN`
+- `APPROVES`
+- `ACCOUNTABLE_TO`
+- `PROVIDES_SERVICE_TO`
+
+Visualize the governance hierarchy while allowing users to explore cross-institutional relationships.
+
+## Module B: Geography and community ontology
+
+Entities:
+- Country
+- Region
+- City
+- Zone
+- Woreda
+- Kebele
+- Community
+- Village
+- Project Location
+- Implementation Site
+- Service Delivery Point
+- Market Location
+- Health Facility
+- School
+- Community Centre
+
+Relationships:
+- `LOCATED_IN`
+- `IMPLEMENTED_IN`
+- `SERVES`
+- `OPERATES_IN`
+- `ACCESSIBLE_FROM`
+- `REFERS_TO`
+- `COVERS`
+- `PART_OF`
+
+Connect Addis Ababa and Debre Birhan to their respective implementation components.
+
+Show geographical connections between households, communities, services, markets, CBOs, and implementing partners.
+
+Use geographic coordinates only when verified.
+
+## Module C: Beneficiary and household ontology
+
+Entities:
+- Beneficiary
+- Household
+- Household Member
+- Household Head
+- Woman
+- Youth
+- Person with Disability
+- Household Cohort
+- Target Group
+- Vulnerability Category
+- Eligibility Assessment
+- Household Registration
+- Household Profile
+- Household Visit
+- Household Assessment
+- Household Graduation Status
+- Household Referral
+
+Relationships:
+- `BELONGS_TO_HOUSEHOLD`
+- `MEMBER_OF`
+- `REGISTERED_IN`
+- `ASSESSED_BY`
+- `ELIGIBLE_FOR`
+- `ENROLLED_IN`
+- `RECEIVES_INTERVENTION`
+- `PARTICIPATES_IN`
+- `REFERRED_TO`
+- `LIVES_IN`
+- `GRADUATES_FROM`
+- `SUPPORTED_BY`
+
+Represent household-level and individual-level data separately.
+
+Support household lifecycle tracking:
+
+Registration → Eligibility Verification → Baseline Assessment → Intervention Planning → Implementation → Monitoring → Reassessment → Graduation → Post-Graduation Follow-up.
+
+Every household should have a unique system identifier. Use pseudonymous identifiers in general knowledge graph views.
+
+## Module D: Livelihood and economic empowerment ontology
+
+Represent the complete livelihood ecosystem.
+
+Entities:
+- Livelihood Intervention
+- Livelihood Roadmap
+- Graduation Roadmap
+- Self-Reliance Index (SRI)
+- SRI Domain
+- SRI Indicator
+- Livelihood Asset
+- Productive Asset
+- Business
+- Microenterprise
+- Income Source
+- Employment
+- Skills Training
+- Vocational Training
+- Business Development Service
+- Market Assessment
+- Market Opportunity
+- Value Chain
+- Producer Group
+- Cooperative
+- Business Mentor
+- Graduation Mentor
+- Income Assessment
+- Economic Empowerment Plan
+
+Relationships:
+- `HAS_ROADMAP`
+- `HAS_SRI_ASSESSMENT`
+- `MEASURED_BY`
+- `HAS_SRI_DOMAIN`
+- `HAS_INDICATOR`
+- `RECEIVES_ASSET`
+- `PARTICIPATES_IN_TRAINING`
+- `DEVELOPS_SKILL`
+- `ESTABLISHES_BUSINESS`
+- `GENERATES_INCOME_FROM`
+- `CONNECTED_TO_MARKET`
+- `SUPPORTED_BY_MENTOR`
+- `CONTRIBUTES_TO_GRADUATION`
+- `IMPROVES_SELF_RELIANCE`
+
+The system must show how livelihood interventions contribute to changes in household self-reliance.
+
+Do not invent the official 12 SRI domain names. Import and map the official domain definitions from approved project documents when available. Until then, represent them as configurable SRI domain entities.
+
+## Module E: VSLA and WEEG financial ontology
+
+Entities:
+- Village Savings and Loan Association (VSLA)
+- Women Economic Empowerment Group (WEEG)
+- Group Member
+- Group Leadership
+- Group Constitution
+- Savings Contribution
+- Savings Account
+- Loan
+- Loan Application
+- Loan Repayment
+- Interest
+- Social Fund
+- Group Capital
+- Startup Capital
+- Financial Literacy Training
+- Financial Transaction
+- Financial Institution
+- Financial Inclusion
+- Financial Performance
+- Group Financial Statement
+
+Relationships:
+- `MEMBER_OF_GROUP`
+- `GOVERNED_BY`
+- `CONTRIBUTES_SAVINGS_TO`
+- `APPLIES_FOR_LOAN`
+- `RECEIVES_LOAN`
+- `REPAID_BY`
+- `GENERATES_INTEREST`
+- `CONTRIBUTES_TO_SOCIAL_FUND`
+- `MANAGED_BY`
+- `RECEIVES_STARTUP_CAPITAL`
+- `PARTICIPATES_IN_FINANCIAL_TRAINING`
+- `CONTRIBUTES_TO_FINANCIAL_INCLUSION`
+
+Represent financial transactions as separate, auditable events.
+
+Include links between household economic status, group participation, savings, credit access, business development, income generation, and graduation outcomes.
+
+Do not expose individual financial records to unauthorized users.
+
+## Module F: Protection, gender, safeguarding and MHPSS ontology
+
+Entities:
+- Protection Service
+- Protection Risk
+- Safeguarding Concern
+- GBV Case
+- Child Protection Concern
+- Disability Inclusion Concern
+- Psychosocial Support
+- Mental Health and Psychosocial Support (MHPSS) Referral
+- Case Management
+- Referral Pathway
+- Protection Service Provider
+- Safeguarding Officer
+- Consent Record
+- Confidential Case Record
+- Risk Assessment
+- Follow-up Action
+- Incident Report
+
+Relationships:
+- `IDENTIFIED_THROUGH`
+- `REPORTED_BY`
+- `ASSESSED_BY`
+- `REFERRED_TO`
+- `RECEIVES_SUPPORT_FROM`
+- `REQUIRES_FOLLOW_UP`
+- `PROTECTED_BY`
+- `HAS_CONSENT_RECORD`
+- `CLOSED_BY_AUTHORIZED_OFFICER`
+
+**CRITICAL DATA PROTECTION REQUIREMENT**
+
+The protection ontology must be logically and operationally segregated from the general programme knowledge graph.
+
+Do not expose identifiable GBV, safeguarding, child protection, or confidential MHPSS case information through general graph searches, dashboards, AI agents, or visualizations.
+
+Use:
+- Pseudonymous case identifiers.
+- Strict role-based and attribute-based access controls.
+- Explicit consent and lawful processing rules.
+- Separate protected graph or secure data partition.
+- Minimal, non-identifying aggregate indicators for authorized MEL reporting.
+- Auditable access logs.
+- Human-controlled referral and case-management decisions.
+
+The general ontology may show that a protection service exists and that an authorized referral process is available, but must not reveal confidential case relationships.
+
+## Module G: Education, health and social development ontology
+
+Entities:
+- Education Intervention
+- Student
+- School
+- School Attendance
+- Education Support
+- Health Intervention
+- Health Facility
+- Community-Based Health Insurance (CBHI)
+- Health Insurance Enrollment
+- Health Service
+- Sanitation Intervention
+- Hygiene Promotion
+- Sanitary Pad Production
+- Social Cohesion
+- Community Participation
+- Social Capital
+- Inclusion Intervention
+
+Relationships:
+- `ENROLLED_IN_SCHOOL`
+- `ATTENDS`
+- `RECEIVES_EDUCATION_SUPPORT`
+- `ENROLLED_IN_CBHI`
+- `ACCESSes_HEALTH_SERVICE`
+- `PARTICIPATES_IN_HYGIENE_PROMOTION`
+- `BENEFITS_FROM_SANITATION`
+- `CONTRIBUTES_TO_SOCIAL_COHESION`
+- `PARTICIPATES_IN_COMMUNITY_ACTIVITY`
+
+## Module H: MEL and results framework ontology
+
+Create a comprehensive results-based management ontology.
+
+Entities:
+- Theory of Change
+- Impact
+- Outcome
+- Intermediate Outcome
+- Output
+- Activity
+- Input
+- Result Chain
+- LogFrame
+- Objective
+- Indicator
+- Indicator Definition
+- Baseline
+- Target
+- Actual Value
+- Milestone
+- Data Collection Event
+- Survey
+- Assessment
+- Monitoring Visit
+- Evaluation
+- Learning Question
+- Finding
+- Recommendation
+- Evidence
+- Data Source
+- Verification Document
+- Report
+- Reporting Period
+
+Relationships:
+- `CONTRIBUTES_TO`
+- `MEASURED_BY`
+- `HAS_BASELINE`
+- `HAS_TARGET`
+- `HAS_ACTUAL_VALUE`
+- `VERIFIED_BY`
+- `SUPPORTED_BY_EVIDENCE`
+- `DERIVED_FROM`
+- `REPORTED_IN`
+- `ANALYSED_DURING`
+- `GENERATES_FINDING`
+- `INFORMS_RECOMMENDATION`
+- `INFLUENCES_ADAPTATION`
+
+Build a connected results chain:
+
+Inputs → Activities → Outputs → Outcomes → Impact.
+
+Every indicator must be connected to:
+- Its formal definition.
+- Measurement unit.
+- Disaggregation dimensions.
+- Data collection methodology.
+- Baseline.
+- Target.
+- Actual observations.
+- Reporting period.
+- Responsible institution.
+- Evidence source.
+- Verification status.
+
+Enable users to trace every reported result back to its original data source.
+
+## Module I: Finance and resource management ontology
+
+Entities:
+- Project Budget
+- Budget Line
+- Funding Source
+- Financial Allocation
+- Expenditure
+- Disbursement
+- Financial Forecast
+- Burn Rate
+- Budget Variance
+- Currency
+- Exchange Rate
+- Inflation Rate
+- Financial Risk
+- Grant
+- Financial Approval
+- Financial Audit
+
+Relationships:
+- `ALLOCATED_TO`
+- `FUNDED_BY`
+- `DISBURSED_TO`
+- `SPENT_ON`
+- `APPROVED_BY`
+- `RECONCILED_WITH`
+- `REPORTED_IN`
+- `AFFECTED_BY_INFLATION`
+- `CONVERTED_AT_RATE`
+- `HAS_VARIANCE`
+
+Connect financial resources to project components, activities, outputs, beneficiaries, and results.
+
+Support EUR and ETB, with exchange rates recorded by source and effective date.
+
+## Module J: AI agent and decision intelligence ontology
+
+Represent the five core Mignote AI agents.
+
+1. Eligibility and Conflict-Sensitivity Agent.
+2. Livelihood Roadmap and Market Matching Agent.
+3. Adaptive Finance and Inflation Watch Agent.
+4. Protection and MHPSS Triage Agent.
+5. MEL Auditor and Donor Report Writer Agent.
+
+Additional entities:
+- AI Agent
+- Agent Task
+- Agent Input
+- Agent Output
+- Recommendation
+- Risk Alert
+- Decision
+- Human Reviewer
+- Approval
+- Rejection
+- Escalation
+- Model Version
+- Prompt Version
+- Confidence Score
+- Evidence Reference
+- Audit Log
+- Workflow
+- Human-in-the-Loop Checkpoint
+
+Relationships:
+- `PROCESSES`
+- `ANALYSES`
+- `GENERATES`
+- `RECOMMENDS`
+- `FLAGS_RISK`
+- `USES_EVIDENCE`
+- `REQUIRES_APPROVAL`
+- `REVIEWED_BY`
+- `APPROVED_BY`
+- `REJECTED_BY`
+- `ESCALATED_TO`
+- `EXECUTES_WORKFLOW`
+- `PRODUCES_AUDIT_LOG`
+
+Show the full lifecycle:
+
+Data Input → Agent Analysis → Evidence Review → Recommendation → Human Approval → Authorized Action → Monitoring → Feedback → Learning.
+
+AI agents must never silently modify beneficiary records, financial records, eligibility status, protection cases, or official MEL results.
+
+---
+
+# 4. Cross-domain relationship engine
+
+The most important feature is the ability to see connections between all ontology modules.
+
+Create a unified relationship layer that connects:
+
+1. Household ↔ Beneficiary ↔ Community.
+2. Household ↔ Eligibility ↔ Vulnerability.
+3. Household ↔ SRI ↔ Livelihood Roadmap.
+4. Household ↔ WEEG/VSLA ↔ Savings ↔ Credit.
+5. Household ↔ Training ↔ Business ↔ Income.
+6. Household ↔ Education ↔ Health ↔ Social Development.
+7. Household ↔ Protection Services, subject to strict confidentiality.
+8. Intervention ↔ Activity ↔ Output ↔ Outcome.
+9. Outcome ↔ Indicator ↔ Evidence ↔ Report.
+10. Budget ↔ Activity ↔ Output ↔ Beneficiary.
+11. Partner ↔ Component ↔ Location ↔ Beneficiary.
+12. AI Agent ↔ Data ↔ Recommendation ↔ Human Approval.
+13. Recommendation ↔ Decision ↔ Implementation ↔ Result.
+14. Monitoring Finding ↔ Learning ↔ Programme Adaptation.
+15. Market ↔ Livelihood ↔ Household Income ↔ Graduation.
+
+Every relationship must be directional where appropriate and have a clear semantic meaning.
+
+Each relationship should support:
+- Relationship ID.
+- Source entity.
+- Target entity.
+- Relationship type.
+- Description.
+- Validity period.
+- Source document or evidence.
+- Confidence or verification status, where appropriate.
+- Created by.
+- Last updated.
+- Access classification.
+
+---
+
+# 5. Ontology visualization interface
+
+Build a premium interactive knowledge graph interface with the following design characteristics:
+
+- JeCCDO-inspired navy blue, orange, white and green visual identity.
+- Modern enterprise dashboard layout.
+- Clear typography and accessible contrast.
+- Interactive nodes and directional relationship edges.
+- Expandable and collapsible graph clusters.
+- Smooth zoom, pan and node selection.
+- Search and filtering.
+- Relationship tracing.
+- Detail panels.
+- Multiple graph layouts.
+- English and Amharic interface support.
+
+## Main navigation
+
+Create the following sections:
+
+1. Knowledge Graph Overview
+2. Full Project Ontology
+3. Institutional Ecosystem
+4. Beneficiary and Household Network
+5. Livelihood and Graduation Network
+6. VSLA and WEEG Financial Network
+7. Protection and Safeguarding (restricted)
+8. MEL and Results Framework
+9. Finance and Resource Network
+10. AI Agent and Decision Network
+11. Cross-Domain Relationships
+12. Evidence and Data Provenance
+13. Ontology Schema Manager
+14. Data Quality and Validation
+
+## Screen 1: Knowledge Graph Overview
+
+Display:
+- Total entity count.
+- Total relationship count.
+- Number of ontology modules.
+- Number of verified relationships.
+- Number of data sources.
+- Number of active project components.
+- Number of connected indicators.
+- Number of active AI workflows.
+
+Show a large central graph with clusters representing the major ontology domains.
+
+Use different node shapes or colors to distinguish:
+- Institutions.
+- People and households.
+- Interventions.
+- Indicators and results.
+- Financial resources.
+- Evidence.
+- AI agents.
+- Geographic locations.
+
+Use clear edge labels and a legend.
+
+## Screen 2: Full Project Ontology Explorer
+
+Build a large interactive graph.
+
+Users must be able to:
+- Click a node.
+- View entity details.
+- Expand its relationships.
+- Collapse unrelated clusters.
+- Filter by ontology domain.
+- Search by entity name or ID.
+- View incoming relationships.
+- View outgoing relationships.
+- Trace the shortest path between two entities.
+- Show all entities connected within one, two or three relationship steps.
+- Highlight paths between selected entities.
+- Export graph views.
+
+Example exploration:
+
+Select a household.
+
+The graph should reveal:
+
+Household → Beneficiary → Eligibility Assessment → SRI Assessment → Livelihood Roadmap → Training → WEEG → Savings → Loan → Business → Income → Graduation Assessment → Outcome Indicator → MEL Report.
+
+The system must only display relationships supported by actual data or explicitly labelled demonstration data.
+
+## Screen 3: Cross-Domain Relationship Explorer
+
+Create a dedicated view showing how the programme's domains interact.
+
+Example:
+
+<PROJECT COMPONENT>
+→ IMPLEMENTING PARTNER
+→ PROJECT LOCATION
+→ HOUSEHOLD
+→ LIVELIHOOD INTERVENTION
+→ FINANCIAL EMPOWERMENT
+→ INCOME GENERATION
+→ SELF-RELIANCE
+→ GRADUATION
+→ OUTCOME INDICATOR
+→ DONOR REPORT.
+
+Allow users to select a starting entity and dynamically reveal all connected domains.
+
+## Screen 4: Entity 360° View
+
+When a user clicks an entity, display a comprehensive profile.
+
+For a household:
+- Basic pseudonymous profile.
+- Component and location.
+- Cohort.
+- Eligibility status.
+- SRI assessments.
+- Livelihood roadmap.
+- Interventions received.
+- Group participation.
+- Savings and financial inclusion indicators, subject to permissions.
+- Education and health service access.
+- Monitoring history.
+- Graduation status.
+- Connected project indicators.
+- Evidence and source references.
+- Authorized AI recommendations.
+
+For an indicator:
+- Definition.
+- Result framework position.
+- Baseline.
+- Target.
+- Actual values over time.
+- Disaggregation.
+- Data sources.
+- Verification status.
+- Responsible partner.
+- Connected activities and outcomes.
+- Reports in which it appears.
+
+For an AI agent:
+- Purpose.
+- Authorized data inputs.
+- Connected ontology modules.
+- Outputs.
+- Evidence references.
+- Human approval requirements.
+- Workflow status.
+- Model and prompt versions.
+- Audit trail.
+
+## Screen 5: Relationship Path Explorer
+
+Create a visual path-finding interface.
+
+Allow a user to select:
+
+- Starting entity.
+- Destination entity.
+- Relationship types.
+- Maximum path length.
+- Project component.
+- Reporting period.
+
+Example questions:
+- How does a household's participation in a WEEG contribute to self-reliance?
+- Which project activities contribute to a specific outcome indicator?
+- Which budget lines finance activities connected to an outcome?
+- Which institutions are responsible for implementing activities linked to a target?
+- Which evidence sources support a reported result?
+- Which AI recommendations were approved and subsequently implemented?
+
+Display the relationship chain as a visual path with explanatory text.
+
+## Screen 6: Ontology and Schema Manager
+
+Provide a controlled interface for authorized ontology administrators to:
+- Add an entity class.
+- Edit an entity definition.
+- Create a relationship type.
+- Define entity attributes.
+- Define cardinality.
+- Define constraints.
+- Set access classifications.
+- Define validation rules.
+- Map source-system fields.
+- Review ontology changes.
+- Approve schema versions.
+- Roll back changes.
+
+Never permit uncontrolled schema changes.
+
+---
+
+# 6. Data model and technical architecture
+
+Design the ontology using standards-based semantic modelling.
+
+Use:
+- RDF for graph representation.
+- OWL 2 for ontology definitions.
+- SKOS for controlled vocabularies and classifications.
+- SHACL for data validation.
+- PROV-O for data provenance.
+- Dublin Core terms where appropriate for metadata.
+- W3C ORG ontology for organizational structures where useful.
+- GeoSPARQL for geographic entities where appropriate.
+
+Provide a technology-independent conceptual model and a practical implementation architecture.
+
+Suggested graph database options:
+- Neo4j for property graph implementation.
+- GraphDB or Apache Jena Fuseki for RDF and SPARQL implementation.
+
+Do not assume that both databases are required. Recommend one primary architecture and explain how interoperability can be achieved.
+
+Provide:
+1. Conceptual ontology.
+2. Logical ontology.
+3. Physical graph schema.
+4. Entity class hierarchy.
+5. Relationship catalogue.
+6. Attribute catalogue.
+7. Controlled vocabularies.
+8. Data validation rules.
+9. Access-control model.
+10. Data provenance model.
+
+Use globally unique identifiers for entities and relationships.
+
+Support:
+- Entity versioning.
+- Temporal relationships.
+- Historical records.
+- Data lineage.
+- Source references.
+- Duplicate detection.
+- Entity resolution.
+- Record reconciliation.
+
+---
+
+# 7. Temporal and historical knowledge graph
+
+The system must understand that the project changes over time.
+
+Every relevant entity and relationship should support temporal context.
+
+Distinguish:
+- Historical project period: September 2024–August 2026.
+- New project period: September 2026–August 2029.
+- Annual reporting periods.
+- Quarterly reporting periods.
+- Monthly monitoring periods.
+- Cohort membership periods.
+- Intervention start and end dates.
+
+Store:
+- Valid from.
+- Valid to.
+- Recorded at.
+- Updated at.
+- Reporting period.
+- Project phase.
+
+Allow users to switch between historical, current, and target views.
+
+Never overwrite historical values with new project targets.
+
+---
+
+# 8. Knowledge graph intelligence
+
+Build an intelligence layer on top of the ontology.
+
+The system should support:
+
+### A. Semantic search
+
+Users can ask:
+
+- Show all households connected to livelihood interventions in Debre Birhan.
+- Show relationships between savings and graduation.
+- Which activities contribute to food security?
+- Which indicators have insufficient evidence?
+- Which interventions have the strongest connection to self-reliance outcomes?
+- Which organizations are responsible for a particular output?
+
+### B. Relationship analytics
+
+Calculate:
+- Highly connected entities.
+- Isolated entities.
+- Missing relationships.
+- Critical dependency chains.
+- Cross-domain connections.
+- Duplicate entities.
+- Unverified relationships.
+- Orphaned indicators.
+- Outcomes without linked activities.
+- Activities without linked outputs.
+- Results without evidence.
+
+### C. Impact pathway analysis
+
+Enable users to trace the logic between:
+
+Intervention → Behavioural Change → Economic Change → Household Resilience → Self-Reliance → Graduation → Sustainable Community Development.
+
+Do not claim that a relationship proves causation. Distinguish logical contribution, observed association, and independently established causal evidence.
+
+### D. Knowledge gap detection
+
+Identify:
+- Missing source documents.
+- Undefined indicators.
+- Missing baselines.
+- Missing targets.
+- Incomplete relationships.
+- Unverified results.
+- Missing data ownership.
+- Missing evidence.
+- Outdated records.
+
+Generate recommendations for improving the ontology and project information architecture.
+
+---
+
+# 9. Data provenance and evidence traceability
+
+Every important entity, attribute, and relationship should be traceable to its source.
+
+Support:
+- Source document.
+- Document title.
+- Page number.
+- Section.
+- File reference.
+- Source institution.
+- Collection date.
+- Data owner.
+- Verification status.
+- Approval status.
+- Reporting period.
+
+Clearly distinguish:
+- Verified project data.
+- Imported historical data.
+- User-entered data.
+- AI-generated suggestions.
+- Demonstration data.
+- Unverified information.
+
+AI-generated relationships must be labelled as proposed until reviewed and approved.
+
+Do not allow AI-generated content to become verified project evidence automatically.
+
+---
+
+# 10. Interactive graph behaviour
+
+Implement the following interactions:
+
+1. Click node → open entity detail panel.
+2. Double-click node → expand connected entities.
+3. Hover node → show short description.
+4. Click edge → show relationship definition and provenance.
+5. Search entity → highlight matching nodes.
+6. Select two nodes → calculate relationship paths.
+7. Filter by domain → show relevant clusters.
+8. Filter by component → show component-specific network.
+9. Filter by reporting period → show temporal graph.
+10. Select a relationship type → highlight all matching edges.
+11. Select an indicator → trace all linked activities and evidence.
+12. Select a household → display its authorized intervention and outcome network.
+13. Toggle historical/current/target data.
+14. Export graph as PNG, SVG, PDF or structured graph data.
+
+Use progressive disclosure to avoid overwhelming the user with thousands of nodes.
+
+Provide predefined graph views and allow custom exploration.
+
+---
+
+# 11. AI ontology assistant
+
+Create an AI-powered conversational assistant connected to the ontology.
+
+It should answer questions such as:
+
+- What are the main entities in the Mignote Project?
+- How are the two project components interconnected?
+- How does a WEEG contribute to household graduation?
+- Which interventions are linked to each SRI domain?
+- How does project funding connect to programme outcomes?
+- Which indicators lack evidence?
+- What are the relationships between project activities and the Theory of Change?
+- Which organizations contribute to a specific result?
+
+Every answer must include:
+- Relevant entities.
+- Relevant relationships.
+- Source references.
+- Evidence status.
+- Reporting period.
+- Any important limitations.
+
+The assistant must not invent missing connections or present assumptions as established facts.
+
+---
+
+# 12. Security and governance
+
+Implement:
+- Role-based access control.
+- Attribute-based access control.
+- Least-privilege access.
+- Data classification.
+- Encryption.
+- Audit logs.
+- Consent management.
+- Secure API access.
+- Restricted ontology modules.
+- Separate confidential protection data environment.
+
+Role-specific access:
+
+**Programme Director / Donor**
+- Aggregated programme-wide ontology.
+- Results and institutional relationships.
+- Financial and performance summaries.
+- Approved evidence.
+
+**MEAL Officer**
+- Indicators.
+- Evidence.
+- Results chains.
+- Data quality.
+- Monitoring and evaluation relationships.
+
+**Livelihood Officer / Graduation Mentor**
+- Authorized household livelihood profiles.
+- SRI assessments.
+- Livelihood roadmaps.
+- WEEG and VSLA programme information.
+
+**Protection and Gender Officer**
+- Authorized confidential protection environment.
+- Restricted case relationships.
+- Referral and safeguarding information.
+
+**CBO / Steering Committee**
+- Authorized community-level programme relationships.
+- Aggregated results.
+- Community participation and feedback.
+
+Never expose confidential information through graph visualizations, search suggestions, exports, AI summaries, or inferred relationships.
+
+---
+
+# 13. Required outputs
+
+Generate the following deliverables:
+
+1. Complete Mignote AI ontology blueprint.
+2. Entity class hierarchy.
+3. Detailed relationship catalogue.
+4. Entity attribute dictionary.
+5. Cross-domain relationship matrix.
+6. Conceptual knowledge graph diagram.
+7. Detailed visual graph for each ontology module.
+8. Unified interconnected knowledge graph.
+9. Temporal knowledge graph architecture.
+10. RDF/OWL ontology definitions.
+11. SHACL validation examples.
+12. Neo4j property graph schema and Cypher examples, if Neo4j is selected.
+13. SPARQL examples, if RDF is selected.
+14. Example entity and relationship JSON schemas.
+15. Data provenance architecture.
+16. Role-based access and security architecture.
+17. Interactive graph exploration interface.
+18. Knowledge graph analytics dashboard.
+19. Semantic search interface.
+20. AI ontology assistant.
+21. Sample demonstration dataset.
+22. Data integration and implementation roadmap.
+
+---
+
+# 14. Quality assurance and acceptance criteria
+
+The solution is complete only when:
+
+- Every core project domain is represented.
+- All ontology modules have explicit relationships.
+- Cross-domain relationships are discoverable.
+- Every important relationship has a defined semantic meaning.
+- Entities have unique identifiers.
+- Historical and new project periods are distinguishable.
+- Evidence provenance is traceable.
+- Indicators connect to results, activities, and evidence.
+- Financial resources connect to activities and outcomes.
+- Household interventions connect to relevant results.
+- AI agents connect to authorized data, recommendations, approvals, and audit trails.
+- Protection information remains confidential.
+- Unverified information is clearly labelled.
+- Users can explore entity-to-entity relationship paths.
+- The graph remains usable at large scale through filtering and progressive expansion.
+
+## Final instruction
+
+Do not produce only a theoretical ontology document.
+
+Build a visually compelling, interactive, working ontology exploration experience.
+
+Start with the unified Mignote AI knowledge graph, then progressively expand its modules.
+
+The most important visual objective is to make the entire Mignote Project ecosystem understandable at a glance while allowing users to drill down into any entity, relationship, intervention, indicator, institution, evidence source, or AI decision.
+
+The graph should answer one fundamental question:
+
+**How is everything in the Mignote Project connected, how does each connection contribute to sustainable household self-reliance, and what evidence demonstrates that contribution?**

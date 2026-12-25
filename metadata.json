@@ -1,0 +1,6 @@
+{
+  "name": "Mignote AI",
+  "description": "Intelligent Programme Management for Sustainable Self-Reliance — Multi-Agent Humanitarian MEAL, Livelihoods, Finance & Safeguarding Platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
