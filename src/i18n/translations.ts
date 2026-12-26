@@ -1,35 +1,65 @@
 import { Language, UserRole } from '../types/mignote';
 
 export const ROLE_META: Record<UserRole, { en: string; am: string; short: string; description: string }> = {
-  DIRECTOR_DONOR: {
-    en: 'Programme Director / Donor',
-    am: 'የፕሮግራም ዳይሬክተር / ለጋሽ',
-    short: 'Director / Donor',
-    description: 'Aggregated KPIs, LogFrame, budgets, donor reports. No identifiable household or protection narratives.',
+  SYSTEM_ADMIN: {
+    en: 'System Administrator',
+    am: 'የስርዓት አስተዳዳሪ',
+    short: 'System Admin',
+    description: 'Full administrator access across all modules, reports, finance, personal records, user accounts, audit logs, backups, and Protection Vault (all actions audit-logged).',
+  },
+  EOTC_DICAC_LEAD: {
+    en: 'EOTC-DICAC Programme Lead',
+    am: 'የEOTC-DICAC ፕሮግራም መሪ',
+    short: 'DICAC Lead',
+    description: 'Both components, governance approvals, final donor report sign-off, backups. No protection vault narratives.',
+  },
+  JECCDO_COORDINATOR: {
+    en: 'JeCCDO Project Coordinator',
+    am: 'የJeCCDO ፕሮጀክት አስተባባሪ',
+    short: 'JeCCDO Coord.',
+    description: 'Component 2 (Debre Birhan) operations, approvals, and report sign-off. No Component 1 personal data or vault.',
   },
   MEAL_OFFICER: {
     en: 'MEAL Officer',
     am: 'የMEL ባለሙያ',
     short: 'MEAL Officer',
-    description: 'Full LogFrame, SRI, data quality, reconciliation, Report Studio. Aggregated protection stats only.',
+    description: 'LogFrame, SRI, data quality, reconciliation, Report Studio validation. Suppressed aggregate protection stats only.',
   },
-  LIVELIHOOD_MENTOR: {
-    en: 'Livelihood Officer / Mentor',
-    am: 'የኑሮ ማሻሻያ / መንቶር',
-    short: 'Livelihood Mentor',
-    description: 'Assigned households (25–35 caseload), intake, roadmaps, SRI, home visits, business plans, grants.',
+  LIVELIHOOD_OFFICER: {
+    en: 'Livelihood Officer',
+    am: 'የኑሮ ማሻሻያ ባለሙያ',
+    short: 'Livelihood Off.',
+    description: 'Household intake, livelihood roadmaps, business plans, training, grants, and VSLA/WEEG monitoring.',
+  },
+  MENTOR: {
+    en: 'Field Mentor',
+    am: 'የመስክ መንቶር',
+    short: 'Mentor',
+    description: 'Own assigned household caseload (25–35 HH), fortnightly visits, SRI reviews, and draft roadmaps.',
   },
   PROTECTION_OFFICER: {
     en: 'Protection / Gender Officer',
     am: 'የጥበቃ / የሥርዓተ-ጾታ ባለሙያ',
-    short: 'Protection Officer',
-    description: 'Exclusive access to the Segregated Protection Vault, CBCM complaints, consent gates, referrals.',
+    short: 'Protection Off.',
+    description: 'Exclusive access to the encrypted Segregated Protection Vault, consent gates, referrals, and CBCM triage.',
   },
-  CBO_COMMITTEE: {
-    en: 'CBO / Steering Committee',
-    am: 'የማህበረሰብ ድርጅት / ስቲሪንግ ኮሚቴ',
-    short: 'CBO Committee',
-    description: 'Selection validation, WEEG participation, revolving funds, repayment summaries, assigned approvals.',
+  FINANCE_OFFICER: {
+    en: 'Finance Officer',
+    am: 'የፋይናንስ ባለሙያ',
+    short: 'Finance Officer',
+    description: 'VSLA/WEEG ledgers, loan policies, grant disbursements, and financial reconciliation. No health or vault data.',
+  },
+  CBO_OFFICER: {
+    en: 'CBO Officer',
+    am: 'የማህበረሰብ ድርጅት ባለሙያ',
+    short: 'CBO Officer',
+    description: 'Scoped exclusively to assigned CBO union WEEG groups, savings/loan summaries, and community accountability.',
+  },
+  DONOR_STEERING: {
+    en: 'Donor / Steering Committee',
+    am: 'ለጋሽ / ስቲሪንግ ኮሚቴ',
+    short: 'Donor / SC',
+    description: 'Read-only aggregated dashboards, LogFrame, and approved donor reports. No identifiable household or vault data.',
   },
 };
 

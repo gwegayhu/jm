@@ -33,8 +33,11 @@ interface ProtectionTriageRec {
 export const SafeguardingVault: React.FC = () => {
   const {
     role,
+    permissions,
+    authFetch,
     language,
     protectionCases,
+    vaultLoading,
     addProtectionCase,
     updateProtectionCase,
     recordAgentRun,
@@ -58,11 +61,11 @@ export const SafeguardingVault: React.FC = () => {
   const [redactPreview, setRedactPreview] = useState<string | null>(null);
 
   // Strict authorization boundary
-  if (role !== 'PROTECTION_OFFICER') {
+  if (!permissions.canAccessVault) {
     return (
       <RestrictedAccessView
         title="Segregated Protection Vault — Access Denied"
-        description="This module enforces a strict authorization boundary. Only authorized Protection / Gender Officers may access protection cases, CBCM narratives, consent records, or referral packets. General MEL, livelihood, CBO, and donor roles receive only non-identifying aggregated statistics."
+        description="This module enforces a strict server-verified authorization boundary. Only authorized Protection / Gender Officers may access protection cases, CBCM narratives, consent records, or referral packets. General MEL, livelihood, CBO, admin, and donor roles receive only non-identifying aggregated statistics."
         currentRole={ROLE_META[role].short}
         requiredRole="Protection / Gender Officer"
       />
@@ -71,9 +74,9 @@ export const SafeguardingVault: React.FC = () => {
 
   const runPiiRedactionTest = async () => {
     if (!narrative.trim()) return;
-    const res = await fetch('/api/redact', {
+    const res = await authFetch('/api/redact', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-mignote-role': role },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: narrative }),
     });
     const data = await res.json();
@@ -92,11 +95,10 @@ export const SafeguardingVault: React.FC = () => {
     setReferralPacket(null);
     try {
       const caseRef = `VAULT-2026-${String(protectionCases.length + 1).padStart(3, '0')}`;
-      const res = await fetch('/api/agents/protection-triage', {
+      const res = await authFetch('/api/agents/protection-triage', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-mignote-role': role,
         },
         body: JSON.stringify({
           case_ref: caseRef,
@@ -118,33 +120,25 @@ export const SafeguardingVault: React.FC = () => {
     }
   };
 
-  const handleSaveCase = () => {
-    const ref = `VAULT-2026-${String(protectionCases.length + 1).padStart(3, '0')}`;
-    const newCase: ProtectionCase = {
-      id: `PROT-${String(protectionCases.length + 1).padStart(4, '0')}`,
-      case_ref: ref,
+  const handleSaveCase = async () => {
+    const saved = await addProtectionCase({
       component,
-      date_received: new Date().toISOString().slice(0, 10),
       channel,
       anonymous,
       category: envelope?.recommendation.classification ?? category,
       severity: envelope?.recommendation.severity ?? severity,
       consent_verified: consentVerified,
-      consent_documented_at: consentVerified ? new Date().toISOString() : null,
-      assigned_officer: 'Authorized Protection Officer',
-      follow_up_status: consentVerified && referralPacket ? 'Proposed Referral' : 'Open - Triage',
       restricted_summary_redacted: narrative.trim() || 'Anonymous intake logged without narrative.',
       referral_facility: consentVerified ? selectedFacility : null,
       agent_triage_notes: envelope?.recommendation.survivor_centred_guidance ?? null,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    };
-    addProtectionCase(newCase);
-    setNarrative('');
-    setConsentVerified(false);
-    setReferralPacket(null);
-    setEnvelope(null);
-    setRedactPreview(null);
+    });
+    if (saved) {
+      setNarrative('');
+      setConsentVerified(false);
+      setReferralPacket(null);
+      setEnvelope(null);
+      setRedactPreview(null);
+    }
   };
 
   const handleGenerateReferralPacket = () => {
@@ -355,8 +349,14 @@ export const SafeguardingVault: React.FC = () => {
 
         {/* Active Vault Case Register + Service Directory */}
         <div className="xl:col-span-6 space-y-5">
-          <SectionCard title="Restricted Vault Case Register" subtitle={`${protectionCases.length} pseudonymous synthetic cases`}>
+          <SectionCard title="Restricted Vault Case Register" subtitle={vaultLoading ? 'Decrypting authorized vault…' : `${protectionCases.length} pseudonymous synthetic cases (AES-256-GCM server vault)`}>
             <div className="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+              {vaultLoading && (
+                <div className="p-4 text-[12px] text-[#5B6E87] text-center">Loading encrypted records…</div>
+              )}
+              {!vaultLoading && protectionCases.length === 0 && (
+                <div className="p-4 text-[12px] text-[#5B6E87] text-center">No records loaded from the encrypted vault.</div>
+              )}
               {protectionCases.map((c) => (
                 <div key={c.id} className="p-3.5 rounded-[10px] border border-[#E1E9F2] bg-[#F5F9FE] text-[12px]">
                   <div className="flex flex-wrap items-center justify-between gap-2">

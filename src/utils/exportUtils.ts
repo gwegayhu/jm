@@ -9,19 +9,24 @@ export interface ExportMeta {
   sourceRef: string;
 }
 
+export function escapeCsvCell(val: unknown): string {
+  let s = String(val ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) {
+    s = `'${s}`;
+  }
+  if (s.includes(',') || s.includes('"') || s.includes('\n') || s.includes('\r')) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
 export function exportToCsv(
   filename: string,
   headers: string[],
   rows: Array<Array<string | number | boolean | null | undefined>>,
   meta: ExportMeta
 ): void {
-  const esc = (val: unknown) => {
-    const s = String(val ?? '');
-    if (s.includes(',') || s.includes('"') || s.includes('\n')) {
-      return `"${s.replace(/"/g, '""')}"`;
-    }
-    return s;
-  };
+  const esc = escapeCsvCell;
 
   const metaLines = [
     `# Export: ${meta.title}`,
@@ -76,23 +81,29 @@ export function formatShortDate(iso: string | null): string {
 }
 
 export function canAccessRoute(role: UserRole, path: string): boolean {
+  if (role === 'SYSTEM_ADMIN') return true;
   if (path === '/safeguarding') return role === 'PROTECTION_OFFICER';
-  if (role === 'DIRECTOR_DONOR') {
-    return ['/', '/mel', '/reports', '/ontology', '/finance', '/education-health', '/approvals', '/agents', '/data-quality', '/cbcm', '/settings'].includes(path);
+  switch (role) {
+    case 'EOTC_DICAC_LEAD':
+    case 'JECCDO_COORDINATOR':
+      return path !== '/safeguarding';
+    case 'MEAL_OFFICER':
+      return path !== '/safeguarding';
+    case 'LIVELIHOOD_OFFICER':
+      return ['/', '/intake', '/beneficiaries', '/roadmaps', '/sri', '/home-visits', '/finance', '/cbcm', '/approvals', '/ontology'].includes(path);
+    case 'MENTOR':
+      return ['/', '/intake', '/beneficiaries', '/roadmaps', '/sri', '/home-visits', '/cbcm', '/ontology'].includes(path);
+    case 'PROTECTION_OFFICER':
+      return ['/', '/safeguarding', '/cbcm', '/approvals', '/agents', '/ontology'].includes(path);
+    case 'FINANCE_OFFICER':
+      return ['/', '/finance', '/mel', '/reports', '/approvals', '/agents', '/data-quality', '/ontology', '/settings'].includes(path);
+    case 'CBO_OFFICER':
+      return ['/', '/finance', '/education-health', '/cbcm', '/ontology'].includes(path);
+    case 'DONOR_STEERING':
+      return ['/', '/mel', '/reports', '/finance', '/education-health', '/data-quality', '/cbcm', '/ontology'].includes(path);
+    default:
+      return false;
   }
-  if (role === 'MEAL_OFFICER') {
-    return path !== '/safeguarding';
-  }
-  if (role === 'LIVELIHOOD_MENTOR') {
-    return ['/', '/intake', '/beneficiaries', '/roadmaps', '/sri', '/home-visits', '/finance', '/cbcm', '/approvals', '/ontology'].includes(path);
-  }
-  if (role === 'PROTECTION_OFFICER') {
-    return ['/', '/safeguarding', '/cbcm', '/approvals', '/agents', '/ontology', '/settings'].includes(path);
-  }
-  if (role === 'CBO_COMMITTEE') {
-    return ['/', '/finance', '/beneficiaries', '/cbcm', '/approvals', '/education-health', '/ontology'].includes(path);
-  }
-  return true;
 }
 
 export function smallCellSuppress(count: number): string {

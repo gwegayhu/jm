@@ -15,7 +15,7 @@ import { RestrictedAccessView, SectionCard, StatusLabel } from '../components/Sh
 import { ROLE_META } from '../i18n/translations';
 
 export const SRIMonitoring: React.FC = () => {
-  const { role, visibleHouseholds, sriAssessments, updateSRIAssessment } = useMignote();
+  const { role, permissions, visibleHouseholds, sriAssessments, updateSRIAssessment } = useMignote();
   const [selectedHH, setSelectedHH] = useState<string>(visibleHouseholds[0]?.id ?? 'HH-0001');
   const [editCode, setEditCode] = useState('7');
   const [editScore, setEditScore] = useState(72);
@@ -32,13 +32,13 @@ export const SRIMonitoring: React.FC = () => {
     }));
   }, [assessment]);
 
-  if (role === 'DIRECTOR_DONOR' || role === 'PROTECTION_OFFICER' || role === 'CBO_COMMITTEE') {
+  if (!permissions.canAccessPersonalRecords) {
     return (
       <RestrictedAccessView
         title="Household SRI Assessment Restricted"
-        description="Individual Self-Reliance Index assessments are accessible to MEAL Officers and assigned Livelihood Mentors. Aggregated SRI progress appears on the Executive Dashboard."
+        description="Individual Self-Reliance Index assessments are accessible to authorized programme leads, MEAL Officers, Livelihood Officers, and assigned Mentors. Aggregated SRI progress appears on the Executive Dashboard."
         currentRole={ROLE_META[role].short}
-        requiredRole="MEAL Officer or Livelihood Mentor"
+        requiredRole="MEAL Officer, Livelihood Officer, Mentor, or Programme Lead"
       />
     );
   }

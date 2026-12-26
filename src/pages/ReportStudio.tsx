@@ -21,7 +21,10 @@ interface Agent5Draft {
 export const ReportStudio: React.FC = () => {
   const {
     role,
+    permissions,
+    authFetch,
     logframeIndicators,
+    openReconciliationCount,
     reports,
     addReport,
     updateReportStatus,
@@ -50,9 +53,9 @@ export const ReportStudio: React.FC = () => {
         (i) => component === 'ALL' || i.component === component
       );
 
-      const res = await fetch('/api/agents/mel-report', {
+      const res = await authFetch('/api/agents/mel-report', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-mignote-role': role },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           component,
           reporting_frequency: frequency,
@@ -334,10 +337,20 @@ export const ReportStudio: React.FC = () => {
                 ))}
               </div>
 
+              {/* Open Reconciliation Dispute Lock Banner */}
+              {openReconciliationCount > 0 && (
+                <div className="p-3 rounded-[10px] bg-[#FFF4E3] border border-[#F7D49B] flex items-start gap-2 text-[12px] text-[#8A4608] no-print">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#D97706]" />
+                  <span>
+                    <strong>FINAL Approval Locked:</strong> {openReconciliationCount} unresolved conflict(s) remain OPEN in the Data Reconciliation Register. Resolve or document formal sign-off before approving a FINAL donor report.
+                  </span>
+                </div>
+              )}
+
               {/* Approval Pipeline Controls */}
               <div className="pt-4 border-t border-[#E1E9F2] flex flex-wrap items-center justify-between gap-3 no-print">
                 <div className="text-[11.5px] text-[#5B6E87]">
-                  Draft → MEAL Validated → Programme Director Final
+                  Draft → MEAL Validated → EOTC-DICAC / JeCCDO Lead Final
                   {activeReport.validated_by && ` · Validated by ${activeReport.validated_by}`}
                   {activeReport.approved_by && ` · Approved by ${activeReport.approved_by}`}
                 </div>
@@ -345,7 +358,7 @@ export const ReportStudio: React.FC = () => {
                   {activeReport.status === 'DRAFT_REPORT' && (
                     <button
                       type="button"
-                      disabled={role !== 'MEAL_OFFICER'}
+                      disabled={!permissions.canValidateReport}
                       onClick={() =>
                         updateReportStatus(activeReport.id, 'MEAL_VALIDATED', 'MEAL Officer validated evidence citations.')
                       }
@@ -357,13 +370,21 @@ export const ReportStudio: React.FC = () => {
                   {activeReport.status === 'MEAL_VALIDATED' && (
                     <button
                       type="button"
-                      disabled={role !== 'DIRECTOR_DONOR'}
-                      onClick={() =>
-                        updateReportStatus(activeReport.id, 'FINAL_REPORT', 'Programme Director approved final donor report.')
+                      disabled={!permissions.canApproveFinalReport || openReconciliationCount > 0}
+                      title={
+                        openReconciliationCount > 0
+                          ? `Blocked: ${openReconciliationCount} open dispute(s) in Data Reconciliation Register.`
+                          : !permissions.canApproveFinalReport
+                            ? 'Only EOTC-DICAC Lead or JeCCDO Coordinator can approve FINAL reports.'
+                            : 'Approve final donor report'
                       }
-                      className="px-4 py-2 text-[12px] font-medium rounded-[10px] bg-[#0E8A44] text-white inline-flex items-center gap-1.5 disabled:opacity-40"
+                      onClick={() =>
+                        updateReportStatus(activeReport.id, 'FINAL_REPORT', 'Leadership approved final donor report after reconciliation cleared.')
+                      }
+                      className="px-4 py-2 text-[12px] font-medium rounded-[10px] bg-[#0E8A44] text-white inline-flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Approve FINAL
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      {openReconciliationCount > 0 ? `FINAL Locked (${openReconciliationCount} Open)` : 'Approve FINAL'}
                     </button>
                   )}
                 </div>

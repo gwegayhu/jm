@@ -163,6 +163,8 @@ export const ExecutiveDashboard: React.FC = () => {
     decideApproval,
     agentRuns,
     aggregatedProtectionStats,
+    permissions,
+    openReconciliationCount,
     role,
   } = useMignote();
 
@@ -263,7 +265,7 @@ export const ExecutiveDashboard: React.FC = () => {
     ? 100
     : Math.min(100, Math.round((totalSavingsDemo / 1_060_471) * 100));
   const savSubtext = isHistoricalView
-    ? 'Target ≥ ETB 1M · 106%'
+    ? 'Disputed · Endline 1.58M vs AR 1.06M'
     : `Demo ledger · ${scopedGroups.length} active groups`;
 
   // KPI 4: CBHI households
@@ -272,7 +274,7 @@ export const ExecutiveDashboard: React.FC = () => {
     ? 100
     : Math.min(100, Math.round((demoCbhiTotal / 437) * 100));
   const cbhiSubtext = isHistoricalView
-    ? 'Target 437 · 100% achieved'
+    ? 'Disputed · Endline 910 vs AR 694'
     : `Demo cycle · Hist. ref 437`;
 
   const sriTrajectoryData = useMemo(() => {
@@ -557,8 +559,21 @@ export const ExecutiveDashboard: React.FC = () => {
               <Coins className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[12px] font-medium text-[#5B6E87] leading-tight">
-                Community savings
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="text-[12px] font-medium text-[#5B6E87] leading-tight">
+                  Community savings
+                </span>
+                {openReconciliationCount > 0 && (
+                  <span
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate('/data-quality');
+                    }}
+                    className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FFF4E3] text-[#9A4E0B] border border-[#F7D49B] whitespace-nowrap"
+                  >
+                    Disputed
+                  </span>
+                )}
               </div>
               <div className="text-[20px] sm:text-[22px] font-extrabold tabular-nums text-[#0D2240] tracking-[-0.025em] leading-tight mt-1 whitespace-nowrap">
                 {savValueLabel}
@@ -586,8 +601,21 @@ export const ExecutiveDashboard: React.FC = () => {
               <Plus className="w-6 h-6 stroke-[2.8]" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[12px] font-medium text-[#5B6E87] leading-tight">
-                CBHI households
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="text-[12px] font-medium text-[#5B6E87] leading-tight">
+                  CBHI households
+                </span>
+                {openReconciliationCount > 0 && (
+                  <span
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate('/data-quality');
+                    }}
+                    className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FFF4E3] text-[#9A4E0B] border border-[#F7D49B] whitespace-nowrap"
+                  >
+                    Disputed
+                  </span>
+                )}
               </div>
               <div className="text-[24px] sm:text-[26px] font-extrabold tabular-nums text-[#0D2240] tracking-[-0.025em] leading-tight mt-0.5">
                 {cbhiValue.toLocaleString()}
@@ -613,9 +641,14 @@ export const ExecutiveDashboard: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2 min-w-0">
               <TrendingUp className="w-4.5 h-4.5 text-[#0E8A44] shrink-0" />
-              <h2 className="text-[15px] font-bold text-[#0D2240] tracking-[-0.015em]">
-                Self-Reliance Progress
-              </h2>
+              <div className="min-w-0">
+                <h2 className="text-[15px] font-bold text-[#0D2240] tracking-[-0.015em]">
+                  Self-Reliance Progress
+                </h2>
+                <div className="text-[10.5px] font-medium text-[#5B6E87]">
+                  Historical Ref / Demo Series · Not live calculated actuals
+                </div>
+              </div>
             </div>
             <div className="relative">
               <select
@@ -834,7 +867,7 @@ export const ExecutiveDashboard: React.FC = () => {
               <div className="divide-y divide-[#EEF3F9]">
                 {pendingApprovals.map((apr) => {
                   const isProtected = apr.request_type === 'PROTECTION_WORKFLOW_TASK';
-                  const canReviewProtected = !isProtected || role === 'PROTECTION_OFFICER';
+                  const canReviewProtected = !isProtected || permissions.canAccessVault;
                   return (
                     <div
                       key={apr.id}
@@ -1071,8 +1104,8 @@ export const ExecutiveDashboard: React.FC = () => {
                       <div className="text-[16px] font-extrabold tabular-nums text-[#0D2240] leading-tight">
                         502
                       </div>
-                      <div className="text-[11px] font-medium text-[#4A5F79]">
-                        Students Supported · Hist.
+                      <div className="text-[11px] font-medium text-[#9A4E0B]">
+                        Students · Hist. {openReconciliationCount > 0 ? '(Disputed: 502 vs 254)' : ''}
                       </div>
                     </div>
                   </div>

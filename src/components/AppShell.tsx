@@ -29,11 +29,14 @@ import {
   Search,
   CornerDownLeft,
   Network,
+  LogOut,
+  KeyRound,
 } from 'lucide-react';
 import { useMignote } from '../context/MignoteContext';
 import { ROLE_META, t } from '../i18n/translations';
-import { CohortId, ComponentId, UserRole } from '../types/mignote';
+import { CohortId, ComponentId } from '../types/mignote';
 import { canAccessRoute } from '../utils/exportUtils';
+import { ChangePasswordModal } from './ChangePasswordModal';
 
 interface NavItemDef {
   path: string;
@@ -128,7 +131,8 @@ const SidebarBottomMotif: React.FC = () => (
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
     role,
-    setRole,
+    currentUser,
+    signOut,
     language,
     setLanguage,
     componentFilter,
@@ -136,11 +140,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     cohortFilter,
     setCohortFilter,
     pendingApprovalCount,
+    openReconciliationCount,
     unreadNotificationCount,
     notifications,
     markNotificationRead,
-    households,
-    savingsGroups,
+    visibleHouseholds,
+    visibleSavingsGroups,
     toast,
     clearToast,
   } = useMignote();
@@ -151,6 +156,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const [showSecondary, setShowSecondary] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
+  const [pwModalOpen, setPwModalOpen] = useState(false);
   const cmdInputRef = useRef<HTMLInputElement>(null);
 
   const location = useLocation();
@@ -184,11 +190,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const utilityItems = NAV_ITEMS.filter((i) => i.section === 'utility');
   const isSecondaryActive = secondaryItems.some((i) => i.path === location.pathname);
 
-  const handleRoleSwitch = (nextRole: UserRole) => {
-    setRole(nextRole);
-    if (!canAccessRoute(nextRole, location.pathname)) {
-      navigate('/');
-    }
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/');
   };
 
   // Search results for Command Palette
@@ -206,7 +210,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
     const matchedHH =
       q.length >= 2 && canAccessRoute(role, '/beneficiaries')
-        ? households
+        ? visibleHouseholds
             .filter(
               (h) =>
                 h.id.toLowerCase().includes(q) ||
@@ -218,7 +222,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
     const matchedGroups =
       q.length >= 2 && canAccessRoute(role, '/finance')
-        ? savingsGroups
+        ? visibleSavingsGroups
             .filter(
               (g) =>
                 g.name.toLowerCase().includes(q) ||
@@ -228,7 +232,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         : [];
 
     return { pages, matchedHH, matchedGroups };
-  }, [cmdQuery, role, language, households, savingsGroups]);
+  }, [cmdQuery, role, language, visibleHouseholds, visibleSavingsGroups]);
 
   const markAllVisibleRead = () => {
     visibleNotifications.filter((n) => !n.read).forEach((n) => markNotificationRead(n.id));
@@ -267,6 +271,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             {isApprovals && pendingApprovalCount > 0 && (
               <span className="px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-mono font-bold tabular-nums leading-none">
                 {pendingApprovalCount}
+              </span>
+            )}
+            {item.path === '/data-quality' && openReconciliationCount > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full bg-[#F58220] text-white text-[10px] font-mono font-bold tabular-nums leading-none">
+                {openReconciliationCount}
               </span>
             )}
           </>
@@ -395,9 +404,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <LayoutGrid className="w-3.5 h-3.5 text-[#0D2240] absolute left-3 pointer-events-none" />
                 <select
                   value={componentFilter}
+                  disabled={currentUser?.scope.component !== 'ALL'}
                   onChange={(e) => setComponentFilter(e.target.value as ComponentId)}
                   aria-label="Component selector"
-                  className="h-9 pl-8.5 pr-7 text-[12.5px] font-semibold bg-white border border-[#D4DFEC] rounded-[10px] text-[#0D2240] hover:border-[#A9BDD4] focus:outline-none focus:ring-2 focus:ring-[#0057B8]/20 appearance-none cursor-pointer transition-colors"
+                  className="h-9 pl-8.5 pr-7 text-[12.5px] font-semibold bg-white border border-[#D4DFEC] rounded-[10px] text-[#0D2240] hover:border-[#A9BDD4] disabled:opacity-75 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#0057B8]/20 appearance-none cursor-pointer transition-colors"
                 >
                   <option value="ALL">{t(language, 'allComponents')}</option>
                   <option value="COMPONENT_1">{t(language, 'comp1')}</option>
@@ -546,36 +556,61 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 )}
               </div>
 
-              {/* Profile + Role Preview Switcher */}
+              {/* Authenticated Profile & Sign Out */}
               <div className="flex items-center gap-2.5 pl-3 border-l border-[#E1E9F2]">
                 <img
                   src={AVATAR_URL}
-                  alt="Dr. Aster Mulu"
+                  alt={currentUser?.full_name || 'Staff user'}
                   referrerPolicy="no-referrer"
                   className="w-9 h-9 rounded-full object-cover border border-[#D4DFEC] bg-[#EEF4FA] shrink-0"
                 />
                 <div className="hidden sm:block leading-tight">
-                  <div className="text-[12.5px] font-bold text-[#0D2240]">Dr. Aster Mulu</div>
-                  <div className="relative inline-flex items-center">
-                    <select
-                      value={role}
-                      onChange={(e) => handleRoleSwitch(e.target.value as UserRole)}
-                      aria-label="Role preview switcher"
-                      className="text-[11px] font-medium text-[#5B6E87] bg-transparent pr-4 py-0 focus:outline-none cursor-pointer hover:text-[#0057B8] appearance-none"
-                    >
-                      {(Object.keys(ROLE_META) as UserRole[]).map((r) => (
-                        <option key={r} value={r}>
-                          {ROLE_META[r].short}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="w-3 h-3 text-[#5B6E87] pointer-events-none -ml-3.5" />
+                  <div className="text-[12.5px] font-bold text-[#0D2240] whitespace-nowrap">
+                    {currentUser?.full_name || 'Staff User'}
+                  </div>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <span className="text-[11px] font-medium text-[#5B6E87] whitespace-nowrap">
+                      {ROLE_META[role].short}
+                    </span>
+                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#EEF4FA] text-[#0057B8] border border-[#D4DFEC] whitespace-nowrap">
+                      {currentUser?.scope.component === 'COMPONENT_1'
+                        ? 'C1'
+                        : currentUser?.scope.component === 'COMPONENT_2'
+                          ? 'C2'
+                          : 'ALL'}
+                    </span>
                   </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setPwModalOpen(true)}
+                  title="Change password"
+                  aria-label="Change password"
+                  className="h-8.5 px-2 inline-flex items-center gap-1 rounded-[9px] border border-[#D4DFEC] bg-white hover:bg-[#EEF4FA] text-[12px] font-semibold text-[#4A5F79] hover:text-[#0057B8] transition-colors whitespace-nowrap"
+                >
+                  <KeyRound className="w-3.5 h-3.5" />
+                  <span className="hidden xl:inline">Password</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  title="Sign out"
+                  aria-label="Sign out"
+                  className="h-8.5 px-2.5 inline-flex items-center gap-1.5 rounded-[9px] border border-[#D4DFEC] bg-white hover:bg-[#FEECEC] hover:border-[#F8C4C4] text-[12px] font-semibold text-[#4A5F79] hover:text-[#991B1B] transition-colors whitespace-nowrap"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">Sign Out</span>
+                </button>
               </div>
             </div>
           </div>
         </header>
+
+        <ChangePasswordModal
+          open={pwModalOpen || Boolean(currentUser?.must_change_password)}
+          forced={Boolean(currentUser?.must_change_password)}
+          onClose={() => setPwModalOpen(false)}
+        />
 
         {/* Main Content Canvas with smooth route transition */}
         <main

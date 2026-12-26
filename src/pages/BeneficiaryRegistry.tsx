@@ -10,6 +10,7 @@ import { ROLE_META } from '../i18n/translations';
 export const BeneficiaryRegistry: React.FC = () => {
   const {
     role,
+    permissions,
     visibleHouseholds,
     activeMentorId,
     setActiveMentorId,
@@ -44,17 +45,13 @@ export const BeneficiaryRegistry: React.FC = () => {
     });
   }, [visibleHouseholds, riskFilter, statusFilter, query]);
 
-  if (role === 'DIRECTOR_DONOR' || role === 'PROTECTION_OFFICER') {
+  if (!permissions.canAccessPersonalRecords) {
     return (
       <RestrictedAccessView
         title="Identifiable Beneficiary Registry Restricted"
-        description={
-          role === 'DIRECTOR_DONOR'
-            ? 'Programme Director / Donor role views aggregated statistics only and cannot access individual household records.'
-            : 'Protection / Gender Officer role operates within the Segregated Protection Vault.'
-        }
+        description="Individual household records are restricted to EOTC-DICAC Lead, JeCCDO Coordinator (C2 only), MEAL Officer, Livelihood Officer, and assigned Mentors."
         currentRole={ROLE_META[role].short}
-        requiredRole="MEAL Officer, Livelihood Mentor, or CBO Committee"
+        requiredRole="MEAL Officer, Livelihood Officer, Mentor, or Programme Lead"
       />
     );
   }
@@ -119,7 +116,7 @@ export const BeneficiaryRegistry: React.FC = () => {
       </div>
 
       {/* Mentor Caseload Scoping Banner when viewing as Mentor */}
-      {role === 'LIVELIHOOD_MENTOR' && (
+      {role === 'MENTOR' && (
         <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-[10px] border border-[#BBE7CC] bg-[#E6F6EC] text-[12.5px]">
           <div>
             <strong className="text-[#0A6B34]">Mentor Caseload Scoping Active:</strong> Mentors see only households assigned to them (target caseload 25–35 HH/mentor).

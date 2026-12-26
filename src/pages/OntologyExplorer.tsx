@@ -107,6 +107,7 @@ const PRESET_AI_QUESTIONS = [
 export const OntologyExplorer: React.FC = () => {
   const {
     role,
+    authFetch,
     language,
     componentFilter,
     households,
@@ -331,11 +332,10 @@ export const OntologyExplorer: React.FC = () => {
     setMessages((prev) => [...prev, userMsg]);
 
     try {
-      const res = await fetch('/api/agents/ontology-assistant', {
+      const res = await authFetch('/api/agents/ontology-assistant', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-mignote-role': role,
         },
         body: JSON.stringify({
           question: q,
@@ -454,7 +454,7 @@ export const OntologyExplorer: React.FC = () => {
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] border border-[#D8E3EF] bg-white text-[11.5px] font-semibold text-[#3C516C]">
             <ShieldAlert className="w-3.5 h-3.5 text-[#0E8A44] shrink-0" />
             <span>
-              {role === 'PROTECTION_OFFICER'
+              {role === 'PROTECTION_OFFICER' || role === 'SYSTEM_ADMIN'
                 ? 'Protection Vault Graph Enabled'
                 : 'General View · Vault Segregated'}
             </span>

@@ -5,7 +5,7 @@ import { ApprovalRequest } from '../types/mignote';
 import { MetricTile, ModalShell, PageHeader, StatusLabel } from '../components/SharedUI';
 
 export const ApprovalCentre: React.FC = () => {
-  const { approvals, decideApproval, role, componentFilter } = useMignote();
+  const { approvals, decideApproval, permissions, currentUser, componentFilter } = useMignote();
   const [statusFilter, setStatusFilter] = useState<
     'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED' | 'INFO_REQUESTED'
   >('PENDING');
@@ -128,7 +128,22 @@ export const ApprovalCentre: React.FC = () => {
               ) : (
                 filtered.map((apr) => {
                   const isVault = apr.request_type === 'PROTECTION_WORKFLOW_TASK';
-                  const allowed = !isVault || role === 'PROTECTION_OFFICER';
+                  const isFinance =
+                    apr.request_type === 'GRANT_DISBURSEMENT' ||
+                    apr.request_type === 'FINANCIAL_REALLOCATION';
+                  const isEnrollment =
+                    apr.request_type === 'ENROLLMENT_RECOMMENDATION' ||
+                    apr.request_type === 'ELIGIBILITY_OVERRIDE';
+                  const isSelf =
+                    currentUser?.full_name?.trim().toLowerCase() ===
+                    apr.requesting_officer.trim().toLowerCase();
+                  const allowed = isVault
+                    ? permissions.canAccessVault
+                    : isFinance
+                      ? permissions.canApproveGrants
+                      : isEnrollment
+                        ? permissions.canApproveEnrollments
+                        : true;
                   return (
                     <tr
                       key={apr.id}
@@ -191,14 +206,21 @@ export const ApprovalCentre: React.FC = () => {
                         {apr.status === 'PENDING' ? (
                           <button
                             type="button"
-                            disabled={!allowed}
+                            disabled={!allowed || isSelf}
+                            title={
+                              isSelf
+                                ? 'Separation of duties: you cannot approve a request you submitted.'
+                                : !allowed
+                                  ? 'Your role does not have permission to decide this request.'
+                                  : 'Review and log decision'
+                            }
                             onClick={() => {
                               setSelected(apr);
                               setReason('');
                             }}
-                            className="px-3 py-1.5 text-[12px] font-semibold rounded-[8px] bg-[#0057B8] hover:bg-[#004494] text-white disabled:opacity-40 transition-colors"
+                            className="px-3 py-1.5 text-[12px] font-semibold rounded-[8px] bg-[#0057B8] hover:bg-[#004494] text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                           >
-                            Review
+                            {isSelf ? 'Creator' : 'Review'}
                           </button>
                         ) : (
                           <span className="text-[11.5px] font-medium text-[#5B6E87]">Logged</span>

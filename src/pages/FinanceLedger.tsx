@@ -30,7 +30,9 @@ interface FinanceAlert {
 export const FinanceLedger: React.FC = () => {
   const {
     role,
-    savingsGroups,
+    permissions,
+    authFetch,
+    visibleSavingsGroups: savingsGroups,
     transactions,
     loanPolicy,
     addTransaction,
@@ -62,13 +64,13 @@ export const FinanceLedger: React.FC = () => {
     [savingsGroups, tab]
   );
 
-  if (role === 'PROTECTION_OFFICER') {
+  if (!permissions.canAccessFinance) {
     return (
       <RestrictedAccessView
         title="Financial Ledger Restricted"
-        description="Protection / Gender Officers operate inside the Segregated Protection Vault."
+        description="VSLA/WEEG financial ledgers and budget analysis are restricted to Finance, Livelihood, CBO, MEAL, Programme Lead, and Donor/Steering roles."
         currentRole={ROLE_META[role].short}
-        requiredRole="Director/Donor, MEAL, Livelihood Mentor, or CBO Committee"
+        requiredRole="Finance Officer, Programme Lead, MEAL, Livelihood, CBO, or Donor"
       />
     );
   }
@@ -130,9 +132,9 @@ export const FinanceLedger: React.FC = () => {
           ? NEW_PROGRAMME_CONFIG.demo_expenditure_c1_eur
           : NEW_PROGRAMME_CONFIG.demo_expenditure_c2_eur;
 
-      const res = await fetch('/api/agents/finance', {
+      const res = await authFetch('/api/agents/finance', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-mignote-role': role },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           component: comp,
           total_savings_etb: totalSavings,

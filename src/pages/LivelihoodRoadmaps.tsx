@@ -44,6 +44,8 @@ interface Agent2Recommendation {
 export const LivelihoodRoadmaps: React.FC = () => {
   const {
     role,
+    permissions,
+    authFetch,
     visibleHouseholds,
     roadmaps,
     sriAssessments,
@@ -73,13 +75,13 @@ export const LivelihoodRoadmaps: React.FC = () => {
     );
   }, [visibleHouseholds, search]);
 
-  if (role === 'DIRECTOR_DONOR' || role === 'PROTECTION_OFFICER') {
+  if (!permissions.canAccessPersonalRecords) {
     return (
       <RestrictedAccessView
         title="Household Livelihood Workspace Restricted"
-        description="Individual household livelihood roadmaps are restricted to Livelihood Officers/Mentors and MEAL Administrators."
+        description="Individual household livelihood roadmaps are restricted to Livelihood Officers, Mentors, MEAL Officers, and Programme Leads."
         currentRole={ROLE_META[role].short}
-        requiredRole="Livelihood Mentor or MEAL Officer"
+        requiredRole="Livelihood Officer, Mentor, or MEAL Officer"
       />
     );
   }
@@ -94,9 +96,9 @@ export const LivelihoodRoadmaps: React.FC = () => {
     setRunning(true);
     setAgentError(null);
     try {
-      const res = await fetch('/api/agents/livelihood', {
+      const res = await authFetch('/api/agents/livelihood', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-mignote-role': role },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           household_id: hh.id,
           component: hh.component,

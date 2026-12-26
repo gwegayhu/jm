@@ -1,9 +1,76 @@
-export type UserRole =
-  | 'DIRECTOR_DONOR'
-  | 'MEAL_OFFICER'
-  | 'LIVELIHOOD_MENTOR'
-  | 'PROTECTION_OFFICER'
-  | 'CBO_COMMITTEE';
+export const ALL_ROLES = [
+  'SYSTEM_ADMIN',
+  'EOTC_DICAC_LEAD',
+  'JECCDO_COORDINATOR',
+  'MEAL_OFFICER',
+  'LIVELIHOOD_OFFICER',
+  'MENTOR',
+  'PROTECTION_OFFICER',
+  'FINANCE_OFFICER',
+  'CBO_OFFICER',
+  'DONOR_STEERING',
+] as const;
+
+export type UserRole = (typeof ALL_ROLES)[number];
+
+export type OrganisationId = 'EOTC_DICAC' | 'JECCDO' | 'DONOR_STEERING' | 'CBO';
+export type ComponentScope = 'ALL' | 'COMPONENT_1' | 'COMPONENT_2';
+
+export interface UserScope {
+  organisation: OrganisationId;
+  component: ComponentScope;
+  locations: string[];
+  cbo_id?: string | null;
+  mentor_id?: string | null;
+}
+
+export interface AuthUser {
+  id: string;
+  username: string;
+  email: string;
+  phone: string;
+  full_name: string;
+  role: UserRole;
+  scope: UserScope;
+  active: boolean;
+  mfa_enabled: boolean;
+  must_change_password: boolean;
+  created_at: string;
+  last_login_at: string | null;
+}
+
+export interface RolePermissions {
+  canAccessVault: boolean;
+  canManageUsers: boolean;
+  canViewAuditLogs: boolean;
+  canDownloadBackups: boolean;
+  canAccessPersonalRecords: boolean;
+  canAccessFinance: boolean;
+  canAccessHealthEdu: boolean;
+  canRunEligibilityAgent: boolean;
+  canRunLivelihoodAgent: boolean;
+  canRunFinanceAgent: boolean;
+  canRunProtectionAgent: boolean;
+  canRunReportAgent: boolean;
+  canRunOntologyAgent: boolean;
+  canApproveWeights: boolean;
+  canApproveLoanPolicy: boolean;
+  canResolveReconciliation: boolean;
+  canValidateReport: boolean;
+  canApproveFinalReport: boolean;
+  canSubmitHouseholds: boolean;
+  canApproveEnrollments: boolean;
+  canApproveGrants: boolean;
+}
+
+export interface VaultSummary {
+  total_cases: { display_value: string; suppressed: boolean };
+  urgent_count: { display_value: string; suppressed: boolean };
+  referred_count: { display_value: string; suppressed: boolean };
+  consent_verified_count: { display_value: string; suppressed: boolean };
+  by_category: Array<{ category: string; display_value: string; suppressed: boolean }>;
+  note: string;
+}
 
 export type ComponentId = 'ALL' | 'COMPONENT_1' | 'COMPONENT_2';
 export type ConcreteComponentId = 'COMPONENT_1' | 'COMPONENT_2';

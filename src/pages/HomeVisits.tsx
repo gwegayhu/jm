@@ -6,7 +6,7 @@ import { RestrictedAccessView, SectionCard, StatusLabel } from '../components/Sh
 import { ROLE_META } from '../i18n/translations';
 
 export const HomeVisits: React.FC = () => {
-  const { role, visibleHouseholds, homeVisits, addHomeVisit, notify } = useMignote();
+  const { role, permissions, visibleHouseholds, homeVisits, addHomeVisit, notify } = useMignote();
 
   const defaultHH = visibleHouseholds[0];
   const [householdId, setHouseholdId] = useState(defaultHH?.id ?? 'HH-0001');
@@ -26,13 +26,13 @@ export const HomeVisits: React.FC = () => {
   const [notesEn, setNotesEn] = useState('');
   const [notesAm, setNotesAm] = useState('');
 
-  if (role === 'DIRECTOR_DONOR' || role === 'PROTECTION_OFFICER' || role === 'CBO_COMMITTEE') {
+  if (!permissions.canAccessPersonalRecords) {
     return (
       <RestrictedAccessView
         title="Home Visit Logger Restricted"
-        description="Fortnightly home visit logs contain household mentoring details and are accessible only to Livelihood Mentors and MEAL Officers."
+        description="Fortnightly home visit logs contain household mentoring details and are accessible only to Livelihood Officers, Mentors, MEAL Officers, and Programme Leads."
         currentRole={ROLE_META[role].short}
-        requiredRole="Livelihood Mentor or MEAL Officer"
+        requiredRole="Mentor, Livelihood Officer, or MEAL Officer"
       />
     );
   }
@@ -87,7 +87,7 @@ export const HomeVisits: React.FC = () => {
           Fortnightly Home Visit Monitoring
         </h1>
         <p className="text-[13px] text-[#5B6E87] mt-1">
-          Quick-entry bilingual logger (English / አማርኛ) with offline draft state and segregated protection concern flagging.
+          Quick-entry bilingual logger (English / አማርኛ) with segregated protection concern flagging. Drafts save in browser memory for preview (encrypted multi-day offline sync arrives in Release 2).
         </p>
       </div>
 

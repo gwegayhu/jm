@@ -43,6 +43,8 @@ interface EligibilityRec {
 export const HouseholdIntake: React.FC = () => {
   const {
     role,
+    permissions,
+    authFetch,
     households,
     eligibilityWeights,
     submitHouseholdDraft,
@@ -100,13 +102,13 @@ export const HouseholdIntake: React.FC = () => {
       .map((h) => h.reference_no);
   }, [households, referenceNo, component, subcity, hhSize, headGender, displacement, cohort]);
 
-  if (role === 'DIRECTOR_DONOR' || role === 'PROTECTION_OFFICER' || role === 'CBO_COMMITTEE') {
+  if (!permissions.canSubmitHouseholds) {
     return (
       <RestrictedAccessView
         title="Household Intake Restricted"
-        description="Identifiable intake forms are restricted to authorized Livelihood Officers/Mentors and MEAL Administrators."
+        description="Identifiable intake forms are restricted to authorized Livelihood Officers, Mentors, and MEAL Officers."
         currentRole={ROLE_META[role].short}
-        requiredRole="Livelihood Mentor or MEAL Officer"
+        requiredRole="Livelihood Officer, Mentor, or MEAL Officer"
       />
     );
   }
@@ -132,11 +134,10 @@ export const HouseholdIntake: React.FC = () => {
       const hostCount = compHH.length - dispCount;
       const pctDisp = compHH.length ? Math.round((dispCount / compHH.length) * 100) : 0;
 
-      const res = await fetch('/api/agents/eligibility', {
+      const res = await authFetch('/api/agents/eligibility', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-mignote-role': role,
         },
         body: JSON.stringify({
           household_id: referenceNo,
