@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
 import {
   hashPassword,
@@ -27,6 +29,15 @@ import {
 
 import { escapeCsvCell, canAccessRoute, smallCellSuppress } from '../src/utils/exportUtils.ts';
 import { INITIAL_RECONCILIATION_ITEMS, INITIAL_APPROVALS } from '../src/data/seedData.ts';
+import {
+  calculateLoanDue,
+  calculateExpectedCohortLoanDue,
+  evaluateTrancheEligibility,
+  calculateIndicatorRatio,
+  filterComplaintsForViewer,
+  type TrancheRecord,
+  type CBCMComplaintRecord,
+} from '../server/domain.ts';
 
 test('scrypt password hashing verifies matching password and rejects wrong password', () => {
   const hash = hashPassword('Mignote-Strong-Pass!2026');
@@ -218,4 +229,198 @@ test('Route access and small-cell suppression uphold role boundaries', () => {
   assert.equal(smallCellSuppress(3), '< 5 (suppressed)');
   assert.equal(smallCellSuppress(0), '0');
   assert.equal(smallCellSuppress(5), '5');
+});
+
+test('§49.1 Fixed-precision loan calculator computes exact IDP/Host repayment and §36 cohort total', () => {
+  const idp = calculateLoanDue('IDP');
+  const host = calculateLoanDue('HOST_COMMUNITY');
+  assert.equal(idp.amount_due_etb, '3750.00');
+  assert.equal(idp.amount_due_minor, '375000');
+  assert.equal(host.amount_due_etb, '7500.00');
+  assert.equal(host.amount_due_minor, '750000');
+
+  const cohort = calculateExpectedCohortLoanDue(351, 199);
+  assert.equal(cohort.idp_total_etb, '1316250.00');
+  assert.equal(cohort.host_total_etb, '1492500.00');
+  assert.equal(cohort.combined_total_etb, '2808750.00');
+});
+
+test('§49.2 Cumulative tranche guard blocks duplicate tranche payments and duplicate idempotency keys', () => {
+  const ledger: TrancheRecord[] = [
+    {
+      id: 'TRN-001',
+      member_ref: 'WEEG-DB-001',
+      cohort: 'EXISTING_FIRST_200',
+      tranche_type: 'TOPUP_20K',
+      amount_etb: 20000,
+      status: 'PAID_HISTORICAL',
+      idempotency_key: 'KEY-001',
+      event_date: '2026-01-10',
+      entry_date: '2026-09-01',
+      is_back_entered: true,
+      source_ref: 'JeCCDO register',
+      created_by: 'System Seed',
+    },
+    {
+      id: 'TRN-002',
+      member_ref: 'WEEG-DB-002',
+      cohort: 'EXISTING_REMAINING_350',
+      tranche_type: 'TOPUP_20K',
+      amount_etb: 20000,
+      status: 'PLANNED',
+      idempotency_key: 'KEY-002',
+      event_date: '2026-10-01',
+      entry_date: '2026-10-01',
+      is_back_entered: false,
+      source_ref: 'Phase 2 plan',
+      created_by: 'System Seed',
+    },
+  ];
+
+  const dupTranche = evaluateTrancheEligibility(ledger, {
+    member_ref: 'weeg-db-001',
+    tranche_type: 'TOPUP_20K',
+    idempotency_key: 'KEY-NEW',
+  });
+  assert.equal(dupTranche.allowed, false);
+  assert.equal(dupTranche.conflicting_id, 'TRN-001');
+
+  const dupKey = evaluateTrancheEligibility(ledger, {
+    member_ref: 'WEEG-DB-999',
+    tranche_type: 'INITIAL_15K',
+    idempotency_key: 'KEY-001',
+  });
+  assert.equal(dupKey.allowed, false);
+  assert.equal(dupKey.conflicting_id, 'TRN-001');
+
+  const allowedPlanned = evaluateTrancheEligibility(ledger, {
+    member_ref: 'WEEG-DB-002',
+    tranche_type: 'TOPUP_20K',
+    idempotency_key: 'KEY-003',
+  });
+  assert.equal(allowedPlanned.allowed, true);
+});
+
+test('§42 Indicator engine sums numerators/denominators and returns NOT_CALCULABLE on 0 denominator or missing baseline', () => {
+  // Naive average of (15/20 = 75%) and (40/100 = 40%) would be 57.5%; true ratio is 55/120 = 45.83%
+  const ratio = calculateIndicatorRatio({
+    indicator_code: 'C1-IND-02',
+    version: 'v1.0',
+    rows: [
+      { numerator: 15, denominator: 20 },
+      { numerator: 40, denominator: 100 },
+    ],
+    expected_records: 2,
+    baseline_available: true,
+  });
+  assert.equal(ratio.status, 'CALCULATED');
+  assert.equal(ratio.summed_numerator, 55);
+  assert.equal(ratio.summed_denominator, 120);
+  assert.equal(ratio.value_pct, 45.83);
+  assert.equal(ratio.coverage_pct, 100);
+
+  const zeroDen = calculateIndicatorRatio({
+    indicator_code: 'C1-IND-03',
+    version: 'v1.0',
+    rows: [{ numerator: 0, denominator: 0 }],
+    expected_records: 1,
+    baseline_available: true,
+  });
+  assert.equal(zeroDen.status, 'NOT_CALCULABLE');
+  assert.equal(zeroDen.value_pct, null);
+
+  const noBase = calculateIndicatorRatio({
+    indicator_code: 'C1-IND-04',
+    version: 'v1.0',
+    rows: [{ numerator: 10, denominator: 20 }],
+    expected_records: 2,
+    baseline_available: false,
+  });
+  assert.equal(noBase.status, 'NOT_CALCULABLE');
+  assert.equal(noBase.value_pct, null);
+});
+
+test('§49.7 CBCM anti-retaliation filter hides complaints from named staff and restricts Safeguarding/PSEA', () => {
+  const sample: CBCMComplaintRecord[] = [
+    {
+      id: 'CMP-1',
+      reference_no: 'CBCM-2026-0001',
+      component: 'COMPONENT_2',
+      channel: 'Anonymous Portal',
+      anonymous: true,
+      category: 'Staff Conduct / Misconduct',
+      summary_redacted: 'Concern involving staff member.',
+      about_staff_user_id: 'USR-STAFF-A',
+      about_staff_label: 'Staff A',
+      assigned_officer_id: null,
+      assigned_officer_name: null,
+      status: 'RECEIVED',
+      sla_due_date: '2026-12-29',
+      event_date: '2026-12-26',
+      entry_date: '2026-12-26',
+      is_back_entered: false,
+      created_by_user_id: null,
+      response_note: null,
+      created_at: '2026-12-26T00:00:00Z',
+      updated_at: '2026-12-26T00:00:00Z',
+    },
+    {
+      id: 'CMP-2',
+      reference_no: 'CBCM-2026-0002',
+      component: 'COMPONENT_1',
+      channel: 'Hotline',
+      anonymous: true,
+      category: 'Safeguarding / PSEA',
+      summary_redacted: 'Confidential safeguarding report.',
+      about_staff_user_id: null,
+      about_staff_label: null,
+      assigned_officer_id: null,
+      assigned_officer_name: null,
+      status: 'ESCALATED',
+      sla_due_date: '2026-12-27',
+      event_date: '2026-12-26',
+      entry_date: '2026-12-26',
+      is_back_entered: false,
+      created_by_user_id: null,
+      response_note: null,
+      created_at: '2026-12-26T00:00:00Z',
+      updated_at: '2026-12-26T00:00:00Z',
+    },
+  ];
+
+  assert.equal(filterComplaintsForViewer(sample, { user_id: 'USR-STAFF-A', role: 'MEAL_OFFICER' }).length, 0);
+  assert.equal(filterComplaintsForViewer(sample, { user_id: 'USR-STAFF-A', role: 'SYSTEM_ADMIN' }).length, 1); // still blocked from CMP-1 about self!
+  assert.equal(filterComplaintsForViewer(sample, { user_id: 'USR-OTHER', role: 'MEAL_OFFICER' }).length, 1); // sees CMP-1, not PSEA
+  assert.equal(filterComplaintsForViewer(sample, { user_id: 'USR-PROT', role: 'PROTECTION_OFFICER' }).length, 2);
+});
+
+test('Part XXI §36 seeds all 6 new reconciliation conflicts as OPEN', () => {
+  const s36Ids = Array.from({ length: 6 }, (_, i) => `REC-S36-${String(i + 1).padStart(2, '0')}`);
+  for (const id of s36Ids) {
+    const item = INITIAL_RECONCILIATION_ITEMS.find((r) => r.id === id);
+    assert.ok(item, `Missing §36 reconciliation conflict ${id}`);
+    assert.equal(item.resolution_status, 'OPEN', `${id} must start OPEN`);
+  }
+});
+
+test('§45 Static endpoint-permission gate: every non-public /api/* route in server.ts enforces requireAuth', () => {
+  const serverSource = fs.readFileSync(path.resolve(process.cwd(), 'server.ts'), 'utf8');
+  const publicAllowlist = new Set([
+    '/api/health',
+    '/api/auth/status',
+    '/api/auth/bootstrap',
+    '/api/auth/login',
+  ]);
+  const routeRegex = /app\.(?:get|post|patch|put|delete)\(\s*['"](\/api\/[^'"]+)['"]([\s\S]{0,180})/g;
+  const unprotected: string[] = [];
+  let match: RegExpExecArray | null;
+  while ((match = routeRegex.exec(serverSource)) !== null) {
+    const routePath = match[1];
+    const handlerHead = match[2];
+    if (publicAllowlist.has(routePath)) continue;
+    if (!handlerHead.includes('requireAuth')) {
+      unprotected.push(routePath);
+    }
+  }
+  assert.deepEqual(unprotected, [], `Unprotected /api/* routes detected: ${unprotected.join(', ')}`);
 });

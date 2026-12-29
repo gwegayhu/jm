@@ -43,7 +43,7 @@ const CLUSTER_CENTERS: Record<OntologyModuleId, { x: number; y: number }> = {
   MOD_B: { x: 185, y: 365 }, // Geography
   MOD_I: { x: 195, y: 555 }, // Budgets
   MOD_C: { x: 430, y: 245 }, // Households
-  MOD_E: { x: 455, y: 495 }, // VSLA/WEEG
+  MOD_E: { x: 455, y: 495 }, // WEEG Finance
   MOD_D: { x: 645, y: 265 }, // Livelihoods
   MOD_G: { x: 640, y: 535 }, // Edu & Health
   MOD_F: { x: 560, y: 95 },  // Protection (visually separated at top!)
@@ -176,7 +176,7 @@ function renderNodeShape(
   isSelected: boolean,
   isMatch: boolean
 ) {
-  const strokeColor = isSelected ? '#0057B8' : isMatch ? '#F58220' : color;
+  const strokeColor = isSelected ? '#E4D7FF' : isMatch ? '#F5C451' : color;
   const strokeWidth = isSelected ? 3 : isMatch ? 2.6 : 1.7;
 
   switch (node.shape) {
@@ -345,7 +345,7 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
       canvas.height = WORLD_H * 1.5;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.fillStyle = '#F7FAFE';
+        ctx.fillStyle = '#0D1119';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         const pngUrl = canvas.toDataURL('image/png');
@@ -383,25 +383,25 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
   }, [layout, nodes]);
 
   return (
-    <div className="relative rounded-[14px] border border-[#DCE5F0] bg-[#F7FAFE] overflow-hidden">
+    <div className="relative rounded-[14px] border border-[#232B3B] bg-[#0D1119] overflow-hidden">
       {/* Subtle Top-Right Controls */}
-      <div className="absolute top-3 right-3 z-10 flex items-center gap-1 bg-white/92 backdrop-blur-sm border border-[#D4DFEC] rounded-[10px] p-1 shadow-xs">
+      <div className="absolute top-3 right-3 z-10 flex items-center gap-1 bg-[#161B26]/92 backdrop-blur-sm border border-[#2C364B] rounded-[10px] p-1 shadow-xs">
         <button
           type="button"
           onClick={() => setZoom((z) => Math.min(2.6, Number((z * 1.18).toFixed(2))))}
           title="Zoom in"
-          className="p-1.5 rounded-[7px] text-[#3C516C] hover:bg-[#EEF4FA] hover:text-[#0D2240]"
+          className="p-1.5 rounded-[7px] text-[#A5B4C9] hover:bg-[#1F2737] hover:text-[#F8FAFC]"
         >
           <ZoomIn className="w-3.5 h-3.5" />
         </button>
-        <span className="text-[10.5px] font-mono tabular-nums text-[#5B6E87] px-1">
+        <span className="text-[10.5px] font-mono tabular-nums text-[#7C8DA6] px-1">
           {Math.round(zoom * 100)}%
         </span>
         <button
           type="button"
           onClick={() => setZoom((z) => Math.max(0.45, Number((z * 0.85).toFixed(2))))}
           title="Zoom out"
-          className="p-1.5 rounded-[7px] text-[#3C516C] hover:bg-[#EEF4FA] hover:text-[#0D2240]"
+          className="p-1.5 rounded-[7px] text-[#A5B4C9] hover:bg-[#1F2737] hover:text-[#F8FAFC]"
         >
           <ZoomOut className="w-3.5 h-3.5" />
         </button>
@@ -409,16 +409,16 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
           type="button"
           onClick={resetView}
           title="Reset view"
-          className="p-1.5 rounded-[7px] text-[#3C516C] hover:bg-[#EEF4FA] hover:text-[#0D2240]"
+          className="p-1.5 rounded-[7px] text-[#A5B4C9] hover:bg-[#1F2737] hover:text-[#F8FAFC]"
         >
           <RotateCcw className="w-3.5 h-3.5" />
         </button>
-        <div className="w-px h-4 bg-[#E1E9F2] mx-0.5" />
+        <div className="w-px h-4 bg-[#232B3B] mx-0.5" />
         <button
           type="button"
           onClick={exportSvg}
           title="Export SVG"
-          className="p-1.5 rounded-[7px] text-[#3C516C] hover:bg-[#EEF4FA] hover:text-[#0057B8]"
+          className="p-1.5 rounded-[7px] text-[#A5B4C9] hover:bg-[#1F2737] hover:text-[#E4D7FF]"
         >
           <Maximize2 className="w-3.5 h-3.5" />
         </button>
@@ -426,7 +426,7 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
           type="button"
           onClick={exportPng}
           title="Export PNG"
-          className="p-1.5 rounded-[7px] text-[#3C516C] hover:bg-[#EEF4FA] hover:text-[#0057B8]"
+          className="p-1.5 rounded-[7px] text-[#A5B4C9] hover:bg-[#1F2737] hover:text-[#E4D7FF]"
         >
           <FileImage className="w-3.5 h-3.5" />
         </button>
@@ -434,22 +434,22 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
           type="button"
           onClick={exportGraphJson}
           title="Export JSON-LD Graph Data"
-          className="p-1.5 rounded-[7px] text-[#3C516C] hover:bg-[#EEF4FA] hover:text-[#0057B8]"
+          className="p-1.5 rounded-[7px] text-[#A5B4C9] hover:bg-[#1F2737] hover:text-[#E4D7FF]"
         >
           <FileCode2 className="w-3.5 h-3.5" />
         </button>
       </div>
 
       {/* Interactive Hint Pill */}
-      <div className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-2 px-2.5 py-1 rounded-[8px] bg-white/88 backdrop-blur-sm border border-[#E1E9F2] text-[10.5px] font-medium text-[#5B6E87]">
-        <Download className="w-3 h-3 text-[#0057B8]" />
+      <div className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-2 px-2.5 py-1 rounded-[8px] bg-[#161B26]/90 backdrop-blur-sm border border-[#232B3B] text-[10.5px] font-medium text-[#7C8DA6]">
+        <Download className="w-3 h-3 text-[#A78BFA]" />
         <span>Drag nodes or pan · Scroll to zoom · Double-click to focus</span>
       </div>
 
       {/* Hover Tooltip */}
       {hoveredNode && (
-        <div className="pointer-events-none absolute top-3 left-3 z-20 max-w-[260px] bg-white border border-[#D4DFEC] rounded-[12px] p-3 shadow-[0_10px_28px_rgba(13,34,64,0.12)]">
-          <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#5B6E87]">
+        <div className="pointer-events-none absolute top-3 left-3 z-20 max-w-[260px] bg-[#161B26]/95 backdrop-blur-md border border-[#2C364B] rounded-[12px] p-3 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
+          <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#7C8DA6]">
             <span
               className="w-2 h-2 rounded-full shrink-0"
               style={{ backgroundColor: MODULE_MAP[hoveredNode.moduleId].color }}
@@ -458,10 +458,10 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
             <span>·</span>
             <span className="font-mono">{hoveredNode.verificationStatus}</span>
           </div>
-          <div className="text-[12.5px] font-bold text-[#0D2240] mt-0.5 leading-snug">
+          <div className="text-[12.5px] font-bold text-[#F8FAFC] mt-0.5 leading-snug">
             {hoveredNode.label}
           </div>
-          <p className="text-[11px] text-[#4A5F79] mt-1 leading-snug line-clamp-3">
+          <p className="text-[11px] text-[#A5B4C9] mt-1 leading-snug line-clamp-3">
             {hoveredNode.description}
           </p>
         </div>
@@ -486,7 +486,7 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
       >
         <defs>
           <pattern id="kgDotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1" fill="#D5E0EC" />
+            <circle cx="2" cy="2" r="1" fill="#1F2838" />
           </pattern>
           <marker
             id="arrowDefault"
@@ -497,7 +497,7 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#8AA0BA" />
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
           </marker>
           <marker
             id="arrowHighlight"
@@ -508,7 +508,7 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
             markerHeight="6.5"
             orient="auto-start-reverse"
           >
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0057B8" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA" />
           </marker>
         </defs>
 
@@ -529,12 +529,12 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
                 const x = 95 + (item.col / 5) * (WORLD_W - 190);
                 return (
                   <g key={item.col}>
-                    <line x1={x} y1={32} x2={x} y2={WORLD_H - 22} stroke="#E2EAF3" strokeDasharray="4 4" />
+                    <line x1={x} y1={32} x2={x} y2={WORLD_H - 22} stroke="#1E2534" strokeDasharray="4 4" />
                     <text
                       x={x}
                       y={22}
                       textAnchor="middle"
-                      fill="#5B6E87"
+                      fill="#94A3B8"
                       fontSize="10.5"
                       fontWeight="700"
                     >
@@ -593,12 +593,12 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
                   : false;
 
               const stroke = isOnPath || isEdgeSelected
-                ? '#0057B8'
+                ? '#A78BFA'
                 : isConnectedToSelected
-                  ? '#F58220'
+                  ? '#F5C451'
                   : edge.verificationStatus === 'UNVERIFIED' || edge.verificationStatus === 'PROPOSED'
-                    ? '#D97706'
-                    : '#9FB3CA';
+                    ? '#F59E0B'
+                    : '#334155';
 
               return (
                 <g
@@ -636,14 +636,14 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
                         width={edge.type.length * 5 + 10}
                         height={15}
                         rx={5}
-                        fill="#FFFFFF"
+                        fill="#161B26"
                         stroke={stroke}
                         strokeWidth={0.8}
                       />
                       <text
                         textAnchor="middle"
                         dominantBaseline="middle"
-                        fill="#0D2240"
+                        fill="#E2E8F0"
                         fontSize="7.2"
                         fontWeight="700"
                       >
@@ -713,9 +713,9 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
                     <circle
                       r={24}
                       fill="none"
-                      stroke={isOnPath ? '#0057B8' : '#F58220'}
+                      stroke={isOnPath ? '#A78BFA' : '#F5C451'}
                       strokeWidth={2}
-                      opacity={0.45}
+                      opacity={0.55}
                     />
                   )}
                   {renderNodeShape(node, mod.color, mod.bgTint, isSelected || isOnPath, isMatch)}
@@ -736,13 +736,13 @@ export const KnowledgeGraphCanvas: React.FC<KnowledgeGraphCanvasProps> = ({
                       width={shortLabel.length * 5.6 + 10}
                       height={14}
                       rx={4}
-                      fill="#FFFFFF"
-                      fillOpacity={0.9}
+                      fill="#0D1119"
+                      fillOpacity={0.92}
                     />
                     <text
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fill="#0D2240"
+                      fill="#F1F5F9"
                       fontSize="9"
                       fontWeight={isSelected || isOnPath ? '800' : '600'}
                       className="pointer-events-none"

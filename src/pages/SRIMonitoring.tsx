@@ -47,17 +47,17 @@ export const SRIMonitoring: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[22px] font-bold text-[#0D2240] tracking-tight">
+          <h1 className="text-[22px] font-bold text-[#F8FAFC] tracking-tight">
             Self-Reliance Index (SRI) Monitoring
           </h1>
-          <p className="text-[13px] text-[#5B6E87] mt-1">
+          <p className="text-[13px] text-[#7C8DA6] mt-1">
             Configurable 12-domain framework: 8 documented domains active · 4 explicitly marked awaiting Graduation Criteria instrument.
           </p>
         </div>
         <select
           value={hh?.id ?? ''}
           onChange={(e) => setSelectedHH(e.target.value)}
-          className="h-9 px-3 text-[13px] font-mono bg-white border border-[#E1E9F2] rounded-[10px]"
+          className="h-9 px-3 text-[13px] font-mono bg-[#161B26] text-[#F1F5F9] border border-[#232B3B] rounded-[10px] focus:outline-none focus:border-[#A78BFA]/60"
         >
           {visibleHouseholds.map((h) => (
             <option key={h.id} value={h.id}>
@@ -76,22 +76,30 @@ export const SRIMonitoring: React.FC = () => {
           <div className="h-[340px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart data={radarData}>
-                <PolarGrid stroke="#E1E9F2" />
-                <PolarAngleAxis dataKey="domain" tick={{ fontSize: 10.5, fill: '#4A5F79' }} />
-                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 10 }} />
-                <Radar name="Previous" dataKey="Previous" stroke="#94A3B8" fill="#94A3B8" fillOpacity={0.2} />
-                <Radar name="Current" dataKey="Current" stroke="#0E8A44" fill="#0E8A44" fillOpacity={0.35} />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Tooltip />
+                <PolarGrid stroke="#232B3B" />
+                <PolarAngleAxis dataKey="domain" tick={{ fontSize: 10.5, fill: '#94A3B8' }} />
+                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 10, fill: '#64748B' }} axisLine={false} />
+                <Radar name="Previous" dataKey="Previous" stroke="#F5C451" fill="#F5C451" fillOpacity={0.14} />
+                <Radar name="Current" dataKey="Current" stroke="#A78BFA" fill="#A78BFA" fillOpacity={0.32} />
+                <Legend wrapperStyle={{ fontSize: 12, color: '#CBD5E1' }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#161B26',
+                    borderColor: '#2C364B',
+                    borderRadius: '10px',
+                    color: '#F1F5F9',
+                    fontSize: '12px',
+                  }}
+                />
               </RadarChart>
             </ResponsiveContainer>
           </div>
 
-          <div className="mt-4 pt-4 border-t border-[#E1E9F2] grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="mt-4 pt-4 border-t border-[#232B3B] grid grid-cols-1 sm:grid-cols-3 gap-3">
             <select
               value={editCode}
               onChange={(e) => setEditCode(e.target.value)}
-              className="h-9 px-2.5 text-[12px] border border-[#E1E9F2] rounded-[10px] bg-white"
+              className="h-9 px-2.5 text-[12px] border border-[#232B3B] rounded-[10px] bg-[#161B26] text-[#F1F5F9]"
             >
               {SRI_DOMAINS.filter((d) => d.configured).map((d) => (
                 <option key={d.code} value={d.code}>
@@ -105,12 +113,12 @@ export const SRIMonitoring: React.FC = () => {
               max={100}
               value={editScore}
               onChange={(e) => setEditScore(Number(e.target.value))}
-              className="h-9 px-3 text-[12.5px] font-mono border border-[#E1E9F2] rounded-[10px]"
+              className="h-9 px-3 text-[12.5px] font-mono bg-[#161B26] text-[#F1F5F9] border border-[#232B3B] rounded-[10px]"
             />
             <button
               type="button"
               onClick={() => hh && updateSRIAssessment(hh.id, editCode, editScore, editEvidence)}
-              className="h-9 px-3 text-[12.5px] font-medium rounded-[10px] bg-[#0E8A44] text-white hover:bg-[#0A6B34]"
+              className="h-9 px-3 text-[12.5px] font-semibold rounded-[10px] bg-[#E4D7FF] text-[#0B0E14] hover:bg-[#D5C3FF] transition-colors"
             >
               Update Domain Score
             </button>
@@ -118,7 +126,7 @@ export const SRIMonitoring: React.FC = () => {
               value={editEvidence}
               onChange={(e) => setEditEvidence(e.target.value)}
               placeholder="Evidence reference..."
-              className="sm:col-span-3 h-9 px-3 text-[12px] border border-[#E1E9F2] rounded-[10px]"
+              className="sm:col-span-3 h-9 px-3 text-[12px] bg-[#161B26] text-[#F1F5F9] placeholder-[#64748B] border border-[#232B3B] rounded-[10px]"
             />
           </div>
         </SectionCard>
@@ -130,7 +138,7 @@ export const SRIMonitoring: React.FC = () => {
         >
           <div className="overflow-x-auto">
             <table className="w-full text-[12px]">
-              <thead className="text-left text-[#5B6E87] border-b border-[#E1E9F2]">
+              <thead className="text-left text-[#7C8DA6] border-b border-[#232B3B]">
                 <tr>
                   <th className="py-2 font-medium">Code</th>
                   <th className="py-2 font-medium">Domain</th>
@@ -139,20 +147,20 @@ export const SRIMonitoring: React.FC = () => {
                   <th className="py-2 font-medium text-right">Flag</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF3F9]">
+              <tbody className="divide-y divide-[#1E2534]">
                 {SRI_DOMAINS.map((d) => {
                   const row = assessment?.domains[d.code];
                   return (
-                    <tr key={d.code} className="hover:bg-[#F5F9FE]">
-                      <td className="py-2 font-mono text-[#5B6E87]">{d.code}</td>
+                    <tr key={d.code} className="hover:bg-[#161B26] transition-colors">
+                      <td className="py-2 font-mono text-[#7C8DA6]">{d.code}</td>
                       <td className="py-2">
-                        <div className="font-medium text-[#0D2240]">{d.label}</div>
-                        <div className="text-[10.5px] text-[#5B6E87]">{d.source_note}</div>
+                        <div className="font-medium text-[#F8FAFC]">{d.label}</div>
+                        <div className="text-[10.5px] text-[#7C8DA6]">{d.source_note}</div>
                       </td>
-                      <td className="py-2 text-right font-mono tabular-nums text-[#5B6E87]">
+                      <td className="py-2 text-right font-mono tabular-nums text-[#7C8DA6]">
                         {d.configured ? (row?.previous_score ?? '—') : '—'}
                       </td>
-                      <td className="py-2 text-right font-mono tabular-nums font-semibold">
+                      <td className="py-2 text-right font-mono tabular-nums font-semibold text-[#F5C451]">
                         {d.configured ? (row?.current_score ?? '—') : 'Not configured'}
                       </td>
                       <td className="py-2 text-right">

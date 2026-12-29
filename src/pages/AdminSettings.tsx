@@ -257,10 +257,10 @@ export const AdminSettings: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[22px] font-bold text-[#0D2240] tracking-tight">
+          <h1 className="text-[22px] font-bold text-[#F8FAFC] tracking-tight">
             Administration, Access Control &amp; Audit Trail
           </h1>
-          <p className="text-[13px] text-[#5B6E87] mt-1">
+          <p className="text-[13px] text-[#7C8DA6] mt-1">
             Manage staff accounts across all 10 roles, verify the hash-chained server audit log, export checksummed backups, and govern policies.
           </p>
         </div>
@@ -269,7 +269,7 @@ export const AdminSettings: React.FC = () => {
             <button
               type="button"
               onClick={handleDownloadBackup}
-              className="h-9 px-3.5 rounded-[10px] bg-[#0057B8] hover:bg-[#004494] text-white text-[12px] font-semibold inline-flex items-center gap-1.5"
+              className="h-9 px-3.5 rounded-[10px] bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-[12px] font-semibold inline-flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" /> Export Core Backup (SHA-256)
             </button>
@@ -278,7 +278,7 @@ export const AdminSettings: React.FC = () => {
             <button
               type="button"
               onClick={resetDemoData}
-              className="h-9 px-3.5 rounded-[10px] border border-[#E1E9F2] bg-white text-[12px] font-medium text-[#4A5F79] hover:bg-[#F5F9FE] inline-flex items-center gap-1.5"
+              className="h-9 px-3.5 rounded-[10px] border border-[#232B3B] bg-[#11151E] text-[12px] font-medium text-[#A5B4C9] hover:bg-[#161B26] inline-flex items-center gap-1.5"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Reset Local Demo Seed
             </button>
@@ -295,7 +295,7 @@ export const AdminSettings: React.FC = () => {
             <button
               type="button"
               onClick={() => void loadAdminData()}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] border border-[#D4DFEC] bg-white text-[11.5px] font-semibold text-[#0D2240] hover:bg-[#F5F9FE]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] border border-[#2C364B] bg-[#11151E] text-[11.5px] font-semibold text-[#F8FAFC] hover:bg-[#161B26]"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingAdmin ? 'animate-spin' : ''}`} /> Refresh
             </button>
@@ -307,7 +307,7 @@ export const AdminSettings: React.FC = () => {
               onChange={(e) => setNewName(e.target.value)}
               placeholder="Full name"
               required
-              className="h-9 px-3 border border-[#D4DFEC] rounded-[9px]"
+              className="h-9 px-3 border border-[#2C364B] rounded-[9px]"
             />
             <input
               type="email"
@@ -315,7 +315,7 @@ export const AdminSettings: React.FC = () => {
               onChange={(e) => setNewEmail(e.target.value)}
               placeholder="Work email"
               required
-              className="h-9 px-3 border border-[#D4DFEC] rounded-[9px]"
+              className="h-9 px-3 border border-[#2C364B] rounded-[9px]"
             />
             <input
               type="tel"
@@ -323,14 +323,14 @@ export const AdminSettings: React.FC = () => {
               onChange={(e) => setNewPhone(e.target.value)}
               placeholder="Phone (+2519...)"
               required
-              className="h-9 px-3 border border-[#D4DFEC] rounded-[9px]"
+              className="h-9 px-3 border border-[#2C364B] rounded-[9px]"
             />
             <input
               value={newUsername}
               onChange={(e) => setNewUsername(e.target.value)}
               placeholder="Username (e.g. aster.meal)"
               required
-              className="h-9 px-3 border border-[#D4DFEC] rounded-[9px] font-mono text-[12px]"
+              className="h-9 px-3 border border-[#2C364B] rounded-[9px] font-mono text-[12px]"
             />
             <input
               type="password"
@@ -339,12 +339,12 @@ export const AdminSettings: React.FC = () => {
               placeholder="Temp password (10+)"
               minLength={10}
               required
-              className="h-9 px-3 border border-[#D4DFEC] rounded-[9px]"
+              className="h-9 px-3 border border-[#2C364B] rounded-[9px]"
             />
             <select
               value={newRole}
               onChange={(e) => setNewRole(e.target.value as UserRole)}
-              className="h-9 px-2.5 border border-[#D4DFEC] rounded-[9px] bg-white"
+              className="h-9 px-2.5 border border-[#2C364B] rounded-[9px] bg-[#11151E]"
             >
               {ALL_ROLES.map((r) => (
                 <option key={r} value={r}>
@@ -356,7 +356,7 @@ export const AdminSettings: React.FC = () => {
               value={newComp}
               disabled={newRole === 'JECCDO_COORDINATOR'}
               onChange={(e) => setNewComp(e.target.value as ComponentScope)}
-              className="h-9 px-2.5 border border-[#D4DFEC] rounded-[9px] bg-white disabled:opacity-60"
+              className="h-9 px-2.5 border border-[#2C364B] rounded-[9px] bg-[#11151E] disabled:opacity-60"
             >
               <option value="ALL">All Components</option>
               <option value="COMPONENT_1">C1 Addis Ababa</option>
@@ -365,18 +365,18 @@ export const AdminSettings: React.FC = () => {
             <button
               type="submit"
               disabled={creatingUser}
-              className="h-9 px-3 rounded-[9px] bg-[#0E8A44] hover:bg-[#0A6B34] text-white font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
+              className="h-9 px-3 rounded-[9px] bg-[#059669] hover:bg-[#047857] text-white font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
             >
               <Plus className="w-3.5 h-3.5" /> {creatingUser ? 'Adding…' : 'Add Staff'}
             </button>
 
-            <div className="md:col-span-4 flex flex-wrap gap-3 text-[11.5px] text-[#5B6E87]">
+            <div className="md:col-span-4 flex flex-wrap gap-3 text-[11.5px] text-[#7C8DA6]">
               <label className="inline-flex items-center gap-1.5">
                 <span>Org:</span>
                 <select
                   value={newOrg}
                   onChange={(e) => setNewOrg(e.target.value as OrganisationId)}
-                  className="h-7 px-2 border border-[#D4DFEC] rounded-[7px] bg-white text-[#0D2240]"
+                  className="h-7 px-2 border border-[#2C364B] rounded-[7px] bg-[#11151E] text-[#F8FAFC]"
                 >
                   <option value="EOTC_DICAC">EOTC-DICAC</option>
                   <option value="JECCDO">JeCCDO</option>
@@ -390,7 +390,7 @@ export const AdminSettings: React.FC = () => {
                   <input
                     value={newMentorId}
                     onChange={(e) => setNewMentorId(e.target.value)}
-                    className="h-7 w-24 px-2 border border-[#D4DFEC] rounded-[7px] font-mono text-[#0D2240]"
+                    className="h-7 w-24 px-2 border border-[#2C364B] rounded-[7px] font-mono text-[#F8FAFC]"
                   />
                 </label>
               )}
@@ -400,7 +400,7 @@ export const AdminSettings: React.FC = () => {
                   <input
                     value={newCboId}
                     onChange={(e) => setNewCboId(e.target.value)}
-                    className="h-7 w-52 px-2 border border-[#D4DFEC] rounded-[7px] text-[#0D2240]"
+                    className="h-7 w-52 px-2 border border-[#2C364B] rounded-[7px] text-[#F8FAFC]"
                   />
                 </label>
               )}
@@ -409,7 +409,7 @@ export const AdminSettings: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-[12px]">
-              <thead className="bg-[#F5F9FE] border-y border-[#E1E9F2] text-left text-[#5B6E87]">
+              <thead className="bg-[#161B26] border-y border-[#232B3B] text-left text-[#7C8DA6]">
                 <tr>
                   <th className="py-2 px-3 font-medium">Staff Member</th>
                   <th className="py-2 px-3 font-medium">Username</th>
@@ -419,22 +419,22 @@ export const AdminSettings: React.FC = () => {
                   <th className="py-2 px-3 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF3F9]">
+              <tbody className="divide-y divide-[#1E2534]">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-[#F5F9FE]">
+                  <tr key={u.id} className="hover:bg-[#161B26]">
                     <td className="py-2.5 px-3">
-                      <div className="font-semibold text-[#0D2240]">{u.full_name}</div>
-                      <div className="text-[11px] font-mono text-[#5B6E87]">{u.email}</div>
+                      <div className="font-semibold text-[#F8FAFC]">{u.full_name}</div>
+                      <div className="text-[11px] font-mono text-[#7C8DA6]">{u.email}</div>
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-[11.5px] text-[#0057B8]">
+                    <td className="py-2.5 px-3 font-mono text-[11.5px] text-[#A78BFA]">
                       @{u.username}
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-[11.5px] text-[#4A5F79] whitespace-nowrap">
+                    <td className="py-2.5 px-3 font-mono text-[11.5px] text-[#A5B4C9] whitespace-nowrap">
                       {u.phone || '—'}
                     </td>
                     <td className="py-2.5 px-3">
-                      <div className="font-medium text-[#0D2240]">{ROLE_META[u.role]?.short ?? u.role}</div>
-                      <div className="font-mono text-[10.5px] text-[#5B6E87]">
+                      <div className="font-medium text-[#F8FAFC]">{ROLE_META[u.role]?.short ?? u.role}</div>
+                      <div className="font-mono text-[10.5px] text-[#7C8DA6]">
                         {u.scope.organisation} · {u.scope.component}
                         {u.scope.mentor_id ? ` · ${u.scope.mentor_id}` : ''}
                         {u.scope.cbo_id ? ` · ${u.scope.cbo_id}` : ''}
@@ -457,7 +457,7 @@ export const AdminSettings: React.FC = () => {
                           setResetTarget(u);
                           setResetTempPw('');
                         }}
-                        className="px-2 py-1 text-[11px] font-medium rounded border border-[#D4DFEC] bg-white hover:bg-[#FFF4E3] inline-flex items-center gap-1"
+                        className="px-2 py-1 text-[11px] font-medium rounded border border-[#2C364B] bg-[#11151E] hover:bg-[#F5C451]/18 inline-flex items-center gap-1"
                         title="Reset temporary password"
                       >
                         <KeyRound className="w-3 h-3" /> Reset PW
@@ -465,7 +465,7 @@ export const AdminSettings: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => void handleRevokeSessions(u)}
-                        className="px-2 py-1 text-[11px] font-medium rounded border border-[#D4DFEC] bg-white hover:bg-[#EEF4FA] inline-flex items-center gap-1"
+                        className="px-2 py-1 text-[11px] font-medium rounded border border-[#2C364B] bg-[#11151E] hover:bg-[#1B2231] inline-flex items-center gap-1"
                         title="Revoke active sessions"
                       >
                         Revoke
@@ -473,7 +473,7 @@ export const AdminSettings: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => void handleToggleActive(u)}
-                        className="px-2 py-1 text-[11px] font-medium rounded border border-[#D4DFEC] bg-white hover:bg-[#EEF4FA] inline-flex items-center gap-1"
+                        className="px-2 py-1 text-[11px] font-medium rounded border border-[#2C364B] bg-[#11151E] hover:bg-[#1B2231] inline-flex items-center gap-1"
                       >
                         {u.active ? <UserX className="w-3 h-3" /> : <UserCheck className="w-3 h-3" />}
                         {u.active ? 'Disable' : 'Enable'}
@@ -483,7 +483,7 @@ export const AdminSettings: React.FC = () => {
                 ))}
                 {users.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="py-5 text-center text-[#5B6E87]">
+                    <td colSpan={6} className="py-5 text-center text-[#7C8DA6]">
                       No accounts loaded yet.
                     </td>
                   </tr>
@@ -495,9 +495,9 @@ export const AdminSettings: React.FC = () => {
           {resetTarget && (
             <form
               onSubmit={handleResetPassword}
-              className="mt-4 p-3.5 rounded-[10px] bg-[#FFF4E3] border border-[#F7D49B] flex flex-wrap items-center gap-2.5 text-[12px]"
+              className="mt-4 p-3.5 rounded-[10px] bg-[#F5C451]/12 border border-[#F5C451]/35 flex flex-wrap items-center gap-2.5 text-[12px]"
             >
-              <span className="font-semibold text-[#8A4608]">
+              <span className="font-semibold text-[#FDE68A]">
                 Reset temporary password for @{resetTarget.username}:
               </span>
               <input
@@ -507,7 +507,7 @@ export const AdminSettings: React.FC = () => {
                 value={resetTempPw}
                 onChange={(e) => setResetTempPw(e.target.value)}
                 placeholder="New temp password (10+)"
-                className="h-8.5 px-2.5 rounded-[8px] border border-[#E5B869] bg-white text-[#0D2240]"
+                className="h-8.5 px-2.5 rounded-[8px] border border-[#F5C451]/45 bg-[#11151E] text-[#F8FAFC]"
               />
               <button
                 type="submit"
@@ -519,7 +519,7 @@ export const AdminSettings: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setResetTarget(null)}
-                className="h-8.5 px-3 rounded-[8px] border border-[#E5B869] bg-white text-[#8A4608]"
+                className="h-8.5 px-3 rounded-[8px] border border-[#F5C451]/45 bg-[#11151E] text-[#FDE68A]"
               >
                 Cancel
               </button>
@@ -538,18 +538,18 @@ export const AdminSettings: React.FC = () => {
             value={docTitle}
             onChange={(e) => setDocTitle(e.target.value)}
             placeholder="Document title..."
-            className="md:col-span-2 h-9 px-3 border border-[#E1E9F2] rounded-[10px]"
+            className="md:col-span-2 h-9 px-3 border border-[#232B3B] rounded-[10px]"
           />
           <input
             value={docOrg}
             onChange={(e) => setDocOrg(e.target.value)}
             placeholder="Source org"
-            className="h-9 px-3 border border-[#E1E9F2] rounded-[10px]"
+            className="h-9 px-3 border border-[#232B3B] rounded-[10px]"
           />
           <select
             value={docType}
             onChange={(e) => setDocType(e.target.value as SourceDocument['doc_type'])}
-            className="h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white"
+            className="h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E]"
           >
             <option>Annual Report</option>
             <option>Project Proposal</option>
@@ -557,24 +557,24 @@ export const AdminSettings: React.FC = () => {
             <option>Monitoring Dataset</option>
             <option>Survey File</option>
             <option>Financial Statement</option>
-            <option>Beneficiary List</option>
+            <option value="Beneficiary List">Right Holder List</option>
             <option>Training Report</option>
           </select>
           <button
             type="submit"
-            className="h-9 px-3 rounded-[10px] bg-[#0E8A44] text-white font-medium inline-flex items-center justify-center gap-1.5"
+            className="h-9 px-3 rounded-[10px] bg-[#059669] text-white font-medium inline-flex items-center justify-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" /> Register
           </button>
         </form>
-        <div className="divide-y divide-[#EEF3F9] text-[12px]">
+        <div className="divide-y divide-[#1E2534] text-[12px]">
           {sourceDocuments.map((doc) => (
             <div key={doc.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-start gap-2 min-w-0">
-                <FileText className="w-4 h-4 text-[#5B6E87] shrink-0 mt-0.5" />
+                <FileText className="w-4 h-4 text-[#7C8DA6] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-medium text-[#0D2240]">{doc.title}</div>
-                  <div className="text-[11px] text-[#5B6E87]">
+                  <div className="font-medium text-[#F8FAFC]">{doc.title}</div>
+                  <div className="text-[11px] text-[#7C8DA6]">
                     {doc.id} · {doc.source_org} · {doc.doc_type} · {doc.reporting_period} · {doc.version}
                   </div>
                 </div>
@@ -607,7 +607,7 @@ export const AdminSettings: React.FC = () => {
               ] as const
             ).map(([key, label]) => (
               <label key={key} className="flex items-center justify-between gap-2">
-                <span className="text-[#4A5F79] truncate">{label}</span>
+                <span className="text-[#A5B4C9] truncate">{label}</span>
                 <input
                   type="number"
                   min={0}
@@ -615,13 +615,13 @@ export const AdminSettings: React.FC = () => {
                   disabled={!permissions.canApproveWeights}
                   value={weights[key]}
                   onChange={(e) => setWeights({ ...weights, [key]: Number(e.target.value) })}
-                  className="w-16 h-8 px-2 font-mono text-right border border-[#E1E9F2] rounded-[8px] disabled:opacity-60"
+                  className="w-16 h-8 px-2 font-mono text-right border border-[#232B3B] rounded-[8px] disabled:opacity-60"
                 />
               </label>
             ))}
           </div>
           {!permissions.canApproveWeights && (
-            <p className="mt-3 text-[11.5px] text-[#5B6E87]">
+            <p className="mt-3 text-[11.5px] text-[#7C8DA6]">
               Read-only: only EOTC-DICAC Lead or JeCCDO Coordinator can modify or approve eligibility weights.
             </p>
           )}
@@ -630,7 +630,7 @@ export const AdminSettings: React.FC = () => {
               type="button"
               disabled={!permissions.canApproveWeights || weightSum !== 100}
               onClick={() => void updateEligibilityWeights({ ...weights, version: 'v1.0-CUSTOM', status: 'PROVISIONAL' })}
-              className="px-3.5 py-2 text-[12px] font-medium rounded-[10px] border border-[#E1E9F2] bg-white disabled:opacity-40"
+              className="px-3.5 py-2 text-[12px] font-medium rounded-[10px] border border-[#232B3B] bg-[#11151E] disabled:opacity-40"
             >
               Save Provisional Weights
             </button>
@@ -638,7 +638,7 @@ export const AdminSettings: React.FC = () => {
               type="button"
               disabled={!permissions.canApproveWeights || weightSum !== 100}
               onClick={() => void updateEligibilityWeights({ ...weights, version: 'v1.0-APPROVED', status: 'APPROVED' })}
-              className="px-3.5 py-2 text-[12px] font-medium rounded-[10px] bg-[#0E8A44] text-white disabled:opacity-40"
+              className="px-3.5 py-2 text-[12px] font-medium rounded-[10px] bg-[#059669] text-white disabled:opacity-40"
             >
               Approve Framework
             </button>
@@ -654,15 +654,15 @@ export const AdminSettings: React.FC = () => {
             </StatusLabel>
           }
         >
-          <p className="text-[12.5px] text-[#4A5F79] leading-relaxed">{loanPolicy.notes}</p>
-          <div className="mt-3 p-3 rounded-[10px] bg-[#F5F9FE] border border-[#E1E9F2] text-[12px] font-mono space-y-1">
+          <p className="text-[12.5px] text-[#A5B4C9] leading-relaxed">{loanPolicy.notes}</p>
+          <div className="mt-3 p-3 rounded-[10px] bg-[#161B26] border border-[#232B3B] text-[12px] font-mono space-y-1">
             <div>Standard Loan: ETB {loanPolicy.standard_loan_amount_etb.toLocaleString()}</div>
             <div>IDP Proposed: {loanPolicy.idp_repayment_pct}% = ETB {Math.round(loanPolicy.standard_loan_amount_etb * loanPolicy.idp_repayment_pct / 100).toLocaleString()}</div>
             <div>Host Proposed: {loanPolicy.host_repayment_pct}% = ETB {Math.round(loanPolicy.standard_loan_amount_etb * loanPolicy.host_repayment_pct / 100).toLocaleString()}</div>
             <div>Wage Subsidy Rule: up to {loanPolicy.wage_subsidy_max_pct_min_wage}% min wage for {loanPolicy.wage_subsidy_max_months} months</div>
           </div>
           {!permissions.canApproveLoanPolicy && (
-            <p className="mt-3 text-[11.5px] text-[#5B6E87]">
+            <p className="mt-3 text-[11.5px] text-[#7C8DA6]">
               Read-only: only Finance Officer, EOTC-DICAC Lead, or JeCCDO Coordinator can verify or revert loan policy.
             </p>
           )}
@@ -677,7 +677,7 @@ export const AdminSettings: React.FC = () => {
                     'Finance & leadership verified differential repayment policy.'
                   )
                 }
-                className="px-4 py-2 text-[12px] font-medium rounded-[10px] bg-[#0E8A44] text-white disabled:opacity-40"
+                className="px-4 py-2 text-[12px] font-medium rounded-[10px] bg-[#059669] text-white disabled:opacity-40"
               >
                 Mark Policy Verified &amp; Approved
               </button>
@@ -691,7 +691,7 @@ export const AdminSettings: React.FC = () => {
                     'Reverted policy status for re-verification.'
                   )
                 }
-                className="px-4 py-2 text-[12px] font-medium rounded-[10px] border border-[#F7D49B] bg-[#FFF4E3] text-[#9A4E0B] disabled:opacity-40"
+                className="px-4 py-2 text-[12px] font-medium rounded-[10px] border border-[#F5C451]/35 bg-[#F5C451]/12 text-[#F5C451] disabled:opacity-40"
               >
                 Revert to Pending Verification
               </button>
@@ -724,7 +724,7 @@ export const AdminSettings: React.FC = () => {
         >
           <div className="overflow-x-auto max-h-[340px]">
             <table className="w-full text-[11.5px]">
-              <thead className="bg-[#F5F9FE] border-b border-[#E1E9F2] text-left text-[#5B6E87] sticky top-0">
+              <thead className="bg-[#161B26] border-b border-[#232B3B] text-left text-[#7C8DA6] sticky top-0">
                 <tr>
                   <th className="py-2 px-4 font-medium">Timestamp</th>
                   <th className="py-2 px-3 font-medium">User / Role</th>
@@ -734,23 +734,23 @@ export const AdminSettings: React.FC = () => {
                   <th className="py-2 px-4 font-medium">Reason</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF3F9]">
+              <tbody className="divide-y divide-[#1E2534]">
                 {serverAudit.map((log) => (
-                  <tr key={log.id} className="hover:bg-[#F5F9FE]">
-                    <td className="py-2 px-4 font-mono text-[#5B6E87] whitespace-nowrap">{log.timestamp.replace('T', ' ').slice(0, 19)}</td>
+                  <tr key={log.id} className="hover:bg-[#161B26]">
+                    <td className="py-2 px-4 font-mono text-[#7C8DA6] whitespace-nowrap">{log.timestamp.replace('T', ' ').slice(0, 19)}</td>
                     <td className="py-2 px-3">
-                      <div className="font-medium text-[#0D2240]">{log.user_name}</div>
-                      <div className="text-[10.5px] font-mono text-[#5B6E87]">{log.user_role}</div>
+                      <div className="font-medium text-[#F8FAFC]">{log.user_name}</div>
+                      <div className="text-[10.5px] font-mono text-[#7C8DA6]">{log.user_role}</div>
                     </td>
-                    <td className="py-2 px-3 font-mono text-[#0D2240]">{log.action}</td>
-                    <td className="py-2 px-3 font-mono text-[#4A5F79]">{log.record_id}</td>
-                    <td className="py-2 px-3 font-mono text-[10.5px] text-[#0057B8]">{log.entry_hash?.slice(0, 12)}…</td>
-                    <td className="py-2 px-4 text-[#4A5F79] max-w-[260px]">{log.reason}</td>
+                    <td className="py-2 px-3 font-mono text-[#F8FAFC]">{log.action}</td>
+                    <td className="py-2 px-3 font-mono text-[#A5B4C9]">{log.record_id}</td>
+                    <td className="py-2 px-3 font-mono text-[10.5px] text-[#A78BFA]">{log.entry_hash?.slice(0, 12)}…</td>
+                    <td className="py-2 px-4 text-[#A5B4C9] max-w-[260px]">{log.reason}</td>
                   </tr>
                 ))}
                 {serverAudit.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="py-6 text-center text-[#5B6E87]">
+                    <td colSpan={6} className="py-6 text-center text-[#7C8DA6]">
                       No server audit records yet.
                     </td>
                   </tr>
@@ -769,7 +769,7 @@ export const AdminSettings: React.FC = () => {
       >
         <div className="overflow-x-auto max-h-[260px]">
           <table className="w-full text-[11.5px]">
-            <thead className="bg-[#F5F9FE] border-b border-[#E1E9F2] text-left text-[#5B6E87] sticky top-0">
+            <thead className="bg-[#161B26] border-b border-[#232B3B] text-left text-[#7C8DA6] sticky top-0">
               <tr>
                 <th className="py-2 px-4 font-medium">Timestamp</th>
                 <th className="py-2 px-3 font-medium">User / Role</th>
@@ -778,17 +778,17 @@ export const AdminSettings: React.FC = () => {
                 <th className="py-2 px-4 font-medium">Reason</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EEF3F9]">
+            <tbody className="divide-y divide-[#1E2534]">
               {auditLogs.slice(0, 40).map((log) => (
-                <tr key={log.id} className="hover:bg-[#F5F9FE]">
-                  <td className="py-2 px-4 font-mono text-[#5B6E87] whitespace-nowrap">{log.timestamp}</td>
+                <tr key={log.id} className="hover:bg-[#161B26]">
+                  <td className="py-2 px-4 font-mono text-[#7C8DA6] whitespace-nowrap">{log.timestamp}</td>
                   <td className="py-2 px-3">
-                    <div className="font-medium text-[#0D2240]">{log.user_name}</div>
-                    <div className="text-[10.5px] font-mono text-[#5B6E87]">{log.user_role}</div>
+                    <div className="font-medium text-[#F8FAFC]">{log.user_name}</div>
+                    <div className="text-[10.5px] font-mono text-[#7C8DA6]">{log.user_role}</div>
                   </td>
-                  <td className="py-2 px-3 font-mono text-[#0D2240]">{log.action}</td>
-                  <td className="py-2 px-3 font-mono text-[#4A5F79]">{log.record_id}</td>
-                  <td className="py-2 px-4 text-[#4A5F79] max-w-[280px]">{log.reason}</td>
+                  <td className="py-2 px-3 font-mono text-[#F8FAFC]">{log.action}</td>
+                  <td className="py-2 px-3 font-mono text-[#A5B4C9]">{log.record_id}</td>
+                  <td className="py-2 px-4 text-[#A5B4C9] max-w-[280px]">{log.reason}</td>
                 </tr>
               ))}
             </tbody>

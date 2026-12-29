@@ -31,6 +31,10 @@ import {
   Network,
   LogOut,
   KeyRound,
+  ArrowRight,
+  Command,
+  Palette,
+  Check,
 } from 'lucide-react';
 import { useMignote } from '../context/MignoteContext';
 import { ROLE_META, t } from '../i18n/translations';
@@ -45,86 +49,56 @@ interface NavItemDef {
   icon: React.ComponentType<{ className?: string }>;
   section: 'main' | 'secondary' | 'utility';
   keywords?: string;
+  category: 'LOOK' | 'FIND' | 'ACT';
   restrictedVault?: boolean;
 }
 
 const NAV_ITEMS: NavItemDef[] = [
-  { path: '/', labelKey: 'navDashboard', shortLabel: 'Overview', icon: Home, section: 'main', keywords: 'dashboard summary kpi overview home' },
-  { path: '/intake', labelKey: 'navIntake', shortLabel: 'Intake', icon: Users, section: 'main', keywords: 'register household eligibility agent 1 intake' },
-  { path: '/beneficiaries', labelKey: 'navBeneficiaries', shortLabel: 'Beneficiaries', icon: UserCheck, section: 'main', keywords: 'registry list hh search households' },
-  { path: '/roadmaps', labelKey: 'navRoadmaps', shortLabel: 'Livelihood Roadmaps', icon: TrendingUp, section: 'main', keywords: 'business plan grant agent 2 pathway' },
-  { path: '/sri', labelKey: 'navSri', shortLabel: 'SRI Monitoring', icon: Radar, section: 'main', keywords: 'self reliance index domains scores' },
-  { path: '/finance', labelKey: 'navFinance', shortLabel: 'VSLA & WEEG Finance', icon: Coins, section: 'main', keywords: 'savings loans revolving fund cbo union agent 3' },
-  { path: '/safeguarding', labelKey: 'navSafeguarding', shortLabel: 'Safeguarding Vault', icon: ShieldAlert, section: 'main', restrictedVault: true, keywords: 'gbv psea protection mhpss vault agent 4' },
-  { path: '/reports', labelKey: 'navReports', shortLabel: 'MEL & Reports', icon: BarChart3, section: 'main', keywords: 'donor report studio draft pdf agent 5' },
-  { path: '/ontology', labelKey: 'navOntology', shortLabel: 'Knowledge Graph', icon: Network, section: 'main', keywords: 'ontology knowledge graph rdf owl shacl neo4j sparql path provenance' },
-  { path: '/home-visits', labelKey: 'navHomeVisits', shortLabel: 'Home Visits', icon: ClipboardCheck, section: 'secondary', keywords: 'mentor check-in visit field' },
-  { path: '/education-health', labelKey: 'navEduHealth', shortLabel: 'Education & Health', icon: GraduationCap, section: 'secondary', keywords: 'cbhi schools sanitary pads health centres' },
-  { path: '/cbcm', labelKey: 'navCbcm', shortLabel: 'CBCM Feedback', icon: MessageSquareHeart, section: 'secondary', keywords: 'complaints feedback hotline community' },
-  { path: '/mel', labelKey: 'navMel', shortLabel: 'LogFrame Matrix', icon: ShieldCheck, section: 'secondary', keywords: 'indicators annex targets baseline' },
-  { path: '/data-quality', labelKey: 'navQuality', shortLabel: 'Data Quality', icon: GitCompare, section: 'secondary', keywords: 'reconciliation conflicts audit denominator' },
-  { path: '/agents', labelKey: 'navAgents', shortLabel: 'Agent Activity Centre', icon: Bot, section: 'utility', keywords: 'ai runs executions envelopes logs' },
-  { path: '/approvals', labelKey: 'navApprovals', shortLabel: 'Approval Centre', icon: CheckCircle2, section: 'utility', keywords: 'pending human review override approve' },
-  { path: '/settings', labelKey: 'navSettings', shortLabel: 'Settings', icon: Settings, section: 'utility', keywords: 'admin weights policy reset demo audit' },
+  { path: '/', labelKey: 'navDashboard', shortLabel: 'Overview', icon: Home, section: 'main', category: 'LOOK', keywords: 'dashboard summary kpi overview home' },
+  { path: '/intake', labelKey: 'navIntake', shortLabel: 'Intake', icon: Users, section: 'main', category: 'ACT', keywords: 'register household eligibility agent 1 intake' },
+  { path: '/beneficiaries', labelKey: 'navBeneficiaries', shortLabel: 'Right Holders', icon: UserCheck, section: 'main', category: 'FIND', keywords: 'registry list hh search households right holders' },
+  { path: '/roadmaps', labelKey: 'navRoadmaps', shortLabel: 'Roadmaps', icon: TrendingUp, section: 'main', category: 'LOOK', keywords: 'business plan grant agent 2 pathway' },
+  { path: '/sri', labelKey: 'navSri', shortLabel: 'SRI Index', icon: Radar, section: 'main', category: 'LOOK', keywords: 'self reliance index domains scores' },
+  { path: '/finance', labelKey: 'navFinance', shortLabel: 'WEEG Finance', icon: Coins, section: 'main', category: 'LOOK', keywords: 'weeg savings loans revolving fund cbo union agent 3' },
+  { path: '/safeguarding', labelKey: 'navSafeguarding', shortLabel: 'Vault', icon: ShieldAlert, section: 'main', category: 'ACT', restrictedVault: true, keywords: 'gbv psea protection mhpss vault agent 4' },
+  { path: '/reports', labelKey: 'navReports', shortLabel: 'Reports', icon: BarChart3, section: 'main', category: 'ACT', keywords: 'donor report studio draft pdf agent 5' },
+  { path: '/ontology', labelKey: 'navOntology', shortLabel: 'Ontology', icon: Network, section: 'main', category: 'FIND', keywords: 'ontology knowledge graph rdf owl shacl neo4j sparql path provenance' },
+  { path: '/home-visits', labelKey: 'navHomeVisits', shortLabel: 'Home Visits', icon: ClipboardCheck, section: 'secondary', category: 'ACT', keywords: 'mentor check-in visit field' },
+  { path: '/education-health', labelKey: 'navEduHealth', shortLabel: 'Edu & Health', icon: GraduationCap, section: 'secondary', category: 'LOOK', keywords: 'cbhi schools sanitary pads health centres' },
+  { path: '/cbcm', labelKey: 'navCbcm', shortLabel: 'CBCM', icon: MessageSquareHeart, section: 'secondary', category: 'ACT', keywords: 'complaints feedback hotline community' },
+  { path: '/mel', labelKey: 'navMel', shortLabel: 'LogFrame', icon: ShieldCheck, section: 'secondary', category: 'LOOK', keywords: 'indicators annex targets baseline' },
+  { path: '/data-quality', labelKey: 'navQuality', shortLabel: 'Data Quality', icon: GitCompare, section: 'secondary', category: 'FIND', keywords: 'reconciliation conflicts audit denominator' },
+  { path: '/agents', labelKey: 'navAgents', shortLabel: 'Agents', icon: Bot, section: 'utility', category: 'LOOK', keywords: 'ai runs executions envelopes logs' },
+  { path: '/approvals', labelKey: 'navApprovals', shortLabel: 'Approvals', icon: CheckCircle2, section: 'utility', category: 'ACT', keywords: 'pending human review override approve' },
+  { path: '/settings', labelKey: 'navSettings', shortLabel: 'Settings', icon: Settings, section: 'utility', category: 'ACT', keywords: 'admin weights policy reset demo audit' },
 ];
 
 const AVATAR_URL = '/src/assets/images/avatar_aster_mulu_1797798536272.jpg';
 
-const JeCCDOCrest: React.FC<{ compact?: boolean }> = ({ compact }) => (
-  <div className="flex flex-col items-center">
-    <svg
-      viewBox="0 0 80 86"
-      className={compact ? 'w-9 h-10' : 'w-[50px] h-[54px]'}
-      aria-label="JeCCDO emblem"
-    >
-      <text
-        x="40"
-        y="12"
-        textAnchor="middle"
-        fill="#DCE7F5"
-        fontSize="10"
-        fontWeight="600"
-        fontFamily="Noto Sans Ethiopic, sans-serif"
-      >
-        ጃኮዶ
-      </text>
-      <ellipse cx="40" cy="44" rx="22" ry="27" fill="#0D2F6E" stroke="#F8FAFC" strokeWidth="2.4" />
-      <path d="M40 22 C45 27 45 36 45 48 C45 57 38 61 32 58" fill="none" stroke="#FFFFFF" strokeWidth="5.4" strokeLinecap="round" />
-      <circle cx="40" cy="23" r="4" fill="#F58220" />
-      <text
-        x="40"
-        y="83"
-        textAnchor="middle"
-        fill="#FFFFFF"
-        fontSize="11"
-        fontWeight="700"
-        letterSpacing="1"
-      >
-        JeCCDO
-      </text>
-    </svg>
-  </div>
-);
+type BgThemeId = 'obsidian' | 'jeccdo-navy' | 'slate' | 'daylight';
 
-const SidebarBottomMotif: React.FC = () => (
-  <div className="relative h-[78px] w-full overflow-hidden shrink-0 select-none pointer-events-none">
-    <svg viewBox="0 0 240 78" className="w-full h-full block" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="#193A68" opacity="0.5">
-        <rect x="6" y="52" width="18" height="26" />
-        <rect x="28" y="44" width="22" height="34" />
-        <polygon points="39,34 28,44 50,44" />
-        <rect x="54" y="56" width="14" height="22" />
-        <rect x="74" y="48" width="32" height="30" />
-        <circle cx="90" cy="48" r="10" />
-        <rect x="114" y="40" width="24" height="38" />
-        <rect x="142" y="54" width="18" height="24" />
-        <rect x="166" y="36" width="22" height="42" />
-        <polygon points="177,22 170,36 184,36" />
-        <rect x="194" y="50" width="42" height="28" />
-      </g>
-      <path d="M-10,54 C55,20 135,8 250,2 L250,15 C145,23 65,38 -10,69 Z" fill="#F58220" opacity="0.95" />
-      <path d="M-10,66 C65,34 148,19 250,12 L250,21 C155,30 75,48 -10,76 Z" fill="#0057B8" opacity="0.92" />
-    </svg>
+const BG_THEMES: Array<{
+  id: BgThemeId;
+  label: string;
+  desc: string;
+  canvas: string;
+  card: string;
+  accent: string;
+}> = [
+  { id: 'obsidian', label: 'Obsidian', desc: 'Deep dark command center', canvas: '#090B10', card: '#11151E', accent: '#2D52A2' },
+  { id: 'jeccdo-navy', label: 'JeCCDO Navy', desc: 'Signature logo cobalt navy', canvas: '#0B1630', card: '#112247', accent: '#3B6FD4' },
+  { id: 'slate', label: 'Midnight Slate', desc: 'Balanced cool charcoal', canvas: '#121826', card: '#1B2436', accent: '#F47B20' },
+  { id: 'daylight', label: 'Daylight', desc: 'Clean bright workspace', canvas: '#F4F7FC', card: '#FFFFFF', accent: '#2D52A2' },
+];
+
+const JeCCDOCrest: React.FC<{ compact?: boolean }> = ({ compact }) => (
+  <div className={`${compact ? 'w-9 h-9 p-0.5 rounded-[10px]' : 'w-10 h-10 p-1 rounded-[10px]'} bg-white shrink-0 flex items-center justify-center ring-2 ring-[#2D52A2]/70 relative`}>
+    <img
+      src="/assets/aistudio/image_5c0f0a61.png"
+      alt="JeCCDO official emblem"
+      className="w-full h-full object-contain"
+    />
+    <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#F47B20] ring-2 ring-[#0D1017]" aria-hidden="true" />
   </div>
 );
 
@@ -150,19 +124,58 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     clearToast,
   } = useMignote();
 
-  const [collapsed, setCollapsed] = useState(false);
+  // Default to Image 3's sleek narrow icon rail; expandable anytime
+  const [expanded, setExpanded] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [showSecondary, setShowSecondary] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
+  const [cmdCat, setCmdCat] = useState<'ALL' | 'LOOK' | 'FIND' | 'ACT'>('ALL');
+  const [cmdPreviewPath, setCmdPreviewPath] = useState<string>('/');
   const [pwModalOpen, setPwModalOpen] = useState(false);
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const [bgTheme, setBgTheme] = useState<BgThemeId>(() => {
+    try {
+      const saved = localStorage.getItem('mignote_bg_theme');
+      if (saved === 'obsidian' || saved === 'jeccdo-navy' || saved === 'slate' || saved === 'daylight') {
+        return saved;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'obsidian';
+  });
   const cmdInputRef = useRef<HTMLInputElement>(null);
 
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Keyboard shortcut Cmd/Ctrl + K for quick jump
+  const applyTheme = (themeId: BgThemeId) => {
+    setBgTheme(themeId);
+    document.documentElement.setAttribute('data-theme', themeId);
+    if (themeId === 'daylight') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+    try {
+      localStorage.setItem('mignote_bg_theme', themeId);
+    } catch {
+      // ignore
+    }
+    setThemeMenuOpen(false);
+  };
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', bgTheme);
+    if (bgTheme === 'daylight') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  }, [bgTheme]);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -171,6 +184,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       } else if (e.key === 'Escape') {
         setCmdOpen(false);
         setNotifOpen(false);
+        setThemeMenuOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -180,9 +194,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   useEffect(() => {
     if (cmdOpen) {
       setCmdQuery('');
+      setCmdPreviewPath(location.pathname || '/');
       setTimeout(() => cmdInputRef.current?.focus(), 40);
     }
-  }, [cmdOpen]);
+  }, [cmdOpen, location.pathname]);
 
   const visibleNotifications = notifications.filter((n) => n.allowed_roles.includes(role));
   const mainItems = NAV_ITEMS.filter((i) => i.section === 'main');
@@ -195,18 +210,18 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     navigate('/');
   };
 
-  // Search results for Command Palette
   const cmdResults = useMemo(() => {
     const q = cmdQuery.trim().toLowerCase();
     const pages = NAV_ITEMS.filter((item) => {
       if (!canAccessRoute(role, item.path)) return false;
+      if (cmdCat !== 'ALL' && item.category !== cmdCat) return false;
       if (!q) return true;
       return (
         (item.shortLabel ?? '').toLowerCase().includes(q) ||
         t(language, item.labelKey).toLowerCase().includes(q) ||
         (item.keywords ?? '').toLowerCase().includes(q)
       );
-    }).slice(0, 7);
+    });
 
     const matchedHH =
       q.length >= 2 && canAccessRoute(role, '/beneficiaries')
@@ -231,229 +246,347 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             .slice(0, 3)
         : [];
 
-    return { pages, matchedHH, matchedGroups };
-  }, [cmdQuery, role, language, visibleHouseholds, visibleSavingsGroups]);
+    return { pages: pages.slice(0, 8), matchedHH, matchedGroups };
+  }, [cmdQuery, cmdCat, role, language, visibleHouseholds, visibleSavingsGroups]);
+
+  const previewItem =
+    NAV_ITEMS.find((i) => i.path === cmdPreviewPath) || cmdResults.pages[0] || NAV_ITEMS[0];
 
   const markAllVisibleRead = () => {
     visibleNotifications.filter((n) => !n.read).forEach((n) => markNotificationRead(n.id));
   };
 
-  const renderLink = (item: NavItemDef) => {
+  const renderLink = (item: NavItemDef, isMobileDrawer = false) => {
     const Icon = item.icon;
     const permitted = canAccessRoute(role, item.path);
     const label =
       language === 'am' ? t(language, item.labelKey) : (item.shortLabel ?? t(language, item.labelKey));
-    const isApprovals = item.path === '/approvals';
+    const showLabel = expanded || isMobileDrawer;
+    const badgeCount =
+      item.path === '/approvals'
+        ? pendingApprovalCount
+        : item.path === '/data-quality'
+          ? openReconciliationCount
+          : 0;
 
     return (
       <NavLink
         key={item.path}
         to={item.path}
         onClick={() => setMobileOpen(false)}
-        title={collapsed ? label : undefined}
+        title={!showLabel ? label : undefined}
         className={({ isActive }) =>
           `group relative flex items-center gap-3 rounded-[10px] text-[13px] font-medium transition-all duration-150 whitespace-nowrap ${
-            collapsed ? 'mx-2 h-10 justify-center px-0' : 'mx-2.5 px-3 py-2'
+            showLabel ? 'mx-2.5 px-3 h-10' : 'mx-auto w-10 h-10 justify-center'
           } ${
             isActive
-              ? 'bg-gradient-to-r from-[#E8751A] to-[#F59238] text-white shadow-[0_3px_12px_rgba(232,117,26,0.32)] font-semibold'
+              ? 'bg-[#2D52A2] text-white font-bold shadow-[0_6px_18px_rgba(45,82,162,0.35)] ring-1 ring-[#F47B20]/45'
               : permitted
-                ? 'text-[#D4E2F4] hover:bg-white/[0.08] hover:text-white'
-                : 'text-[#6A83A6] hover:bg-white/[0.04]'
+                ? 'text-[#94A3B8] hover:bg-[#1B2231] hover:text-[#F8FAFC]'
+                : 'text-[#4F5E78] hover:bg-[#151A25]'
           }`
         }
       >
-        <Icon className="w-[17px] h-[17px] shrink-0 opacity-95" />
-        {!collapsed && (
+        <Icon className="w-[18px] h-[18px] shrink-0" />
+        {showLabel && (
           <>
             <span className="truncate flex-1">{label}</span>
             {!permitted && <Lock className="w-3 h-3 shrink-0 opacity-60" />}
-            {isApprovals && pendingApprovalCount > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-mono font-bold tabular-nums leading-none">
-                {pendingApprovalCount}
-              </span>
-            )}
-            {item.path === '/data-quality' && openReconciliationCount > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-[#F58220] text-white text-[10px] font-mono font-bold tabular-nums leading-none">
-                {openReconciliationCount}
+            {badgeCount > 0 && (
+              <span className="font-mono text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded bg-[#F5C451] text-[#0B0E14] leading-none">
+                {badgeCount}
               </span>
             )}
           </>
+        )}
+        {!showLabel && badgeCount > 0 && (
+          <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#F87171] text-[#0B0E14] text-[9.5px] font-mono font-bold flex items-center justify-center leading-none">
+            {badgeCount}
+          </span>
         )}
       </NavLink>
     );
   };
 
-  const SidebarContent = (
-    <div
-      className="flex flex-col h-full text-white"
-      style={{ background: 'linear-gradient(180deg, #102B52 0%, #0A1E3A 70%, #07152B 100%)' }}
-    >
-      {/* Top Crest + Brand */}
-      <div className="pt-5 pb-4 px-3 flex flex-col items-center border-b border-white/10 shrink-0 relative">
-        <button
-          type="button"
-          onClick={() => setCollapsed((c) => !c)}
-          className="hidden lg:flex absolute top-3 right-2.5 p-1.5 rounded-[7px] text-[#94B0D6] hover:text-white hover:bg-white/10 transition-colors"
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        >
-          {collapsed ? <PanelLeftOpen className="w-3.5 h-3.5" /> : <PanelLeftClose className="w-3.5 h-3.5" />}
-        </button>
-        <button
-          type="button"
-          onClick={() => setMobileOpen(false)}
-          className="lg:hidden absolute top-3 right-2.5 p-1.5 rounded-[7px] text-[#94B0D6] hover:text-white"
-          aria-label="Close navigation"
-        >
-          <X className="w-4 h-4" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="flex flex-col items-center text-center focus-visible:outline-white"
-        >
-          <JeCCDOCrest compact={collapsed} />
-          {!collapsed && (
-            <div className="mt-2">
-              <div className="text-[18.5px] font-extrabold tracking-[-0.02em] text-white leading-none">
+  const renderSidebar = (isMobileDrawer = false) => {
+    const showLabel = expanded || isMobileDrawer;
+    return (
+      <div className="flex flex-col h-full mignote-sidebar border-r">
+        {/* Brand Crest */}
+        <div className={`h-16 flex items-center border-b border-[#1F2636] shrink-0 ${showLabel ? 'px-4 justify-between' : 'justify-center'}`}>
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="flex items-center gap-2.5 text-left"
+          >
+            <JeCCDOCrest compact={!showLabel} />
+            {showLabel && (
+              <span className="text-[16px] font-extrabold tracking-[-0.02em] text-[#F8FAFC] whitespace-nowrap">
                 {t(language, 'brand')}
-              </div>
-              <div className="text-[10.5px] text-[#AEC3DF] mt-1 leading-tight font-medium">
-                Intelligent Programme Management
-              </div>
-            </div>
-          )}
-        </button>
-      </div>
-
-      {/* Main Nav Links */}
-      <nav className="flex-1 overflow-y-auto py-3 space-y-0.5" aria-label="Main navigation">
-        {mainItems.map(renderLink)}
-
-        {!collapsed && (
-          <div className="mt-2.5 px-5">
+              </span>
+            )}
+          </button>
+          {isMobileDrawer && (
             <button
               type="button"
-              onClick={() => setShowSecondary((s) => !s)}
-              className="w-full flex items-center justify-between py-1.5 text-[11px] font-semibold text-[#8EAAD0] hover:text-white transition-colors"
+              onClick={() => setMobileOpen(false)}
+              className="p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-[#1B2231]"
+              aria-label="Close navigation"
             >
-              <span>{showSecondary || isSecondaryActive ? 'Hide Field Modules' : 'More Modules (+5)'}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-150 ${showSecondary || isSecondaryActive ? 'rotate-180' : ''}`}
-              />
+              <X className="w-4 h-4" />
             </button>
-          </div>
-        )}
-        {(showSecondary || isSecondaryActive || collapsed) && (
-          <div className="space-y-0.5 mt-0.5">{secondaryItems.map(renderLink)}</div>
-        )}
+          )}
+        </div>
 
-        <div className="my-3 mx-5 border-t border-white/10" />
+        {/* Navigation Links */}
+        <nav className="flex-1 overflow-y-auto py-3 space-y-1" aria-label="Main navigation">
+          {mainItems.map((i) => renderLink(i, isMobileDrawer))}
 
-        <div className="space-y-0.5">{utilityItems.map(renderLink)}</div>
-      </nav>
+          {showLabel ? (
+            <div className="pt-2 px-4">
+              <button
+                type="button"
+                onClick={() => setShowSecondary((s) => !s)}
+                className="w-full flex items-center justify-between py-1.5 text-[11px] font-semibold text-[#7C8DA6] hover:text-[#F8FAFC]"
+              >
+                <span>{showSecondary || isSecondaryActive ? 'Hide Field Modules' : 'Field Modules (+5)'}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showSecondary || isSecondaryActive ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+          ) : (
+            <div className="my-2 mx-3 border-t border-[#1F2636]" />
+          )}
 
-      {!collapsed && <SidebarBottomMotif />}
-    </div>
-  );
+          {(showSecondary || isSecondaryActive || !showLabel) && (
+            <div className="space-y-1">{secondaryItems.map((i) => renderLink(i, isMobileDrawer))}</div>
+          )}
+
+          <div className="my-2 mx-3 border-t border-[#1F2636]" />
+          <div className="space-y-1">{utilityItems.map((i) => renderLink(i, isMobileDrawer))}</div>
+        </nav>
+
+        {/* Bottom Rail Controls */}
+        <div className="p-2.5 border-t border-[#1F2636] space-y-1 shrink-0">
+          {!isMobileDrawer && (
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              title={expanded ? 'Collapse rail' : 'Expand sidebar'}
+              aria-label={expanded ? 'Collapse rail' : 'Expand sidebar'}
+              className={`flex items-center gap-3 rounded-[10px] h-9 text-[12.5px] font-medium text-[#7C8DA6] hover:text-[#F8FAFC] hover:bg-[#1B2231] transition-colors ${
+                expanded ? 'w-full px-3' : 'w-10 mx-auto justify-center'
+              }`}
+            >
+              {expanded ? <PanelLeftClose className="w-4 h-4 shrink-0" /> : <PanelLeftOpen className="w-4 h-4 shrink-0" />}
+              {expanded && <span className="whitespace-nowrap">Collapse Rail</span>}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => void handleSignOut()}
+            title="Sign out"
+            aria-label="Sign out"
+            className={`flex items-center gap-3 rounded-[10px] h-9 text-[12.5px] font-medium text-[#7C8DA6] hover:text-[#F87171] hover:bg-[#F87171]/10 transition-colors ${
+              showLabel ? 'w-full px-3' : 'w-10 mx-auto justify-center'
+            }`}
+          >
+            <LogOut className="w-4 h-4 shrink-0" />
+            {showLabel && <span className="whitespace-nowrap">Sign Out</span>}
+          </button>
+        </div>
+      </div>
+    );
+  };
 
   return (
-    <div className={`min-h-screen flex bg-transparent ${language === 'am' ? 'lang-am' : ''}`}>
-      {/* Desktop Fixed Sidebar */}
+    <div className={`min-h-screen flex mignote-shell ${language === 'am' ? 'lang-am' : ''}`}>
+      {/* Desktop Icon Rail (Image 3 signature) */}
       <aside
-        className={`hidden lg:block fixed inset-y-0 left-0 z-30 transition-[width] duration-200 shadow-[4px_0_24px_rgba(7,21,43,0.14)] ${
-          collapsed ? 'w-[72px]' : 'w-[244px]'
+        className={`hidden lg:block fixed inset-y-0 left-0 z-30 transition-[width] duration-200 ${
+          expanded ? 'w-[240px]' : 'w-[72px]'
         }`}
       >
-        {SidebarContent}
+        {renderSidebar(false)}
       </aside>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
-          <div
-            className="fixed inset-0 bg-[#07152B]/65 backdrop-blur-[2px]"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="relative w-[256px] max-w-[84vw] h-full z-10 shadow-2xl">{SidebarContent}</div>
+          <div className="fixed inset-0 bg-black/70 backdrop-blur-[2px]" onClick={() => setMobileOpen(false)} />
+          <div className="relative w-[256px] max-w-[84vw] h-full z-10">{renderSidebar(true)}</div>
         </div>
       )}
 
-      {/* Main Column */}
+      {/* Main Viewport Column */}
       <div
         className={`flex-1 flex flex-col min-w-0 transition-[margin-left] duration-200 ${
-          collapsed ? 'lg:ml-[72px]' : 'lg:ml-[244px]'
+          expanded ? 'lg:ml-[240px]' : 'lg:ml-[72px]'
         }`}
       >
-        {/* Frosted White Top Header Bar */}
-        <header className="sticky top-0 z-20 bg-white/88 backdrop-blur-md border-b border-[#E1E9F2] px-4 lg:px-7 py-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-3 max-w-[1440px] mx-auto">
-            {/* LEFT: Mobile Trigger + Rounded Filter Selectors + Quick Search */}
-            <div className="flex flex-wrap items-center gap-2 min-w-0">
+        {/* Top Header */}
+        <header className="sticky top-0 z-20 mignote-header backdrop-blur-md border-b px-4 lg:px-6 h-16 flex items-center">
+          <div className="flex items-center justify-between gap-3 w-full max-w-[1480px] mx-auto">
+            {/* LEFT: Mobile trigger, Brand, Filter Selects, Command Trigger */}
+            <div className="flex items-center gap-2.5 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-[10px] border border-[#D4DFEC] text-[#0D2240] hover:bg-[#F1F6FC]"
+                className="lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-[10px] border border-[#232B3B] bg-[#11151E] text-[#F1F5F9] hover:bg-[#1B2231]"
                 aria-label="Open menu"
               >
                 <Menu className="w-4 h-4" />
               </button>
 
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className="hidden sm:flex items-center gap-2 pr-2 mr-1 border-r border-[#1F2636] whitespace-nowrap shrink-0"
+              >
+                <span className="text-[15px] font-extrabold tracking-[-0.02em] text-[#F8FAFC]">
+                  Mignote<span className="text-[#F47B20]">.ai</span>
+                </span>
+              </button>
+
               <div className="relative flex items-center">
-                <LayoutGrid className="w-3.5 h-3.5 text-[#0D2240] absolute left-3 pointer-events-none" />
+                <LayoutGrid className="w-3.5 h-3.5 text-[#7C8DA6] absolute left-2.5 pointer-events-none" />
                 <select
                   value={componentFilter}
                   disabled={currentUser?.scope.component !== 'ALL'}
                   onChange={(e) => setComponentFilter(e.target.value as ComponentId)}
                   aria-label="Component selector"
-                  className="h-9 pl-8.5 pr-7 text-[12.5px] font-semibold bg-white border border-[#D4DFEC] rounded-[10px] text-[#0D2240] hover:border-[#A9BDD4] disabled:opacity-75 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#0057B8]/20 appearance-none cursor-pointer transition-colors"
+                  className="h-9 pl-8 pr-7 text-[12px] font-semibold bg-[#131722] border border-[#232B3B] rounded-[10px] text-[#E2E8F0] hover:border-[#36435C] disabled:opacity-70 appearance-none cursor-pointer"
                 >
                   <option value="ALL">{t(language, 'allComponents')}</option>
                   <option value="COMPONENT_1">{t(language, 'comp1')}</option>
                   <option value="COMPONENT_2">{t(language, 'comp2')}</option>
                 </select>
-                <ChevronDown className="w-3.5 h-3.5 text-[#5B6E87] absolute right-2.5 pointer-events-none" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#7C8DA6] absolute right-2 pointer-events-none" />
               </div>
 
-              <div className="relative flex items-center">
-                <Users className="w-3.5 h-3.5 text-[#0D2240] absolute left-3 pointer-events-none" />
+              <div className="relative hidden sm:flex items-center">
+                <Users className="w-3.5 h-3.5 text-[#7C8DA6] absolute left-2.5 pointer-events-none" />
                 <select
                   value={cohortFilter}
                   onChange={(e) => setCohortFilter(e.target.value as CohortId)}
                   aria-label="Cohort selector"
-                  className="h-9 pl-8.5 pr-7 text-[12.5px] font-semibold bg-white border border-[#D4DFEC] rounded-[10px] text-[#0D2240] hover:border-[#A9BDD4] focus:outline-none focus:ring-2 focus:ring-[#0057B8]/20 appearance-none cursor-pointer transition-colors"
+                  className="h-9 pl-8 pr-7 text-[12px] font-semibold bg-[#131722] border border-[#232B3B] rounded-[10px] text-[#E2E8F0] hover:border-[#36435C] appearance-none cursor-pointer"
                 >
                   <option value="COHORT_2">{t(language, 'cohort2')}</option>
                   <option value="ALL">{t(language, 'allCohorts')}</option>
                   <option value="HIST_2024_2026">{t(language, 'histCohort')}</option>
                   <option value="COHORT_3">{t(language, 'cohort3')}</option>
                 </select>
-                <ChevronDown className="w-3.5 h-3.5 text-[#5B6E87] absolute right-2.5 pointer-events-none" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#7C8DA6] absolute right-2 pointer-events-none" />
               </div>
 
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
-                className="hidden md:inline-flex items-center gap-2 h-9 px-3 rounded-[10px] border border-[#D4DFEC] bg-[#F6F9FD] hover:bg-white hover:border-[#A9BDD4] text-[12px] font-medium text-[#5B6E87] hover:text-[#0D2240] transition-colors whitespace-nowrap"
-                aria-label="Quick jump search"
+                className="hidden md:inline-flex items-center gap-2 h-9 px-3 rounded-[10px] border border-[#232B3B] bg-[#131722] hover:border-[#A78BFA]/60 text-[12px] font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors whitespace-nowrap"
+                aria-label="Ask or command"
               >
-                <Search className="w-3.5 h-3.5" />
-                <span>Jump to...</span>
-                <kbd className="ml-1 px-1.5 py-0.5 rounded-[5px] border border-[#DCE5F0] bg-white text-[10px] font-mono text-[#5B6E87]">
+                <Search className="w-3.5 h-3.5 text-[#A78BFA]" />
+                <span>Ask or command</span>
+                <kbd className="ml-1 px-1.5 py-0.5 rounded border border-[#283246] bg-[#0B0E15] text-[10px] font-mono text-[#7C8DA6]">
                   ⌘K
                 </kbd>
               </button>
             </div>
 
-            {/* RIGHT: EN | አማ Toggle, Bell, User Profile & Role Preview */}
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="flex items-center bg-[#EEF4FA] p-0.5 rounded-[10px] border border-[#D8E3EF]">
+            {/* RIGHT: Compact status clusters (Image 2 & 3 style), lang toggle, bell, user profile */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <div className="hidden xl:flex items-center gap-2 text-[11.5px] font-mono tabular-nums">
+                <button
+                  type="button"
+                  onClick={() => navigate('/approvals')}
+                  className="h-9 px-3 rounded-[10px] border border-[#232B3B] bg-[#131722] hover:border-[#F5C451]/50 flex items-center gap-2 text-[#E2E8F0] whitespace-nowrap"
+                >
+                  <span className="font-bold text-[#F5C451]">{pendingApprovalCount}</span>
+                  <span className="font-sans text-[#94A3B8] text-[11px]">approvals</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/data-quality')}
+                  className="h-9 px-3 rounded-[10px] border border-[#232B3B] bg-[#131722] hover:border-[#F87171]/50 flex items-center gap-2 text-[#E2E8F0] whitespace-nowrap"
+                >
+                  <span className="font-bold text-[#F87171]">{openReconciliationCount}</span>
+                  <span className="font-sans text-[#94A3B8] text-[11px]">disputed</span>
+                </button>
+              </div>
+
+              {/* Background Color Switcher */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setThemeMenuOpen((v) => !v);
+                    setNotifOpen(false);
+                  }}
+                  className="h-9 px-2.5 flex items-center gap-2 rounded-[10px] border border-[#232B3B] bg-[#131722] text-[#E2E8F0] hover:border-[#2D52A2] transition-colors"
+                  aria-label="Switch background theme"
+                  title="Switch background color"
+                >
+                  <Palette className="w-3.5 h-3.5 text-[#F47B20]" />
+                  <span
+                    className="w-3 h-3 rounded-full ring-1 ring-white/25"
+                    style={{ backgroundColor: BG_THEMES.find((x) => x.id === bgTheme)?.canvas }}
+                  />
+                </button>
+                {themeMenuOpen && (
+                  <>
+                    <div className="fixed inset-0 z-30" onClick={() => setThemeMenuOpen(false)} aria-hidden="true" />
+                    <div className="absolute right-0 mt-2 w-[238px] obsidian-glass rounded-[14px] z-40 p-2 page-enter">
+                      <div className="px-2.5 py-1.5 text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#7C8DA6]">
+                        Background Theme
+                      </div>
+                      <div className="space-y-1">
+                        {BG_THEMES.map((th) => {
+                          const active = bgTheme === th.id;
+                          return (
+                            <button
+                              key={th.id}
+                              type="button"
+                              onClick={() => applyTheme(th.id)}
+                              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-[10px] text-left transition-colors ${
+                                active
+                                  ? 'bg-[#2D52A2]/22 ring-1 ring-[#2D52A2]'
+                                  : 'hover:bg-[#1B2231]'
+                              }`}
+                            >
+                              <span
+                                className="w-6 h-6 rounded-[7px] border border-white/20 shrink-0 flex items-center justify-center overflow-hidden relative"
+                                style={{ backgroundColor: th.canvas }}
+                              >
+                                <span
+                                  className="w-3 h-3 rounded-full"
+                                  style={{ backgroundColor: th.accent }}
+                                />
+                              </span>
+                              <div className="flex-1 min-w-0">
+                                <div className="text-[12.5px] font-bold text-[#F8FAFC] leading-tight">
+                                  {th.label}
+                                </div>
+                                <div className="text-[10.5px] text-[#7C8DA6] truncate">
+                                  {th.desc}
+                                </div>
+                              </div>
+                              {active && <Check className="w-3.5 h-3.5 text-[#F47B20] shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Language toggle */}
+              <div className="flex items-center bg-[#131722] p-0.5 rounded-[10px] border border-[#232B3B]">
                 <button
                   type="button"
                   onClick={() => setLanguage('en')}
-                  className={`px-3 py-1 text-[12px] font-bold rounded-[8px] transition-all whitespace-nowrap ${
-                    language === 'en' ? 'bg-[#0057B8] text-white shadow-xs' : 'text-[#4A5F79] hover:text-[#0D2240]'
+                  className={`px-2.5 py-1 text-[11px] font-bold rounded-[8px] transition-colors whitespace-nowrap ${
+                    language === 'en' ? 'bg-[#2D52A2] text-white' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                   }`}
                 >
                   EN
@@ -461,65 +594,57 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <button
                   type="button"
                   onClick={() => setLanguage('am')}
-                  className={`px-3 py-1 text-[12px] font-bold rounded-[8px] transition-all whitespace-nowrap ${
-                    language === 'am' ? 'bg-[#0057B8] text-white shadow-xs' : 'text-[#4A5F79] hover:text-[#0D2240]'
+                  className={`px-2.5 py-1 text-[11px] font-bold rounded-[8px] transition-colors whitespace-nowrap ${
+                    language === 'am' ? 'bg-[#2D52A2] text-white' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                   }`}
                 >
                   አማ
                 </button>
               </div>
 
-              {/* Notifications Bell */}
+              {/* Notification Bell */}
               <div className="relative">
                 <button
                   type="button"
                   onClick={() => setNotifOpen((v) => !v)}
-                  className="relative h-9 w-9 flex items-center justify-center rounded-full text-[#0D2240] hover:bg-[#EEF4FA] transition-colors"
+                  className="relative h-9 w-9 flex items-center justify-center rounded-[10px] border border-[#232B3B] bg-[#131722] text-[#E2E8F0] hover:border-[#36435C]"
                   aria-label={t(language, 'notifications')}
                 >
-                  <Bell className="w-[19px] h-[19px]" />
+                  <Bell className="w-4 h-4" />
                   {unreadNotificationCount > 0 && (
-                    <span className="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#DC2626] text-white text-[10px] font-bold flex items-center justify-center leading-none tabular-nums ring-2 ring-white">
+                    <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#F87171] text-[#0B0E14] text-[9.5px] font-mono font-bold flex items-center justify-center leading-none">
                       {unreadNotificationCount}
                     </span>
                   )}
                 </button>
                 {notifOpen && (
                   <>
-                    <div
-                      className="fixed inset-0 z-30"
-                      onClick={() => setNotifOpen(false)}
-                      aria-hidden="true"
-                    />
-                    <div className="absolute right-0 mt-2 w-[332px] bg-white border border-[#D4DFEC] rounded-[14px] shadow-[0_18px_48px_rgba(13,34,64,0.16)] z-40 overflow-hidden page-enter">
-                      <div className="px-4 py-3 border-b border-[#E1E9F2] flex items-center justify-between gap-2 bg-[#F8FBFF]">
-                        <span className="text-[12.5px] font-bold text-[#0D2240]">
-                          {t(language, 'notifications')}
-                        </span>
+                    <div className="fixed inset-0 z-30" onClick={() => setNotifOpen(false)} aria-hidden="true" />
+                    <div className="absolute right-0 mt-2 w-[332px] obsidian-glass rounded-[14px] z-40 overflow-hidden page-enter">
+                      <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2">
+                        <span className="text-[12.5px] font-bold text-[#F8FAFC]">{t(language, 'notifications')}</span>
                         <div className="flex items-center gap-3">
                           {unreadNotificationCount > 0 && (
                             <button
                               type="button"
                               onClick={markAllVisibleRead}
-                              className="text-[11px] font-semibold text-[#0057B8] hover:underline"
+                              className="text-[11px] font-semibold text-[#A78BFA] hover:underline"
                             >
-                              Mark all read
+                              Mark read
                             </button>
                           )}
                           <button
                             type="button"
                             onClick={() => setNotifOpen(false)}
-                            className="text-[11px] text-[#5B6E87] hover:text-[#0D2240]"
+                            className="text-[11px] text-[#94A3B8] hover:text-white"
                           >
                             Close
                           </button>
                         </div>
                       </div>
-                      <div className="max-h-[320px] overflow-y-auto divide-y divide-[#EEF3F9]">
+                      <div className="max-h-[320px] overflow-y-auto divide-y divide-white/[0.06]">
                         {visibleNotifications.length === 0 ? (
-                          <div className="p-6 text-[12.5px] text-[#5B6E87] text-center">
-                            No notifications for this role.
-                          </div>
+                          <div className="p-6 text-[12.5px] text-[#7C8DA6] text-center">No notifications for this role.</div>
                         ) : (
                           visibleNotifications.map((n) => (
                             <button
@@ -530,23 +655,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                                 setNotifOpen(false);
                                 navigate(n.route);
                               }}
-                              className={`w-full text-left px-4 py-3 hover:bg-[#F3F8FE] transition-colors ${
-                                n.read ? 'opacity-60' : 'bg-[#F8FBFF]'
-                              }`}
+                              className={`w-full text-left px-4 py-3 hover:bg-white/[0.05] transition-colors ${n.read ? 'opacity-55' : ''}`}
                             >
-                              <div className="flex items-center justify-between text-[11px] text-[#5B6E87]">
-                                <span
-                                  className={
-                                    n.severity === 'Urgent'
-                                      ? 'text-[#C81E1E] font-bold'
-                                      : 'font-semibold text-[#3C516C]'
-                                  }
-                                >
+                              <div className="flex items-center justify-between text-[11px] text-[#7C8DA6]">
+                                <span className={n.severity === 'Urgent' ? 'text-[#F87171] font-bold' : 'font-semibold text-[#A5B4C9]'}>
                                   {n.category}
                                 </span>
                                 <span className="font-mono tabular-nums">{n.timestamp.slice(11)}</span>
                               </div>
-                              <p className="text-[12.5px] text-[#0D2240] mt-1 leading-snug">{n.message}</p>
+                              <p className="text-[12.5px] text-[#F1F5F9] mt-1 leading-snug">{n.message}</p>
                             </button>
                           ))
                         )}
@@ -556,50 +673,35 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 )}
               </div>
 
-              {/* Authenticated Profile & Sign Out */}
-              <div className="flex items-center gap-2.5 pl-3 border-l border-[#E1E9F2]">
+              {/* User profile (Image 3 right header style) */}
+              <div className="flex items-center gap-2.5 pl-2.5 border-l border-[#1F2636]">
+                <div className="hidden md:block text-right leading-tight">
+                  <div className="text-[12.5px] font-bold text-[#F8FAFC] whitespace-nowrap">
+                    {currentUser?.full_name || 'Staff User'}
+                  </div>
+                  <div className="text-[11px] text-[#7C8DA6] whitespace-nowrap">
+                    {ROLE_META[role].short} ·{' '}
+                    {currentUser?.scope.component === 'COMPONENT_1'
+                      ? 'C1'
+                      : currentUser?.scope.component === 'COMPONENT_2'
+                        ? 'C2'
+                        : 'ALL'}
+                  </div>
+                </div>
                 <img
                   src={AVATAR_URL}
                   alt={currentUser?.full_name || 'Staff user'}
                   referrerPolicy="no-referrer"
-                  className="w-9 h-9 rounded-full object-cover border border-[#D4DFEC] bg-[#EEF4FA] shrink-0"
+                  className="w-9 h-9 rounded-full object-cover ring-1 ring-white/20 bg-[#1B2231] shrink-0"
                 />
-                <div className="hidden sm:block leading-tight">
-                  <div className="text-[12.5px] font-bold text-[#0D2240] whitespace-nowrap">
-                    {currentUser?.full_name || 'Staff User'}
-                  </div>
-                  <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="text-[11px] font-medium text-[#5B6E87] whitespace-nowrap">
-                      {ROLE_META[role].short}
-                    </span>
-                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#EEF4FA] text-[#0057B8] border border-[#D4DFEC] whitespace-nowrap">
-                      {currentUser?.scope.component === 'COMPONENT_1'
-                        ? 'C1'
-                        : currentUser?.scope.component === 'COMPONENT_2'
-                          ? 'C2'
-                          : 'ALL'}
-                    </span>
-                  </div>
-                </div>
                 <button
                   type="button"
                   onClick={() => setPwModalOpen(true)}
                   title="Change password"
                   aria-label="Change password"
-                  className="h-8.5 px-2 inline-flex items-center gap-1 rounded-[9px] border border-[#D4DFEC] bg-white hover:bg-[#EEF4FA] text-[12px] font-semibold text-[#4A5F79] hover:text-[#0057B8] transition-colors whitespace-nowrap"
+                  className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[#232B3B] bg-[#131722] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#36435C]"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
-                  <span className="hidden xl:inline">Password</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  title="Sign out"
-                  aria-label="Sign out"
-                  className="h-8.5 px-2.5 inline-flex items-center gap-1.5 rounded-[9px] border border-[#D4DFEC] bg-white hover:bg-[#FEECEC] hover:border-[#F8C4C4] text-[12px] font-semibold text-[#4A5F79] hover:text-[#991B1B] transition-colors whitespace-nowrap"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Sign Out</span>
                 </button>
               </div>
             </div>
@@ -612,79 +714,96 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           onClose={() => setPwModalOpen(false)}
         />
 
-        {/* Main Content Canvas with smooth route transition */}
+        {/* Main Content Canvas */}
         <main
           key={location.pathname}
-          className="flex-1 px-4 lg:px-7 py-5 max-w-[1440px] w-full mx-auto page-enter"
+          className="flex-1 px-4 lg:px-6 py-5 max-w-[1480px] w-full mx-auto page-enter"
         >
           {children}
         </main>
       </div>
 
-      {/* Quick Jump Command Palette (Cmd/Ctrl + K) */}
+      {/* Centered Two-Pane Frosted Obsidian Command Palette (Image 2 signature!) */}
       {cmdOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] bg-[#0D2240]/45 backdrop-blur-[3px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
           onClick={() => setCmdOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Quick navigation"
+          aria-label="Command palette"
         >
           <div
-            className="w-full max-w-lg bg-white rounded-[16px] border border-[#D4DFEC] shadow-[0_24px_64px_rgba(13,34,64,0.22)] overflow-hidden page-enter"
+            className="w-full max-w-3xl obsidian-glass rounded-[16px] overflow-hidden page-enter"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-2.5 px-4 py-3 border-b border-[#E1E9F2]">
-              <Search className="w-4.5 h-4.5 text-[#5B6E87] shrink-0" />
-              <input
-                ref={cmdInputRef}
-                value={cmdQuery}
-                onChange={(e) => setCmdQuery(e.target.value)}
-                placeholder="Jump to module, household ID, or CBO union..."
-                className="flex-1 text-[13.5px] text-[#0D2240] placeholder:text-[#7E92AA] focus:outline-none"
-              />
+            {/* Header row */}
+            <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
+              <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                <Command className="w-4 h-4 text-[#A78BFA] shrink-0" />
+                <input
+                  ref={cmdInputRef}
+                  value={cmdQuery}
+                  onChange={(e) => setCmdQuery(e.target.value)}
+                  placeholder="Ask, jump to module, household ID, or WEEG group..."
+                  className="flex-1 bg-transparent text-[13.5px] text-[#F8FAFC] placeholder:text-[#6B7E99] focus:outline-none min-w-0"
+                />
+              </div>
               <button
                 type="button"
                 onClick={() => setCmdOpen(false)}
-                className="text-[11px] font-mono px-1.5 py-0.5 rounded border border-[#DCE5F0] text-[#5B6E87] hover:text-[#0D2240]"
+                className="p-1 rounded-md text-[#7C8DA6] hover:text-white hover:bg-white/10"
+                aria-label="Close command palette"
               >
-                ESC
+                <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="max-h-[340px] overflow-y-auto p-2 space-y-2">
-              {cmdResults.pages.length > 0 && (
-                <div>
-                  <div className="px-2.5 py-1 text-[11px] font-semibold text-[#5B6E87]">
-                    Modules
+
+            {/* Two-pane body */}
+            <div className="grid grid-cols-1 md:grid-cols-12 min-h-[340px]">
+              {/* Left command list */}
+              <div className="md:col-span-5 border-b md:border-b-0 md:border-r border-white/10 p-3 flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-1 px-1">
+                  <span className="text-[11px] font-semibold text-[#7C8DA6]">Commands</span>
+                  <div className="flex items-center gap-1">
+                    {(['ALL', 'LOOK', 'FIND', 'ACT'] as const).map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setCmdCat(cat)}
+                        className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold transition-colors ${
+                          cmdCat === cat ? 'bg-[#2D52A2] text-white' : 'text-[#7C8DA6] hover:text-[#F8FAFC]'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
                   </div>
+                </div>
+
+                <div className="space-y-0.5 max-h-[260px] overflow-y-auto">
                   {cmdResults.pages.map((item) => {
                     const Icon = item.icon;
+                    const active = previewItem?.path === item.path;
                     return (
                       <button
                         key={item.path}
                         type="button"
+                        onMouseEnter={() => setCmdPreviewPath(item.path)}
                         onClick={() => {
                           navigate(item.path);
                           setCmdOpen(false);
                         }}
-                        className="w-full flex items-center gap-3 px-2.5 py-2 rounded-[9px] text-left text-[13px] text-[#0D2240] hover:bg-[#EEF4FA] transition-colors"
+                        className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-[9px] text-left text-[12.5px] transition-colors ${
+                          active ? 'bg-white/10 text-white' : 'text-[#A5B4C9] hover:bg-white/[0.06] hover:text-white'
+                        }`}
                       >
-                        <Icon className="w-4 h-4 text-[#0057B8] shrink-0" />
-                        <span className="flex-1 font-medium truncate">
-                          {item.shortLabel ?? t(language, item.labelKey)}
-                        </span>
-                        <CornerDownLeft className="w-3.5 h-3.5 text-[#92A8C2] shrink-0" />
+                        <Icon className="w-4 h-4 text-[#A78BFA] shrink-0" />
+                        <span className="flex-1 truncate font-medium">{item.shortLabel ?? t(language, item.labelKey)}</span>
+                        <span className="text-[10px] font-mono text-[#7C8DA6]">{item.category}</span>
                       </button>
                     );
                   })}
-                </div>
-              )}
 
-              {cmdResults.matchedHH.length > 0 && (
-                <div>
-                  <div className="px-2.5 py-1 text-[11px] font-semibold text-[#5B6E87]">
-                    Households (Demo Registry)
-                  </div>
                   {cmdResults.matchedHH.map((hh) => (
                     <button
                       key={hh.id}
@@ -693,25 +812,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                         navigate('/beneficiaries');
                         setCmdOpen(false);
                       }}
-                      className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[9px] text-left text-[12.5px] hover:bg-[#EEF4FA]"
+                      className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[9px] text-left text-[12px] text-[#E2E8F0] hover:bg-white/[0.08]"
                     >
-                      <span className="font-mono font-semibold text-[#0D2240]">{hh.id}</span>
-                      <span className="text-[#5B6E87] truncate flex-1">
-                        {hh.reference_no} · {hh.subcity}
-                      </span>
-                      <span className="text-[11px] font-mono text-[#0057B8] tabular-nums">
-                        SRI {hh.sri_score ?? '—'}%
-                      </span>
+                      <span className="font-mono font-semibold text-[#F5C451]">{hh.id}</span>
+                      <span className="text-[#94A3B8] truncate flex-1">{hh.subcity}</span>
+                      <CornerDownLeft className="w-3 h-3 text-[#7C8DA6]" />
                     </button>
                   ))}
-                </div>
-              )}
 
-              {cmdResults.matchedGroups.length > 0 && (
-                <div>
-                  <div className="px-2.5 py-1 text-[11px] font-semibold text-[#5B6E87]">
-                    VSLA &amp; WEEG Groups
-                  </div>
                   {cmdResults.matchedGroups.map((g) => (
                     <button
                       key={g.id}
@@ -720,24 +828,70 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                         navigate('/finance');
                         setCmdOpen(false);
                       }}
-                      className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[9px] text-left text-[12.5px] hover:bg-[#EEF4FA]"
+                      className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[9px] text-left text-[12px] text-[#E2E8F0] hover:bg-white/[0.08]"
                     >
-                      <span className="font-medium text-[#0D2240] truncate">{g.name}</span>
-                      <span className="text-[11px] font-mono text-[#5B6E87] shrink-0">
-                        {g.location}
-                      </span>
+                      <span className="truncate font-medium">{g.name}</span>
+                      <span className="font-mono text-[10px] text-[#38BDF8] shrink-0">{g.location}</span>
                     </button>
                   ))}
-                </div>
-              )}
 
-              {cmdResults.pages.length === 0 &&
-                cmdResults.matchedHH.length === 0 &&
-                cmdResults.matchedGroups.length === 0 && (
-                  <div className="py-8 text-center text-[13px] text-[#5B6E87]">
-                    No matching modules or records found.
+                  {cmdResults.pages.length === 0 && cmdResults.matchedHH.length === 0 && cmdResults.matchedGroups.length === 0 && (
+                    <div className="py-6 text-center text-[12px] text-[#7C8DA6]">No matching commands found.</div>
+                  )}
+                </div>
+              </div>
+
+              {/* Right live preview pane (Image 2 signature) */}
+              <div className="md:col-span-7 p-5 flex flex-col justify-between bg-[#0B0E15]/60">
+                <div className="space-y-4">
+                  <div className="text-[11px] font-mono text-[#7C8DA6]">
+                    {previewItem.category} · Opens module view
                   </div>
-                )}
+                  <div>
+                    <h3 className="text-[20px] font-bold text-[#F8FAFC]">
+                      {previewItem.shortLabel ?? t(language, previewItem.labelKey)}
+                    </h3>
+                    <p className="text-[12.5px] text-[#94A3B8] mt-1">
+                      Mignote AI workspace module scoped to {componentFilter === 'ALL' ? 'both components (Addis Ababa & Debre Birhan)' : componentFilter}.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-3 pt-2 border-t border-white/[0.08]">
+                    <div>
+                      <div className="text-[11px] text-[#7C8DA6]">Households</div>
+                      <div className="text-[22px] font-bold font-mono tabular-nums text-[#F1F5F9]">
+                        {visibleHouseholds.length}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] text-[#7C8DA6]">WEEG Groups</div>
+                      <div className="text-[22px] font-bold font-mono tabular-nums text-[#34D399]">
+                        {visibleSavingsGroups.length}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] text-[#7C8DA6]">Approvals</div>
+                      <div className="text-[22px] font-bold font-mono tabular-nums text-[#F5C451]">
+                        {pendingApprovalCount}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-4 mt-4 border-t border-white/[0.08] text-[11px] text-[#7C8DA6]">
+                  <span>Esc to close · Click any row to navigate</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigate(previewItem.path);
+                      setCmdOpen(false);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#2D52A2] text-white text-[12px] font-bold hover:bg-[#3B64C0] transition-colors"
+                  >
+                    Open <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -746,19 +900,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {/* Toast Feedback */}
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-[12px] border shadow-[0_10px_28px_rgba(13,34,64,0.14)] text-[13px] font-medium max-w-md page-enter ${
+          className={`fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-[12px] border text-[13px] font-medium max-w-md page-enter ${
             toast.type === 'error'
-              ? 'bg-[#FEECEC] border-[#F8C4C4] text-[#991B1B]'
+              ? 'bg-[#2A1215] border-[#F87171]/40 text-[#FCA5A5]'
               : toast.type === 'warning'
-                ? 'bg-[#FFF4E3] border-[#F7D49B] text-[#9A4E0B]'
-                : 'bg-[#E6F6EC] border-[#BBE7CC] text-[#0A6B34]'
+                ? 'bg-[#2A2010] border-[#F5C451]/40 text-[#FDE68A]'
+                : 'bg-[#0F2922] border-[#34D399]/40 text-[#6EE7B7]'
           }`}
         >
-          {toast.type === 'success' ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
-          ) : (
-            <AlertTriangle className="w-4 h-4 shrink-0" />
-          )}
+          {toast.type === 'success' ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertTriangle className="w-4 h-4 shrink-0" />}
           <span className="flex-1">{toast.message}</span>
           <button type="button" onClick={clearToast} className="text-current opacity-70 hover:opacity-100">
             <X className="w-3.5 h-3.5" />

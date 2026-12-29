@@ -83,10 +83,10 @@ export const HomeVisits: React.FC = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[22px] font-bold text-[#0D2240] tracking-tight">
+        <h1 className="text-[22px] font-bold text-[#F8FAFC] tracking-tight">
           Fortnightly Home Visit Monitoring
         </h1>
-        <p className="text-[13px] text-[#5B6E87] mt-1">
+        <p className="text-[13px] text-[#7C8DA6] mt-1">
           Quick-entry bilingual logger (English / አማርኛ) with segregated protection concern flagging. Drafts save in browser memory for preview (encrypted multi-day offline sync arrives in Release 2).
         </p>
       </div>
@@ -100,7 +100,7 @@ export const HomeVisits: React.FC = () => {
               <select
                 value={householdId}
                 onChange={(e) => setHouseholdId(e.target.value)}
-                className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white font-mono text-[12px]"
+                className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E] font-mono text-[12px]"
               >
                 {visibleHouseholds.map((h) => (
                   <option key={h.id} value={h.id}>
@@ -114,7 +114,7 @@ export const HomeVisits: React.FC = () => {
               <select
                 value={visitType}
                 onChange={(e) => setVisitType(e.target.value as HomeVisit['visit_type'])}
-                className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white"
+                className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E]"
               >
                 <option>Fortnightly Check-in</option>
                 <option>Business Follow-up</option>
@@ -124,15 +124,15 @@ export const HomeVisits: React.FC = () => {
             </div>
             <div>
               <label className="block text-[12px] font-medium mb-1">Visit Date</label>
-              <input type="date" value={visitDate} onChange={(e) => setVisitDate(e.target.value)} className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px]" />
+              <input type="date" value={visitDate} onChange={(e) => setVisitDate(e.target.value)} className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px]" />
             </div>
             <div>
               <label className="block text-[12px] font-medium mb-1">Next Visit Date</label>
-              <input type="date" value={nextDate} onChange={(e) => setNextDate(e.target.value)} className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px]" />
+              <input type="date" value={nextDate} onChange={(e) => setNextDate(e.target.value)} className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px]" />
             </div>
             <div>
               <label className="block text-[12px] font-medium mb-1">Nutrition Screening</label>
-              <select value={nutrition} onChange={(e) => setNutrition(e.target.value as HomeVisit['nutrition_status'])} className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white">
+              <select value={nutrition} onChange={(e) => setNutrition(e.target.value as HomeVisit['nutrition_status'])} className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E]">
                 <option>Normal</option>
                 <option>Moderate Concern</option>
                 <option>Urgent Screening</option>
@@ -140,7 +140,7 @@ export const HomeVisits: React.FC = () => {
             </div>
             <div>
               <label className="block text-[12px] font-medium mb-1">Food Security</label>
-              <select value={foodSec} onChange={(e) => setFoodSec(e.target.value as HomeVisit['food_security'])} className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white">
+              <select value={foodSec} onChange={(e) => setFoodSec(e.target.value as HomeVisit['food_security'])} className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E]">
                 <option>Adequate</option>
                 <option>Borderline</option>
                 <option>Poor</option>
@@ -148,7 +148,7 @@ export const HomeVisits: React.FC = () => {
             </div>
             <div>
               <label className="block text-[12px] font-medium mb-1">Business Progress</label>
-              <select value={bizProgress} onChange={(e) => setBizProgress(e.target.value as HomeVisit['business_progress'])} className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white">
+              <select value={bizProgress} onChange={(e) => setBizProgress(e.target.value as HomeVisit['business_progress'])} className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E]">
                 <option>Growing</option>
                 <option>Stable</option>
                 <option>Stalled</option>
@@ -156,16 +156,16 @@ export const HomeVisits: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-[12px] font-medium mb-1">VSLA/WEEG Meetings Attended</label>
-              <input type="number" min={0} max={20} value={attendance} onChange={(e) => setAttendance(Number(e.target.value))} className="w-full h-9 px-2.5 font-mono border border-[#E1E9F2] rounded-[10px]" />
+              <label className="block text-[12px] font-medium mb-1">WEEG Meetings Attended</label>
+              <input type="number" min={0} max={20} value={attendance} onChange={(e) => setAttendance(Number(e.target.value))} className="w-full h-9 px-2.5 font-mono border border-[#232B3B] rounded-[10px]" />
             </div>
             <div>
               <label className="block text-[12px] font-medium mb-1">Members Present</label>
-              <input type="number" min={1} max={15} value={membersPresent} onChange={(e) => setMembersPresent(Number(e.target.value))} className="w-full h-9 px-2.5 font-mono border border-[#E1E9F2] rounded-[10px]" />
+              <input type="number" min={1} max={15} value={membersPresent} onChange={(e) => setMembersPresent(Number(e.target.value))} className="w-full h-9 px-2.5 font-mono border border-[#232B3B] rounded-[10px]" />
             </div>
             <div>
               <label className="block text-[12px] font-medium mb-1">School Attendance</label>
-              <select value={school} onChange={(e) => setSchool(e.target.value as HomeVisit['school_attendance'])} className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white">
+              <select value={school} onChange={(e) => setSchool(e.target.value as HomeVisit['school_attendance'])} className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E]">
                 <option>All Attending</option>
                 <option>Partial</option>
                 <option>Out of School</option>
@@ -186,7 +186,7 @@ export const HomeVisits: React.FC = () => {
           </div>
 
           {/* Protection Concern Flag */}
-          <div className={`mt-4 p-3.5 rounded-[10px] border text-[12px] ${protectionFlag ? 'bg-[#FEF2F2] border-[#F8C4C4]' : 'bg-[#F5F9FE] border-[#E1E9F2]'}`}>
+          <div className={`mt-4 p-3.5 rounded-[10px] border text-[12px] ${protectionFlag ? 'bg-[#F87171]/12 border-[#F87171]/35' : 'bg-[#161B26] border-[#232B3B]'}`}>
             <label className="flex items-start gap-2 cursor-pointer">
               <input
                 type="checkbox"
@@ -195,11 +195,11 @@ export const HomeVisits: React.FC = () => {
                 className="mt-0.5"
               />
               <div>
-                <div className="font-semibold text-[#0D2240] flex items-center gap-1.5">
-                  <ShieldAlert className={`w-4 h-4 ${protectionFlag ? 'text-[#C81E1E]' : 'text-[#5B6E87]'}`} />
+                <div className="font-semibold text-[#F8FAFC] flex items-center gap-1.5">
+                  <ShieldAlert className={`w-4 h-4 ${protectionFlag ? 'text-[#F87171]' : 'text-[#7C8DA6]'}`} />
                   Trigger Restricted Protection Concern Flag
                 </div>
-                <p className="text-[#5B6E87] mt-0.5">
+                <p className="text-[#7C8DA6] mt-0.5">
                   Do NOT enter confidential protection narratives below. Checking this box routes an alert to the Segregated Protection Vault without storing sensitive text in MEL notes.
                 </p>
               </div>
@@ -213,7 +213,7 @@ export const HomeVisits: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => notify('Voice dictation hook ready for mobile device Speech API integration.', 'warning')}
-                  className="text-[11px] text-[#0057B8] inline-flex items-center gap-1 hover:underline"
+                  className="text-[11px] text-[#A78BFA] inline-flex items-center gap-1 hover:underline"
                 >
                   <Mic className="w-3 h-3" /> Voice-ready
                 </button>
@@ -224,7 +224,7 @@ export const HomeVisits: React.FC = () => {
                 value={notesEn}
                 onChange={(e) => setNotesEn(e.target.value)}
                 placeholder="Summary of business progress, nutrition, and follow-up..."
-                className="w-full px-3 py-2 text-[12.5px] border border-[#E1E9F2] rounded-[10px] disabled:bg-[#EEF3F9]"
+                className="w-full px-3 py-2 text-[12.5px] border border-[#232B3B] rounded-[10px] disabled:bg-[#1A2130]"
               />
             </div>
             <div>
@@ -235,12 +235,12 @@ export const HomeVisits: React.FC = () => {
                 value={notesAm}
                 onChange={(e) => setNotesAm(e.target.value)}
                 placeholder="በአማርኛ ማስታወሻ ያስገቡ..."
-                className="w-full px-3 py-2 text-[12.5px] border border-[#E1E9F2] rounded-[10px] lang-am disabled:bg-[#EEF3F9]"
+                className="w-full px-3 py-2 text-[12.5px] border border-[#232B3B] rounded-[10px] lang-am disabled:bg-[#1A2130]"
               />
             </div>
             <div>
               <label className="block text-[12px] font-medium mb-1">Follow-up Action</label>
-              <input value={followUp} onChange={(e) => setFollowUp(e.target.value)} className="w-full h-9 px-3 text-[12.5px] border border-[#E1E9F2] rounded-[10px]" />
+              <input value={followUp} onChange={(e) => setFollowUp(e.target.value)} className="w-full h-9 px-3 text-[12.5px] border border-[#232B3B] rounded-[10px]" />
             </div>
           </div>
 
@@ -248,14 +248,14 @@ export const HomeVisits: React.FC = () => {
             <button
               type="button"
               onClick={() => submitVisit('DRAFT')}
-              className="px-4 py-2 text-[12.5px] font-medium rounded-[10px] border border-[#E1E9F2] bg-white text-[#0D2240] hover:bg-[#F5F9FE] inline-flex items-center gap-1.5"
+              className="px-4 py-2 text-[12.5px] font-medium rounded-[10px] border border-[#232B3B] bg-[#11151E] text-[#F8FAFC] hover:bg-[#161B26] inline-flex items-center gap-1.5"
             >
               <Save className="w-3.5 h-3.5" /> Save Offline Draft
             </button>
             <button
               type="button"
               onClick={() => submitVisit('SUBMITTED')}
-              className="px-4 py-2 text-[12.5px] font-medium rounded-[10px] bg-[#0E8A44] text-white hover:bg-[#0A6B34] inline-flex items-center gap-1.5"
+              className="px-4 py-2 text-[12.5px] font-medium rounded-[10px] bg-[#059669] text-white hover:bg-[#047857] inline-flex items-center gap-1.5"
             >
               <Send className="w-3.5 h-3.5" /> Submit for Verification
             </button>
@@ -266,11 +266,11 @@ export const HomeVisits: React.FC = () => {
         <SectionCard title="Recent Home Visit Logs" subtitle={`${homeVisits.length} demonstration records`} className="xl:col-span-6">
           <div className="space-y-3 max-h-[640px] overflow-y-auto pr-1">
             {homeVisits.map((v) => (
-              <div key={v.id} className="p-3.5 rounded-[10px] border border-[#E1E9F2] bg-[#F5F9FE]">
+              <div key={v.id} className="p-3.5 rounded-[10px] border border-[#232B3B] bg-[#161B26]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[12px] font-semibold text-[#0D2240]">{v.household_ref}</span>
-                    <span className="text-[11px] text-[#5B6E87]">· {v.visit_date} · {v.visit_type}</span>
+                    <span className="font-mono text-[12px] font-semibold text-[#F8FAFC]">{v.household_ref}</span>
+                    <span className="text-[11px] text-[#7C8DA6]">· {v.visit_date} · {v.visit_type}</span>
                   </div>
                   <StatusLabel
                     variant={v.draft_state === 'VERIFIED' ? 'green' : v.draft_state === 'DRAFT' ? 'slate' : 'amber'}
@@ -278,16 +278,16 @@ export const HomeVisits: React.FC = () => {
                     {v.draft_state}
                   </StatusLabel>
                 </div>
-                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#4A5F79]">
+                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#A5B4C9]">
                   <span>Nutrition: <strong>{v.nutrition_status}</strong></span>
                   <span>Business: <strong>{v.business_progress}</strong></span>
                   <span>Meetings: <strong className="font-mono">{v.group_attendance_count}</strong></span>
                   {v.protection_concern_flag && (
-                    <span className="text-[#C81E1E] font-semibold">Restricted Protection Flag</span>
+                    <span className="text-[#F87171] font-semibold">Restricted Protection Flag</span>
                   )}
                 </div>
-                <p className="text-[12px] text-[#3C516C] mt-2">{v.notes_en}</p>
-                {v.notes_am && <p className="text-[12px] text-[#3C516C] mt-1 lang-am">{v.notes_am}</p>}
+                <p className="text-[12px] text-[#A5B4C9] mt-2">{v.notes_en}</p>
+                {v.notes_am && <p className="text-[12px] text-[#A5B4C9] mt-1 lang-am">{v.notes_am}</p>}
               </div>
             ))}
           </div>

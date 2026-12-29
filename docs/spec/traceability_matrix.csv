@@ -1,0 +1,21 @@
+req_id,source_section,requirement,screen,api,store_table,test,release,status
+SEC-001,§27,Server-side scrypt password auth & revocable Bearer sessions,AuthGate.tsx,/api/auth/login|logout|change-password,core_store.users,tests/release1.test.ts,R1,IMPLEMENTED
+SEC-002,§27/§40,10-role RBAC with org/component/mentor/CBO scoping,AdminSettings.tsx,server/rbac.ts,core_store.users,tests/release1.test.ts,R1,PARTIAL_10_OF_12
+SEC-003,§16/§40,Encrypted segregated Protection Vault (AES-256-GCM),SafeguardingVault.tsx,/api/vault/cases,vault_store.enc,tests/release1.test.ts,R1,IMPLEMENTED_DEMO_KEY
+SEC-004,§40/§34,SYSTEM_ADMIN Vault access vs break-glass decision,SafeguardingVault.tsx,server/rbac.ts,decision_log.md,tests/release1.test.ts,R1,OPEN_DECISION
+SEC-005,§45,Automated build check verifying every non-public API declares auth/permission,N/A,server.ts,N/A,tests/release1.test.ts,R1.1,IMPLEMENTED
+CBCM-001,§16/§50,Minimum CBCM complaint intake with anonymous option & SLA deadline,CBCMFeedback.tsx,/api/cbcm/complaints,core_store.cbcm_complaints,tests/release1.test.ts,R1.1,IMPLEMENTED
+CBCM-002,§16/§49.7,Anti-retaliation routing: named staff cannot view/receive complaint about self,CBCMFeedback.tsx,/api/cbcm/complaints,core_store.cbcm_complaints,tests/release1.test.ts,R1.1,IMPLEMENTED
+REC-001,§24,All 12 Section 24 conflicts seeded OPEN & block FINAL report approval,DataQualityReconciliation.tsx,/api/governance/reconcile/:id,core_store.reconciliation_resolutions,tests/release1.test.ts,R1,IMPLEMENTED
+REC-002,§36,All 6 Part XXI §36 conflicts seeded OPEN (WEEG 32/34; 42 dropouts; Zere'akob 191/190; Youth 12/59 vs 6/28; C2 1320/1330; Loan 2808750/2782500),DataQualityReconciliation.tsx,/api/governance/reconcile/:id,core_store.reconciliation_resolutions,tests/release1.test.ts,R1.1,IMPLEMENTED
+FIN-001,§11/§35.1/§49.2,Cumulative existing-cohort tranche history (550x15k; ~200x20k) & duplicate block,FinanceLedger.tsx,/api/finance/tranche-check,core_store.tranche_ledger,tests/release1.test.ts,R1.1,IMPLEMENTED
+FIN-002,§11/§43/§49.1,Fixed-precision integer math for IDP 25% (ETB 3750) & Host 50% (ETB 7500) loan due,FinanceLedger.tsx,server/domain.ts,core_store.tranche_ledger,tests/release1.test.ts,R1.1,IMPLEMENTED
+IND-001,§37/§42,22 Component 1 indicators seeded w/ Year I/II targets; Year III & baseline pending,MELLogFrame.tsx,/api/indicators,server/programmeData.ts,tests/release1.test.ts,R1.1,IMPLEMENTED
+IND-002,§38/§42,14 Component 2 outcome/activity targets seeded w/ matrix discrepancy flags,MELLogFrame.tsx,/api/indicators,server/programmeData.ts,tests/release1.test.ts,R1.1,IMPLEMENTED
+IND-003,§42,Deterministic ratio-of-totals indicator calculator returning not_calculable on 0 denom,MELLogFrame.tsx,/api/indicators/calculate,server/domain.ts,tests/release1.test.ts,R1.1,IMPLEMENTED
+IND-004,§39/§35.6,Phase 1 historical reference table explicitly labeled Component 2 scope where applicable,MELLogFrame.tsx,/api/indicators,server/programmeData.ts,tests/release1.test.ts,R1.1,IMPLEMENTED
+BRAND-001,§25,Integrate official JeCCDO logo emblem image,AppShell.tsx & AuthGate.tsx,N/A,public/assets/aistudio/image_5c0f0a61.png,compile_applet,R1.1,IMPLEMENTED
+OFF-001,§26/§44/§49.3,14-day encrypted IndexedDB offline sync queue & conflict UI,HomeVisits.tsx,Pending R2,Pending R2,Pending R2,R2,PLANNED
+REG-001,§9/§41,15-state household lifecycle & individual sub-profiles on PostgreSQL,BeneficiaryRegistry.tsx,Pending R2,Pending R2,Pending R2,R2,PLANNED
+EDU-001,§14/§15/§35.5,Full Education & Health CRUD w/ school alias matching,EducationHealth.tsx,Pending R4,Pending R4,Pending R4,R4,PLANNED
+AI-001,§20/§46/§48,Unified config-driven 14-agent runtime & evaluation suite,AgentActivityCentre.tsx,6 of 14 active,core_store.agent_runs,Pending R5,R5,PARTIAL

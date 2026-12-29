@@ -10,10 +10,10 @@ export const EducationHealth: React.FC = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[22px] font-bold text-[#0D2240] tracking-tight">
+        <h1 className="text-[22px] font-bold text-[#F8FAFC] tracking-tight">
           Education & Health Services (Component 2 — Debre Birhan)
         </h1>
-        <p className="text-[13px] text-[#5B6E87] mt-1">
+        <p className="text-[13px] text-[#7C8DA6] mt-1">
           CBHI household enrollments, supported health centres and schools, vulnerable student support, and menstrual hygiene production.
         </p>
       </div>
@@ -25,13 +25,13 @@ export const EducationHealth: React.FC = () => {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {historical.map((r) => (
-            <div key={r.id} className="p-4 rounded-[10px] border border-[#E1E9F2] bg-[#F5F9FE]">
-              <div className="text-[11px] font-mono text-[#5B6E87]">{r.category} · {r.source_ref}</div>
-              <div className="text-[26px] font-bold font-mono tabular-nums text-[#0D2240] mt-1">
+            <div key={r.id} className="p-4 rounded-[10px] border border-[#232B3B] bg-[#161B26]">
+              <div className="text-[11px] font-mono text-[#7C8DA6]">{r.category} · {r.source_ref}</div>
+              <div className="text-[26px] font-bold font-mono tabular-nums text-[#F8FAFC] mt-1">
                 {r.value.toLocaleString()}
               </div>
-              <div className="text-[12.5px] font-medium text-[#0D2240] mt-0.5">{r.metric_label}</div>
-              <div className="text-[11px] text-[#5B6E87] mt-1">{r.facility_name} · {r.unit}</div>
+              <div className="text-[12.5px] font-medium text-[#F8FAFC] mt-0.5">{r.metric_label}</div>
+              <div className="text-[11px] text-[#7C8DA6] mt-1">{r.facility_name} · {r.unit}</div>
             </div>
           ))}
         </div>
@@ -44,7 +44,7 @@ export const EducationHealth: React.FC = () => {
       >
         <div className="overflow-x-auto">
           <table className="w-full text-[12.5px]">
-            <thead className="text-left text-[#5B6E87] border-b border-[#E1E9F2]">
+            <thead className="text-left text-[#7C8DA6] border-b border-[#232B3B]">
               <tr>
                 <th className="py-2 font-medium">ID</th>
                 <th className="py-2 font-medium">Metric</th>
@@ -54,13 +54,13 @@ export const EducationHealth: React.FC = () => {
                 <th className="py-2 font-medium text-right">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EEF3F9]">
+            <tbody className="divide-y divide-[#1E2534]">
               {currentDemo.map((r) => (
                 <tr key={r.id}>
-                  <td className="py-2.5 font-mono text-[#5B6E87]">{r.id}</td>
-                  <td className="py-2.5 font-medium text-[#0D2240]">{r.metric_label}</td>
-                  <td className="py-2.5 text-[#4A5F79]">{r.facility_name} · {r.location}</td>
-                  <td className="py-2.5 text-[#5B6E87]">{r.period_label}</td>
+                  <td className="py-2.5 font-mono text-[#7C8DA6]">{r.id}</td>
+                  <td className="py-2.5 font-medium text-[#F8FAFC]">{r.metric_label}</td>
+                  <td className="py-2.5 text-[#A5B4C9]">{r.facility_name} · {r.location}</td>
+                  <td className="py-2.5 text-[#7C8DA6]">{r.period_label}</td>
                   <td className="py-2.5 text-right font-mono tabular-nums font-semibold">{r.value.toLocaleString()} {r.unit}</td>
                   <td className="py-2.5 text-right"><StatusLabel variant="amber">DEMO</StatusLabel></td>
                 </tr>

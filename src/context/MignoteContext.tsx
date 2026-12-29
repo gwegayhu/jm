@@ -104,11 +104,54 @@ function mergeSection4Conflicts(items: ReconciliationItem[]): ReconciliationItem
 }
 
 function scrubLegacyVaultLeak(approvals: ApprovalRequest[]): ApprovalRequest[] {
-  return approvals.map((a) =>
-    a.request_type === 'PROTECTION_WORKFLOW_TASK' && a.target_record_id.startsWith('VAULT-')
-      ? { ...a, target_record_id: '[REDACTED_VAULT]' }
-      : a
-  );
+  return approvals.map((a) => {
+    const masked =
+      a.request_type === 'PROTECTION_WORKFLOW_TASK' && a.target_record_id.startsWith('VAULT-')
+        ? { ...a, target_record_id: '[REDACTED_VAULT]' }
+        : a;
+    if (
+      masked.target_record_id.startsWith('VSLA-') ||
+      masked.title.includes('VSLA') ||
+      masked.source_ref?.startsWith('VSLA-')
+    ) {
+      return {
+        ...masked,
+        target_record_id: masked.target_record_id.replace(/^VSLA-/, 'WEEG-AA-'),
+        title: masked.title.replace(/VSLA-/g, 'WEEG-AA-').replace(/\bVSLA\b/g, 'WEEG'),
+        source_ref: masked.source_ref?.replace(/^VSLA-/, 'WEEG-AA-'),
+        supporting_evidence: masked.supporting_evidence.map((e) =>
+          e.replace(/VSLA-/g, 'WEEG-AA-').replace(/\bVSLA\b/g, 'WEEG')
+        ),
+      };
+    }
+    return masked;
+  });
+}
+
+function normalizeWeegGroups(groups: SavingsGroup[]): SavingsGroup[] {
+  return groups.map((g) => ({
+    ...g,
+    id: g.id.replace(/^VSLA-/, 'WEEG-AA-'),
+    code: g.code.replace(/^VSLA-/, 'WEEG-AA-'),
+    group_type: 'WEEG',
+    name: g.name.replace(/\bVSLA\b/g, 'WEEG'),
+    source_ref: g.source_ref?.replace('DEMO-VSLA-2026', 'DEMO-WEEG-C1-2026'),
+  }));
+}
+
+function normalizeWeegLoanPolicy(
+  policy: Partial<RevolvingLoanPolicy> & { vsla_min_meetings_threshold?: number } | undefined
+): RevolvingLoanPolicy {
+  if (!policy) return INITIAL_LOAN_POLICY;
+  const { vsla_min_meetings_threshold, ...rest } = policy;
+  return {
+    ...INITIAL_LOAN_POLICY,
+    ...rest,
+    weeg_min_meetings_threshold:
+      rest.weeg_min_meetings_threshold ??
+      vsla_min_meetings_threshold ??
+      INITIAL_LOAN_POLICY.weeg_min_meetings_threshold,
+  };
 }
 
 function loadInitialState(): PersistedState {
@@ -123,24 +166,40 @@ function loadInitialState(): PersistedState {
       if (parsed.households && parsed.approvals && parsed.logframeIndicators) {
         return {
           households: parsed.households,
-          roadmaps: parsed.roadmaps ?? INITIAL_ROADMAPS,
+          roadmaps: (parsed.roadmaps ?? INITIAL_ROADMAPS).map((r) => ({
+            ...r,
+            recommended_training: r.recommended_training.map((t) => t.replace(/\bVSLA\b/g, 'WEEG')),
+          })),
           sriAssessments: parsed.sriAssessments ?? INITIAL_SRI_ASSESSMENTS,
           homeVisits: parsed.homeVisits ?? INITIAL_HOME_VISITS,
-          savingsGroups: parsed.savingsGroups ?? INITIAL_SAVINGS_GROUPS,
-          transactions: parsed.transactions ?? INITIAL_TRANSACTIONS,
+          savingsGroups: normalizeWeegGroups(parsed.savingsGroups ?? INITIAL_SAVINGS_GROUPS),
+          transactions: (parsed.transactions ?? INITIAL_TRANSACTIONS).map((tx) => ({
+            ...tx,
+            group_id: tx.group_id.replace(/^VSLA-/, 'WEEG-AA-'),
+            group_name: tx.group_name.replace(/\bVSLA\b/g, 'WEEG'),
+          })),
           eduHealth: parsed.eduHealth ?? INITIAL_EDU_HEALTH,
-          logframeIndicators: parsed.logframeIndicators,
+          logframeIndicators: parsed.logframeIndicators.map((ind) => ({
+            ...ind,
+            output: ind.output.replace(/\bVSLA\b/g, 'WEEG'),
+            data_source: ind.data_source.replace(/\bVSLA\b/g, 'WEEG'),
+          })),
           reconciliationItems: mergeSection4Conflicts(
             parsed.reconciliationItems ?? INITIAL_RECONCILIATION_ITEMS
           ),
           approvals: scrubLegacyVaultLeak(parsed.approvals),
           sourceDocuments: parsed.sourceDocuments ?? INITIAL_SOURCE_DOCUMENTS,
-          auditLogs: parsed.auditLogs ?? INITIAL_AUDIT_LOGS,
+          auditLogs: (parsed.auditLogs ?? INITIAL_AUDIT_LOGS).map((log) => ({
+            ...log,
+            record_id: log.record_id.replace(/^VSLA-/, 'WEEG-AA-'),
+          })),
           reports: parsed.reports ?? INITIAL_REPORTS,
           agentRuns: parsed.agentRuns ?? [],
           notifications: INITIAL_NOTIFICATIONS,
           eligibilityWeights: parsed.eligibilityWeights ?? INITIAL_ELIGIBILITY_WEIGHTS,
-          loanPolicy: parsed.loanPolicy ?? INITIAL_LOAN_POLICY,
+          loanPolicy: normalizeWeegLoanPolicy(
+            parsed.loanPolicy as (Partial<RevolvingLoanPolicy> & { vsla_min_meetings_threshold?: number }) | undefined
+          ),
         };
       }
     }
@@ -1303,12 +1362,14 @@ export const MignoteProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
     const parseVal = (d?: { display_value: string; suppressed: boolean }) =>
       d && !d.suppressed ? Number(d.display_value) || 0 : 0;
+    const byCat = (category: string) =>
+      parseVal(vaultSummary?.by_category?.find((item) => item.category === category));
     return {
       total: parseVal(vaultSummary?.total_cases),
       urgent: parseVal(vaultSummary?.urgent_count),
-      mhpss: 0,
-      health: 0,
-      standard: 0,
+      mhpss: byCat('MHPSS Distress'),
+      health: byCat('Malnutrition / Health'),
+      standard: byCat('Standard Feedback'),
       referred: parseVal(vaultSummary?.referred_count),
     };
   }, [permissions.canAccessVault, protectionCases, componentFilter, vaultSummary]);

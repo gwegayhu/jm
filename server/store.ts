@@ -3,6 +3,7 @@ import path from 'path';
 import crypto from 'crypto';
 import type { UserRole, UserScope } from './rbac.ts';
 import { decryptVaultPayload, encryptVaultPayload, hashPassword } from './security.ts';
+import type { CBCMComplaintRecord, TrancheRecord } from './domain.ts';
 
 export interface StoredUser {
   id: string;
@@ -90,7 +91,68 @@ export interface CoreStoreData {
     requires_human_approval: boolean;
     restricted_masked?: boolean;
   }>;
+  cbcm_complaints: CBCMComplaintRecord[];
+  tranche_ledger: TrancheRecord[];
 }
+
+const SYNTHETIC_TRANCHE_SEED: TrancheRecord[] = [
+  {
+    id: 'TRN-HIST-001',
+    member_ref: 'WEEG-DB-001',
+    cohort: 'EXISTING_FIRST_200',
+    tranche_type: 'INITIAL_15K',
+    amount_etb: 15000,
+    status: 'PAID_HISTORICAL',
+    idempotency_key: 'SEED-TRN-001-15K',
+    event_date: '2025-03-14',
+    entry_date: '2026-12-26',
+    is_back_entered: true,
+    source_ref: 'Phase 1 JeCCDO Historical Register (§35.1)',
+    created_by: 'System Seed (Synthetic)',
+  },
+  {
+    id: 'TRN-HIST-002',
+    member_ref: 'WEEG-DB-001',
+    cohort: 'EXISTING_FIRST_200',
+    tranche_type: 'TOPUP_20K',
+    amount_etb: 20000,
+    status: 'PAID_HISTORICAL',
+    idempotency_key: 'SEED-TRN-001-20K',
+    event_date: '2025-11-20',
+    entry_date: '2026-12-26',
+    is_back_entered: true,
+    source_ref: 'Phase 1 JeCCDO Historical Register (§35.1)',
+    created_by: 'System Seed (Synthetic)',
+  },
+  {
+    id: 'TRN-HIST-003',
+    member_ref: 'WEEG-DB-002',
+    cohort: 'EXISTING_REMAINING_350',
+    tranche_type: 'INITIAL_15K',
+    amount_etb: 15000,
+    status: 'PAID_HISTORICAL',
+    idempotency_key: 'SEED-TRN-002-15K',
+    event_date: '2025-04-02',
+    entry_date: '2026-12-26',
+    is_back_entered: true,
+    source_ref: 'Phase 1 JeCCDO Historical Register (§35.1)',
+    created_by: 'System Seed (Synthetic)',
+  },
+  {
+    id: 'TRN-PLAN-004',
+    member_ref: 'WEEG-DB-002',
+    cohort: 'EXISTING_REMAINING_350',
+    tranche_type: 'TOPUP_20K',
+    amount_etb: 20000,
+    status: 'PLANNED',
+    idempotency_key: 'SEED-TRN-002-20K-PLANNED',
+    event_date: '2026-10-01',
+    entry_date: '2026-12-26',
+    is_back_entered: false,
+    source_ref: 'Phase 2 Plan — Confirm w/ JeCCDO before disbursement',
+    created_by: 'System Seed (Synthetic)',
+  },
+];
 
 export const DATA_DIR = path.resolve(process.cwd(), 'data');
 const CORE_FILE = path.join(DATA_DIR, 'core_store.json');
@@ -242,6 +304,8 @@ function createDefaultCoreState(): CoreStoreData {
     },
     reconciliation_resolutions: {},
     agent_runs: [],
+    cbcm_complaints: [],
+    tranche_ledger: [...SYNTHETIC_TRANCHE_SEED],
   };
 }
 
@@ -274,6 +338,8 @@ export function readCoreStore(): CoreStoreData {
     const raw = fs.readFileSync(CORE_FILE, 'utf8');
     const parsed = JSON.parse(raw) as CoreStoreData;
     parsed.users = (parsed.users ?? []).map(normalizeStoredUser);
+    parsed.cbcm_complaints = parsed.cbcm_complaints ?? [];
+    parsed.tranche_ledger = parsed.tranche_ledger?.length ? parsed.tranche_ledger : [...SYNTHETIC_TRANCHE_SEED];
     cachedCore = parsed;
     return cachedCore;
   } catch {
@@ -373,13 +439,21 @@ export function getSmallCellVaultSummary(component: 'ALL' | 'COMPONENT_1' | 'COM
     suppressed: count > 0 && count < 5,
     bucket: count === 0 ? '0' : count < 5 ? '1-4' : '5+',
   });
+  const categories = [
+    'Urgent GBV / PSEA / Child Protection',
+    'MHPSS Distress',
+    'Malnutrition / Health',
+    'Standard Feedback',
+  ] as const;
   return {
-    total: mask(scoped.length),
-    urgent: mask(scoped.filter((c) => c.category === 'Urgent GBV / PSEA / Child Protection').length),
-    mhpss: mask(scoped.filter((c) => c.category === 'MHPSS Distress').length),
-    health: mask(scoped.filter((c) => c.category === 'Malnutrition / Health').length),
-    standard: mask(scoped.filter((c) => c.category === 'Standard Feedback').length),
-    referred: mask(scoped.filter((c) => c.follow_up_status === 'Referred').length),
+    total_cases: mask(scoped.length),
+    urgent_count: mask(scoped.filter((c) => c.category === 'Urgent GBV / PSEA / Child Protection').length),
+    referred_count: mask(scoped.filter((c) => c.follow_up_status === 'Referred').length),
+    consent_verified_count: mask(scoped.filter((c) => Boolean(c.consent_verified)).length),
+    by_category: categories.map((category) => ({
+      category,
+      ...mask(scoped.filter((c) => c.category === category).length),
+    })),
     note: 'Small-cell suppression (< 5) applied server-side. No case IDs or narratives exposed.',
   };
 }

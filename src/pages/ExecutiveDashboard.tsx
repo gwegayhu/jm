@@ -1,14 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import {
   ComposedChart,
-  Line,
   Area,
+  Line,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  LabelList,
 } from 'recharts';
 import {
   Home,
@@ -16,26 +17,26 @@ import {
   Coins,
   Plus,
   TrendingUp,
-  Target,
   AlertCircle,
-  Sparkles,
   MapPin,
-  BookOpen,
   ArrowRight,
-  Info,
+  ArrowUpRight,
+  ArrowDownRight,
   CheckSquare,
-  ShieldCheck,
-  ChevronDown,
   ChevronRight,
   UserPlus,
   Network,
+  ShieldCheck,
+  GitCompare,
+  Layers,
+  Wallet,
+  Activity,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useMignote } from '../context/MignoteContext';
 import {
   ADDIS_SUBCITIES,
   DEBRE_BIRHAN_KEBELES,
-  HISTORICAL_REFERENCE,
   NEW_PROGRAMME_CONFIG,
 } from '../data/seedData';
 import { t } from '../i18n/translations';
@@ -46,105 +47,176 @@ import { ApprovalRequest, CohortId } from '../types/mignote';
 const AGENT_DIRECTORY: Array<{
   id: 'AGENT_1' | 'AGENT_2' | 'AGENT_3' | 'AGENT_4' | 'AGENT_5';
   name: string;
+  roleNote: string;
   route: string;
 }> = [
-  { id: 'AGENT_1', name: 'Eligibility Agent', route: '/intake' },
-  { id: 'AGENT_2', name: 'Livelihood Agent', route: '/roadmaps' },
-  { id: 'AGENT_3', name: 'Finance Agent', route: '/finance' },
-  { id: 'AGENT_4', name: 'Protection Agent', route: '/safeguarding' },
-  { id: 'AGENT_5', name: 'MEL Auditor', route: '/reports' },
+  { id: 'AGENT_1', name: 'Eligibility Agent', roleNote: 'Intake checks', route: '/intake' },
+  { id: 'AGENT_2', name: 'Livelihood Agent', roleNote: 'Business roadmaps', route: '/roadmaps' },
+  { id: 'AGENT_3', name: 'Finance Agent', roleNote: 'WEEG ledger', route: '/finance' },
+  { id: 'AGENT_4', name: 'Protection Agent', roleNote: 'Restricted vault', route: '/safeguarding' },
+  { id: 'AGENT_5', name: 'MEL Auditor', roleNote: 'Donor reports', route: '/reports' },
 ];
 
-const REGION_PATHS = [
-  {
-    key: 'north',
-    path: 'M 72 32 C 88 18, 128 16, 152 24 C 176 32, 198 30, 206 50 C 214 68, 200 84, 184 94 C 166 104, 134 100, 114 96 C 92 92, 68 88, 60 72 C 52 56, 56 44, 72 32 Z',
-    fill: '#FBD2AC',
-    activeFill: '#F5B173',
-    labelX: 132,
-    labelY: 64,
-  },
-  {
-    key: 'west',
-    path: 'M 54 78 C 72 86, 98 94, 118 98 C 122 118, 116 142, 112 162 C 108 182, 118 202, 104 214 C 86 226, 54 218, 38 198 C 24 180, 28 156, 22 138 C 16 118, 30 92, 54 78 Z',
-    fill: '#A8CEF6',
-    activeFill: '#74B0EF',
-    labelX: 74,
-    labelY: 148,
-  },
-  {
-    key: 'east',
-    path: 'M 192 86 C 212 80, 232 92, 246 110 C 258 126, 268 148, 256 168 C 244 188, 224 198, 202 190 C 178 182, 158 172, 146 154 C 134 136, 126 116, 124 98 C 148 100, 174 92, 192 86 Z',
-    fill: '#B3E3C8',
-    activeFill: '#81D1A4',
-    labelX: 196,
-    labelY: 138,
-  },
-  {
-    key: 'south',
-    path: 'M 118 164 C 134 156, 152 166, 168 176 C 186 186, 202 190, 208 206 C 214 222, 198 238, 178 242 C 156 246, 134 246, 116 236 C 98 226, 98 212, 106 196 C 112 182, 108 170, 118 164 Z',
-    fill: '#FDE0C0',
-    activeFill: '#F9C48A',
-    labelX: 152,
-    labelY: 206,
-  },
+// Coordinates on the 720x250 schematic dotted Ethiopia site intelligence canvas
+const SITE_PINS_DEBRE = [
+  { x: 185, y: 158 },
+  { x: 315, y: 112 },
+  { x: 445, y: 164 },
+  { x: 565, y: 122 },
+];
+const SITE_PINS_ADDIS = [
+  { x: 170, y: 168 },
+  { x: 310, y: 108 },
+  { x: 465, y: 152 },
+  { x: 585, y: 118 },
 ];
 
 function formatRelativeTime(iso: string): string {
   const diffMs = Math.max(0, Date.now() - new Date(iso).getTime());
   const mins = Math.floor(diffMs / 60000);
-  if (mins < 1) return 'Just now';
-  if (mins < 60) return `${mins}m ago`;
+  if (mins < 1) return 'now';
+  if (mins < 60) return `${mins}m`;
   const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  const days = Math.floor(hrs / 24);
-  return `${days}d ago`;
+  if (hrs < 24) return `${hrs}h`;
+  return `${Math.floor(hrs / 24)}d`;
 }
 
 function formatCompactETB(amount: number): string {
-  if (amount >= 1_000_000) {
-    return `ETB ${(amount / 1_000_000).toFixed(2)}M`;
-  }
-  return formatETB(amount);
+  if (amount >= 1_000_000) return `${(amount / 1_000_000).toFixed(2)}M`;
+  if (amount >= 1_000) return `${Math.round(amount / 1_000)}K`;
+  return String(amount);
 }
 
-interface CustomTooltipProps {
+interface ChartTipProps {
   active?: boolean;
   label?: string;
-  payload?: Array<{ dataKey?: string; value?: number }>;
+  payload?: Array<{ name?: string; dataKey?: string; value?: number; color?: string }>;
 }
 
-const SriChartTooltip: React.FC<CustomTooltipProps> = ({ active, label, payload }) => {
+const DarkTooltip: React.FC<ChartTipProps> = ({ active, label, payload }) => {
   if (!active || !payload || payload.length === 0) return null;
-  const c1 = payload.find((p) => p.dataKey === 'c1')?.value ?? 0;
-  const c2 = payload.find((p) => p.dataKey === 'c2')?.value ?? 0;
-  const gap = c1 - c2;
-
   return (
-    <div className="bg-white border border-[#D4DFEC] rounded-[12px] px-3.5 py-2.5 shadow-[0_10px_28px_rgba(13,34,64,0.12)] text-[12px] min-w-[205px]">
-      <div className="font-bold text-[#0D2240] mb-1.5">{label}</div>
+    <div className="obsidian-glass rounded-[10px] px-3 py-2 text-[11.5px] min-w-[165px]">
+      <div className="font-bold text-[#F8FAFC] mb-1">{label}</div>
       <div className="space-y-1">
-        <div className="flex items-center justify-between gap-4">
-          <span className="inline-flex items-center gap-1.5 text-[#3C516C]">
-            <span className="w-2 h-2 rounded-full bg-[#0E8A44]" />
-            C1 Addis Ababa
+        {payload.map((entry, idx) => (
+          <div key={idx} className="flex items-center justify-between gap-4">
+            <span className="text-[#94A3B8]">{entry.name || entry.dataKey}</span>
+            <span className="font-mono font-bold tabular-nums text-[#F5C451]">
+              {typeof entry.value === 'number' ? entry.value.toLocaleString() : entry.value}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// Image 1 circular donut ring gauge
+const RingGauge: React.FC<{ pct: number; color: string; label: string; sub: string }> = ({
+  pct,
+  color,
+  label,
+  sub,
+}) => {
+  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+  const r = 46;
+  const c = 2 * Math.PI * r;
+  const offset = c * (1 - clamped / 100);
+  return (
+    <div className="flex flex-col items-center justify-center flex-1 py-2">
+      <div className="relative w-32 h-32">
+        <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
+          <circle cx="60" cy="60" r={r} fill="none" stroke="#1E2534" strokeWidth="11" />
+          <circle
+            cx="60"
+            cy="60"
+            r={r}
+            fill="none"
+            stroke={color}
+            strokeWidth="11"
+            strokeDasharray={c}
+            strokeDashoffset={offset}
+            strokeLinecap="round"
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span className="text-[24px] font-extrabold font-mono tabular-nums text-[#F8FAFC] leading-none">
+            {clamped}%
           </span>
-          <span className="font-mono font-bold tabular-nums text-[#0D2240]">{c1}%</span>
-        </div>
-        <div className="flex items-center justify-between gap-4">
-          <span className="inline-flex items-center gap-1.5 text-[#3C516C]">
-            <span className="w-2 h-2 rounded-full bg-[#F58220]" />
-            C2 Debre Birhan
-          </span>
-          <span className="font-mono font-bold tabular-nums text-[#0D2240]">{c2}%</span>
+          <span className="text-[10px] text-[#7C8DA6] mt-1">{label}</span>
         </div>
       </div>
-      <div className="mt-2 pt-1.5 border-t border-[#EDF2F8] flex items-center justify-between text-[11px] text-[#5B6E87]">
-        <span>Spread (C1 − C2)</span>
-        <span className="font-mono font-semibold tabular-nums">
-          {gap >= 0 ? `+${gap}` : gap} pts
-        </span>
+      <div className="text-[11px] text-[#94A3B8] mt-1 text-center">{sub}</div>
+    </div>
+  );
+};
+
+// Image 1 semicircular arc gauge (0 — XX% — 100)
+const SemiGauge: React.FC<{ pct: number; color: string; caption: string }> = ({
+  pct,
+  color,
+  caption,
+}) => {
+  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+  const r = 52;
+  const semi = Math.PI * r;
+  const offset = semi * (1 - clamped / 100);
+  return (
+    <div className="flex flex-col items-center justify-center flex-1 py-2">
+      <div className="relative w-40 h-24">
+        <svg viewBox="0 0 140 82" className="w-full h-full">
+          <path
+            d="M 18 70 A 52 52 0 0 1 122 70"
+            fill="none"
+            stroke="#1E2534"
+            strokeWidth="12"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 18 70 A 52 52 0 0 1 122 70"
+            fill="none"
+            stroke={color}
+            strokeWidth="12"
+            strokeDasharray={semi}
+            strokeDashoffset={offset}
+            strokeLinecap="round"
+          />
+        </svg>
+        <div className="absolute inset-x-0 bottom-2 text-center">
+          <div className="text-[22px] font-extrabold font-mono tabular-nums text-[#F5C451] leading-none">
+            {clamped}%
+          </div>
+        </div>
       </div>
+      <div className="w-36 flex items-center justify-between text-[10px] font-mono text-[#7C8DA6] -mt-1">
+        <span>0</span>
+        <span>100</span>
+      </div>
+      <div className="text-[11px] text-[#94A3B8] mt-1.5 text-center">{caption}</div>
+    </div>
+  );
+};
+
+// Image 3 tactile dot-matrix progress strip
+const DotMatrix: React.FC<{ total?: number; activeCount: number; secondaryCount: number }> = ({
+  total = 28,
+  activeCount,
+  secondaryCount,
+}) => {
+  const filled = Math.min(total, Math.max(0, activeCount));
+  const amber = Math.min(total - filled, Math.max(0, secondaryCount));
+  return (
+    <div className="grid grid-cols-[repeat(14,minmax(0,1fr))] gap-1" aria-hidden="true">
+      {Array.from({ length: total }).map((_, i) => {
+        const cls =
+          i < filled
+            ? 'bg-[#3B6FD4]'
+            : i < filled + amber
+              ? 'bg-[#F47B20]'
+              : 'bg-[#222A3B]';
+        return <span key={i} className={`w-2 h-2 rounded-full ${cls}`} />;
+      })}
     </div>
   );
 };
@@ -165,7 +237,7 @@ export const ExecutiveDashboard: React.FC = () => {
     aggregatedProtectionStats,
     permissions,
     openReconciliationCount,
-    role,
+    pendingApprovalCount,
   } = useMignote();
 
   const navigate = useNavigate();
@@ -176,6 +248,7 @@ export const ExecutiveDashboard: React.FC = () => {
     componentFilter === 'COMPONENT_1' ? 'ADDIS_ABABA' : 'DEBRE_BIRHAN'
   );
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
+  const [selectedPeriodIdx, setSelectedPeriodIdx] = useState<number>(3);
   const [reviewItem, setReviewItem] = useState<ApprovalRequest | null>(null);
   const [decisionReason, setDecisionReason] = useState('');
 
@@ -188,6 +261,8 @@ export const ExecutiveDashboard: React.FC = () => {
 
   const mapSites =
     effectiveMapCity === 'DEBRE_BIRHAN' ? DEBRE_BIRHAN_KEBELES : ADDIS_SUBCITIES;
+  const siteCoords =
+    effectiveMapCity === 'DEBRE_BIRHAN' ? SITE_PINS_DEBRE : SITE_PINS_ADDIS;
 
   const scopedHouseholds = useMemo(
     () =>
@@ -210,21 +285,25 @@ export const ExecutiveDashboard: React.FC = () => {
   );
 
   const totalSavingsDemo = scopedGroups.reduce((s, g) => s + g.total_savings_etb, 0);
+  const totalLoansDemo = scopedGroups.reduce((s, g) => s + g.loans_disbursed_etb, 0);
+  const totalRepaidDemo = scopedGroups.reduce((s, g) => s + g.loans_repaid_etb, 0);
+  const repaidRatePct = totalLoansDemo > 0 ? Math.round((totalRepaidDemo / totalLoansDemo) * 100) : 0;
+
   const totalFemaleWeegDemo = scopedGroups
     .filter((g) => g.group_type === 'WEEG')
     .reduce((s, g) => s + g.female_count, 0);
+
   const demoCbhiTotal = eduHealth
     .filter((e) => e.category === 'CBHI' && e.period_type === 'CURRENT_DEMO')
     .reduce((s, e) => s + e.value, 0);
 
-  const heroSubtitle =
-    componentFilter === 'COMPONENT_1'
-      ? 'Mignote Project · Addis Ababa · EOTC-DICAC'
-      : componentFilter === 'COMPONENT_2'
-        ? 'Mignote Project · Debre Birhan · JeCCDO'
-        : 'Mignote Project · Addis Ababa (EOTC-DICAC) · Debre Birhan (JeCCDO)';
+  const sriValues = scopedHouseholds
+    .map((h) => h.sri_score)
+    .filter((v): v is number => v !== null);
+  const avgSriScore = sriValues.length
+    ? Math.round(sriValues.reduce((a, b) => a + b, 0) / sriValues.length)
+    : 0;
 
-  // KPI 1: Households reached
   const hhValue = isHistoricalView
     ? componentFilter === 'COMPONENT_1'
       ? 621
@@ -232,81 +311,57 @@ export const ExecutiveDashboard: React.FC = () => {
         ? 550
         : 1171
     : scopedHouseholds.length;
-  const hhTarget = isHistoricalView
-    ? hhValue
-    : componentFilter === 'COMPONENT_2'
-      ? null
-      : NEW_PROGRAMME_CONFIG.c1_target_households;
-  const hhPct = isHistoricalView
-    ? 100
-    : hhTarget
-      ? Math.max(4, Math.min(100, Math.round((hhValue / hhTarget) * 100)))
-      : 0;
-  const hhSubtext = isHistoricalView
-    ? `Target ${hhValue.toLocaleString()} · 100% achieved`
-    : hhTarget
-      ? `Demo sample · C1 target ${hhTarget.toLocaleString()}`
-      : 'Demo sample · C2 target pending';
 
-  // KPI 2: Women in WEEGs
   const weegValue = isHistoricalView ? 550 : totalFemaleWeegDemo;
-  const weegPct = isHistoricalView
+  const cbhiValue = isHistoricalView ? 437 : demoCbhiTotal;
+  const weegProgressPct = isHistoricalView
     ? 100
     : Math.min(100, Math.round((totalFemaleWeegDemo / 550) * 100));
-  const weegSubtext = isHistoricalView
-    ? 'Target 550 · 100% achieved'
-    : `Demo groups · Hist. ref 550`;
 
-  // KPI 3: Community savings
-  const savValueLabel = isHistoricalView
-    ? 'ETB 1,060,471+'
-    : formatCompactETB(totalSavingsDemo);
-  const savPct = isHistoricalView
-    ? 100
-    : Math.min(100, Math.round((totalSavingsDemo / 1_060_471) * 100));
-  const savSubtext = isHistoricalView
-    ? 'Disputed · Endline 1.58M vs AR 1.06M'
-    : `Demo ledger · ${scopedGroups.length} active groups`;
-
-  // KPI 4: CBHI households
-  const cbhiValue = isHistoricalView ? 437 : demoCbhiTotal;
-  const cbhiPct = isHistoricalView
-    ? 100
-    : Math.min(100, Math.round((demoCbhiTotal / 437) * 100));
-  const cbhiSubtext = isHistoricalView
-    ? 'Disputed · Endline 910 vs AR 694'
-    : `Demo cycle · Hist. ref 437`;
-
-  const sriTrajectoryData = useMemo(() => {
+  // Image 3 horizontal period strip + dual smooth area/line chart data
+  const sriSeries = useMemo(() => {
     if (isHistoricalView) {
       return [
-        { quarter: 'Q4 2024', c1: 38, c2: 34 },
-        { quarter: 'Q2 2025', c1: 52, c2: 47 },
-        { quarter: 'Q4 2025', c1: 68, c2: 61 },
-        { quarter: 'Q2 2026', c1: 79, c2: 71 },
+        { code: 'P1', label: 'Q4 2024', c1: 38, c2: 34 },
+        { code: 'P2', label: 'Q1 2025', c1: 45, c2: 40 },
+        { code: 'P3', label: 'Q2 2025', c1: 52, c2: 47 },
+        { code: 'P4', label: 'Q3 2025', c1: 60, c2: 55 },
+        { code: 'P5', label: 'Q4 2025', c1: 68, c2: 61 },
+        { code: 'P6', label: 'Q1 2026', c1: 74, c2: 66 },
+        { code: 'P7', label: 'Q2 2026', c1: 79, c2: 71 },
       ];
     }
     return [
-      { quarter: 'Q1 2026', c1: 62, c2: 58 },
-      { quarter: 'Q2 2026', c1: 68, c2: 63 },
-      { quarter: 'Q3 2026', c1: 72, c2: 67 },
-      { quarter: 'Q4 2026', c1: 75, c2: 70 },
+      { code: 'Q1', label: 'Q1 2026', c1: 62, c2: 58 },
+      { code: 'Q2', label: 'Q2 2026', c1: 66, c2: 61 },
+      { code: 'Q3', label: 'Q3 2026', c1: 68, c2: 63 },
+      { code: 'Q4', label: 'Q4 2026', c1: 72, c2: 67 },
+      { code: 'Q5', label: 'Q1 2027', c1: 75, c2: 70 },
     ];
   }, [isHistoricalView]);
 
-  const c1Outcomes = HISTORICAL_REFERENCE.c1.metrics.filter((m) =>
-    ['productive_income', 'savings', 'food_security'].includes(m.key)
-  );
-  const c2Outcomes = [
-    { label: 'WEEG Women', display: '550', barPct: 86 },
-    { label: 'CBHI Enrollments', display: '437', barPct: 92 },
-    { label: 'Health Centres', display: '2', barPct: 68 },
-  ];
+  const activePeriodPoint = sriSeries[Math.min(selectedPeriodIdx, sriSeries.length - 1)];
 
-  const pendingApprovals = approvals
-    .filter((a) => a.status === 'PENDING')
-    .filter((a) => (componentFilter === 'ALL' ? true : a.component === componentFilter))
-    .slice(0, 3);
+  // Image 1 multi-bar site breakdown & savings vs loans comparison
+  const siteBarData = useMemo(() => {
+    return mapSites.map((site) => {
+      const hhCount = households.filter((h) => h.subcity === site).length;
+      const grpCount = savingsGroups.filter((g) => g.location === site).length;
+      return {
+        name: site.length > 10 ? site.split(' ')[0] : site,
+        Households: hhCount,
+        Groups: grpCount,
+      };
+    });
+  }, [mapSites, households, savingsGroups]);
+
+  const savingsVsLoansData = useMemo(() => {
+    return scopedGroups.slice(0, 6).map((g) => ({
+      name: g.name.split(' ')[0].slice(0, 8),
+      Savings: Math.round(g.total_savings_etb / 1000),
+      Loans: Math.round(g.loans_disbursed_etb / 1000),
+    }));
+  }, [scopedGroups]);
 
   const activeSite =
     selectedLocation && mapSites.includes(selectedLocation) ? selectedLocation : null;
@@ -324,19 +379,26 @@ export const ExecutiveDashboard: React.FC = () => {
           ? g.component === 'COMPONENT_2'
           : g.component === 'COMPONENT_1'
       );
-  const siteSriValues = siteHouseholds
+  const siteSriVals = siteHouseholds
     .map((h) => h.sri_score)
     .filter((v): v is number => v !== null);
-  const siteAvgSri = siteSriValues.length
-    ? Math.round(siteSriValues.reduce((a, b) => a + b, 0) / siteSriValues.length)
+  const siteAvgSri = siteSriVals.length
+    ? Math.round(siteSriVals.reduce((a, b) => a + b, 0) / siteSriVals.length)
     : 0;
   const siteSavings = siteGroups.reduce((s, g) => s + g.total_savings_etb, 0);
+
+  const pendingApprovals = approvals
+    .filter((a) => a.status === 'PENDING')
+    .filter((a) => (componentFilter === 'ALL' ? true : a.component === componentFilter))
+    .slice(0, 3);
+
+  const featuredGroups = scopedGroups.slice(0, 3);
 
   const ledgerRows = useMemo(() => {
     if (componentFilter === 'COMPONENT_1') {
       return savingsGroups
         .filter((g) => g.component === 'COMPONENT_1')
-        .slice(0, 4)
+        .slice(0, 5)
         .map((g) => ({
           id: g.id,
           name: g.name,
@@ -370,9 +432,7 @@ export const ExecutiveDashboard: React.FC = () => {
         existing.savings += g.total_savings_etb;
         existing.loans += g.loans_disbursed_etb;
         existing.repaid += g.loans_repaid_etb;
-        if (g.maturity_stage === 'Needs Support') {
-          existing.needsReview = true;
-        }
+        if (g.maturity_stage === 'Needs Support') existing.needsReview = true;
         unionMap.set(key, existing);
       });
 
@@ -401,499 +461,377 @@ export const ExecutiveDashboard: React.FC = () => {
     setDecisionReason('');
   };
 
+  // Band 1: Image 1 dense executive KPI strip items
+  const kpiStripItems = [
+    {
+      label: 'Households',
+      value: hhValue.toLocaleString(),
+      sub: isHistoricalView ? 'Hist. 2024–26' : `Target ${NEW_PROGRAMME_CONFIG.c1_target_households}`,
+      trend: 'up' as const,
+      icon: Home,
+      to: '/beneficiaries',
+    },
+    {
+      label: 'Women in WEEG',
+      value: weegValue.toLocaleString(),
+      sub: `${weegProgressPct}% of 550`,
+      trend: 'up' as const,
+      icon: Users,
+      to: '/finance',
+    },
+    {
+      label: 'WEEG Groups',
+      value: scopedGroups.length,
+      sub: 'Active units',
+      trend: 'neutral' as const,
+      icon: Layers,
+      to: '/finance',
+    },
+    {
+      label: 'Savings (ETB)',
+      value: isHistoricalView ? '1.06M+' : formatCompactETB(totalSavingsDemo),
+      sub: openReconciliationCount > 0 ? 'Disputed ref' : 'Demo ledger',
+      trend: openReconciliationCount > 0 ? ('down' as const) : ('up' as const),
+      icon: Coins,
+      to: '/finance',
+    },
+    {
+      label: 'Loans Repaid',
+      value: `${repaidRatePct}%`,
+      sub: `${formatCompactETB(totalRepaidDemo)} ETB`,
+      trend: repaidRatePct >= 65 ? ('up' as const) : ('down' as const),
+      icon: Wallet,
+      to: '/finance',
+    },
+    {
+      label: 'Avg SRI Score',
+      value: `${avgSriScore}%`,
+      sub: `${sriValues.length} scored`,
+      trend: avgSriScore >= 60 ? ('up' as const) : ('neutral' as const),
+      icon: TrendingUp,
+      to: '/sri',
+    },
+    {
+      label: 'CBHI Enrolled',
+      value: cbhiValue.toLocaleString(),
+      sub: isHistoricalView ? 'Disputed ref' : 'Demo cycle',
+      trend: openReconciliationCount > 0 ? ('down' as const) : ('up' as const),
+      icon: Plus,
+      to: '/education-health',
+    },
+    {
+      label: 'Approvals',
+      value: pendingApprovalCount,
+      sub: 'Human gate',
+      trend: pendingApprovalCount > 0 ? ('down' as const) : ('up' as const),
+      icon: CheckSquare,
+      to: '/approvals',
+    },
+    {
+      label: 'Open Disputes',
+      value: openReconciliationCount,
+      sub: 'Reconcile',
+      trend: openReconciliationCount > 0 ? ('down' as const) : ('up' as const),
+      icon: GitCompare,
+      to: '/data-quality',
+    },
+  ];
+
   return (
     <div className="space-y-5">
-      {/* Refined Hero Header with Subtle Ethiopian Tibeb Accent */}
-      <div className="relative overflow-hidden rounded-[16px] bg-white border border-[#E1E9F2] px-5 sm:px-6 py-4 sm:py-5 shadow-[0_2px_14px_rgba(13,34,64,0.035)] flex flex-wrap items-center justify-between gap-4">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 640 120"
-          className="pointer-events-none select-none absolute right-0 top-[-12px] h-[156px] w-[500px] sm:w-[640px] opacity-80"
-          preserveAspectRatio="xMaxYMid slice"
-        >
-          <defs>
-            <linearGradient id="heroWarmWash" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FDE9CE" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#F8D2A1" stopOpacity="0.24" />
-            </linearGradient>
-            <clipPath id="heroTibebClip">
-              <path d="M 415 0 L 640 0 L 640 120 L 520 120 C 468 92, 438 52, 415 0 Z" />
-            </clipPath>
-          </defs>
-          <path
-            d="M 190 0 C 245 60, 335 98, 485 114 L 640 116 L 640 0 Z"
-            fill="url(#heroWarmWash)"
-          />
-          <g clipPath="url(#heroTibebClip)">
-            <rect x="410" y="0" width="230" height="120" fill="#153B6E" opacity="0.82" />
-            {[0, 1, 2, 3, 4, 5].map((col) =>
-              [0, 1, 2].map((row) => {
-                const cx = 440 + col * 40 + (row % 2 === 1 ? 20 : 0);
-                const cy = 20 + row * 38;
-                return (
-                  <g key={`${col}-${row}`}>
-                    <polygon
-                      points={`${cx},${cy - 16} ${cx + 16},${cy} ${cx},${cy + 16} ${cx - 16},${cy}`}
-                      fill="none"
-                      stroke="#F5A446"
-                      strokeWidth="2.8"
-                      opacity="0.78"
-                    />
-                    <polygon
-                      points={`${cx},${cy - 8} ${cx + 8},${cy} ${cx},${cy + 8} ${cx - 8},${cy}`}
-                      fill="#5A8ECE"
-                      opacity="0.62"
-                    />
-                  </g>
-                );
-              })
-            )}
-            <path d="M 420 -4 L 535 124" stroke="#E88424" strokeWidth="3.5" opacity="0.85" />
-          </g>
-        </svg>
-
-        <div className="relative z-10 min-w-0">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] font-medium text-[#5B6E87] mb-1">
-            <span>Embassy of the Kingdom of the Netherlands</span>
-            <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1 text-[#8F4A07] font-semibold">
-              <Info className="w-3.5 h-3.5 shrink-0" />
-              {isHistoricalView ? 'Historical ref (2024–2026)' : 'Illustrative demo data'}
-            </span>
+      {/* Compact Header Row */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div className="text-[11.5px] font-medium text-[#7C8DA6]">
+            Embassy of the Kingdom of the Netherlands · {isHistoricalView ? 'Historical ref (2024–2026)' : 'Illustrative demo data'} · WEEG only
           </div>
-          <h1 className="text-[24px] sm:text-[28px] font-extrabold text-[#0D2240] tracking-[-0.03em] leading-tight">
+          <h1 className="text-[24px] sm:text-[26px] font-extrabold text-[#F8FAFC] tracking-[-0.025em] leading-tight mt-0.5">
             {t(language, 'overviewTitle')}
           </h1>
-          <p className="text-[13px] font-medium text-[#4A5F79] mt-0.5">
-            {heroSubtitle}
-          </p>
         </div>
-
-        <div className="relative z-10 flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => navigate('/ontology')}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] bg-white/95 hover:bg-white border border-[#D4DFEC] text-[#0D2240] text-[12.5px] font-semibold shadow-[0_2px_8px_rgba(13,34,64,0.08)] transition-all whitespace-nowrap"
+            className="h-9 px-3.5 rounded-[10px] border border-[#232B3B] bg-[#131722] hover:border-[#A78BFA]/60 text-[12.5px] font-semibold text-[#E2E8F0] inline-flex items-center gap-2 transition-colors whitespace-nowrap"
           >
-            <Network className="w-4 h-4 text-[#0057B8] shrink-0" />
+            <Network className="w-3.5 h-3.5 text-[#A78BFA]" />
             Knowledge Graph
           </button>
           <button
             type="button"
             onClick={() => navigate('/intake')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#0057B8] hover:bg-[#004494] text-white text-[12.5px] font-semibold shadow-[0_3px_12px_rgba(0,87,184,0.28)] transition-all whitespace-nowrap"
+            className="h-9 px-3.5 rounded-[10px] bg-[#2D52A2] hover:bg-[#3B64C0] text-white text-[12.5px] font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap ring-1 ring-[#F47B20]/40"
           >
-            <UserPlus className="w-4 h-4 shrink-0" />
+            <UserPlus className="w-3.5 h-3.5" />
             New Intake
           </button>
         </div>
       </div>
 
-      {/* 4 Primary Interactive KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <button
-          type="button"
-          onClick={() => navigate('/beneficiaries')}
-          className="mignote-card mignote-card-interactive p-4 sm:p-5 flex flex-col justify-between text-left cursor-pointer"
-        >
-          <div className="flex items-start gap-3.5 w-full">
-            <div className="w-11 h-11 rounded-[12px] bg-[#0057B8] text-white flex items-center justify-center shrink-0 shadow-[0_3px_12px_rgba(0,87,184,0.25)]">
-              <Home className="w-5 h-5" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="text-[12px] font-medium text-[#5B6E87] leading-tight">
-                Households reached
-              </div>
-              <div className="text-[24px] sm:text-[26px] font-extrabold tabular-nums text-[#0D2240] tracking-[-0.025em] leading-tight mt-0.5">
-                {hhValue.toLocaleString()}
-              </div>
-              <div className="text-[11px] font-medium text-[#5B6E87] mt-1 tabular-nums truncate">
-                {hhSubtext}
-              </div>
-            </div>
-          </div>
-          <div className="mt-3.5 h-1.5 w-full rounded-full bg-[#E8F0F8] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#0E8A44] transition-all duration-300"
-              style={{ width: `${hhPct}%` }}
-            />
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('/finance')}
-          className="mignote-card mignote-card-interactive p-4 sm:p-5 flex flex-col justify-between text-left cursor-pointer"
-        >
-          <div className="flex items-start gap-3.5 w-full">
-            <div className="w-11 h-11 rounded-[12px] bg-[#F58220] text-white flex items-center justify-center shrink-0 shadow-[0_3px_12px_rgba(245,130,32,0.26)]">
-              <Users className="w-5 h-5" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="text-[12px] font-medium text-[#5B6E87] leading-tight">
-                Women in WEEGs
-              </div>
-              <div className="text-[24px] sm:text-[26px] font-extrabold tabular-nums text-[#0D2240] tracking-[-0.025em] leading-tight mt-0.5">
-                {weegValue.toLocaleString()}
-              </div>
-              <div className="text-[11px] font-medium text-[#5B6E87] mt-1 tabular-nums truncate">
-                {weegSubtext}
-              </div>
-            </div>
-          </div>
-          <div className="mt-3.5 h-1.5 w-full rounded-full bg-[#E8F0F8] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#0E8A44] transition-all duration-300"
-              style={{ width: `${weegPct}%` }}
-            />
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('/finance')}
-          className="mignote-card mignote-card-interactive p-4 sm:p-5 flex flex-col justify-between text-left cursor-pointer"
-        >
-          <div className="flex items-start gap-3.5 w-full">
-            <div className="w-11 h-11 rounded-[12px] bg-[#0E8A44] text-white flex items-center justify-center shrink-0 shadow-[0_3px_12px_rgba(14,138,68,0.25)]">
-              <Coins className="w-5 h-5" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-1.5">
-                <span className="text-[12px] font-medium text-[#5B6E87] leading-tight">
-                  Community savings
-                </span>
-                {openReconciliationCount > 0 && (
-                  <span
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate('/data-quality');
-                    }}
-                    className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FFF4E3] text-[#9A4E0B] border border-[#F7D49B] whitespace-nowrap"
-                  >
-                    Disputed
+      {/* BAND 1 (Image 1 signature): Dense Executive KPI Strip with Hairline Dividers */}
+      <section aria-label="Key performance strip" className="mignote-card overflow-x-auto">
+        <div className="grid grid-cols-3 md:grid-cols-5 xl:grid-cols-9 divide-y md:divide-y-0 md:divide-x divide-[#232B3B] min-w-[680px]">
+          {kpiStripItems.map((kpi) => {
+            const Icon = kpi.icon;
+            return (
+              <button
+                key={kpi.label}
+                type="button"
+                onClick={() => navigate(kpi.to)}
+                className="p-3.5 text-left hover:bg-[#161B26] transition-colors flex flex-col justify-between gap-2 cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <Icon className="w-4 h-4 text-[#A5B4C9] shrink-0" />
+                  <span className="text-[20px] font-extrabold font-mono tabular-nums text-[#F5C451] leading-none">
+                    {kpi.value}
                   </span>
-                )}
-              </div>
-              <div className="text-[20px] sm:text-[22px] font-extrabold tabular-nums text-[#0D2240] tracking-[-0.025em] leading-tight mt-1 whitespace-nowrap">
-                {savValueLabel}
-              </div>
-              <div className="text-[11px] font-medium text-[#5B6E87] mt-1 tabular-nums truncate">
-                {savSubtext}
-              </div>
-            </div>
-          </div>
-          <div className="mt-3.5 h-1.5 w-full rounded-full bg-[#E8F0F8] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#0E8A44] transition-all duration-300"
-              style={{ width: `${savPct}%` }}
-            />
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('/education-health')}
-          className="mignote-card mignote-card-interactive p-4 sm:p-5 flex flex-col justify-between text-left cursor-pointer"
-        >
-          <div className="flex items-start gap-3.5 w-full">
-            <div className="w-11 h-11 rounded-[12px] bg-[#0057B8] text-white flex items-center justify-center shrink-0 shadow-[0_3px_12px_rgba(0,87,184,0.25)]">
-              <Plus className="w-6 h-6 stroke-[2.8]" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-1.5">
-                <span className="text-[12px] font-medium text-[#5B6E87] leading-tight">
-                  CBHI households
-                </span>
-                {openReconciliationCount > 0 && (
-                  <span
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate('/data-quality');
-                    }}
-                    className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FFF4E3] text-[#9A4E0B] border border-[#F7D49B] whitespace-nowrap"
-                  >
-                    Disputed
-                  </span>
-                )}
-              </div>
-              <div className="text-[24px] sm:text-[26px] font-extrabold tabular-nums text-[#0D2240] tracking-[-0.025em] leading-tight mt-0.5">
-                {cbhiValue.toLocaleString()}
-              </div>
-              <div className="text-[11px] font-medium text-[#5B6E87] mt-1 tabular-nums truncate">
-                {cbhiSubtext}
-              </div>
-            </div>
-          </div>
-          <div className="mt-3.5 h-1.5 w-full rounded-full bg-[#E8F0F8] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#0E8A44] transition-all duration-300"
-              style={{ width: `${cbhiPct}%` }}
-            />
-          </div>
-        </button>
-      </div>
-
-      {/* Middle 3-Column Bento Grid */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
-        {/* Left: Self-Reliance Progress Dual-Series Chart */}
-        <section className="mignote-card p-5 xl:col-span-5 flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div className="flex items-center gap-2 min-w-0">
-              <TrendingUp className="w-4.5 h-4.5 text-[#0E8A44] shrink-0" />
-              <div className="min-w-0">
-                <h2 className="text-[15px] font-bold text-[#0D2240] tracking-[-0.015em]">
-                  Self-Reliance Progress
-                </h2>
-                <div className="text-[10.5px] font-medium text-[#5B6E87]">
-                  Historical Ref / Demo Series · Not live calculated actuals
                 </div>
-              </div>
-            </div>
-            <div className="relative">
-              <select
-                value={cohortFilter}
-                onChange={(e) => setCohortFilter(e.target.value as CohortId)}
-                aria-label="Select cohort for Self-Reliance Progress"
-                className="appearance-none h-8 pl-3 pr-7 rounded-[9px] border border-[#D4DFEC] bg-[#F6F9FD] hover:bg-white text-[11.5px] font-semibold text-[#0D2240] focus:outline-none focus:ring-2 focus:ring-[#0057B8]/20 cursor-pointer transition-colors"
-              >
-                <option value="ALL">All Cohorts</option>
-                <option value="COHORT_2">Cohort 2 (2026–2028)</option>
-                <option value="COHORT_3">Cohort 3 (2026–2029)</option>
-                <option value="HIST_2024_2026">Historical (2024–2026)</option>
-              </select>
-              <ChevronDown className="w-3.5 h-3.5 text-[#5B6E87] pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" />
-            </div>
-          </div>
+                <div className="flex items-center gap-1 text-[10.5px] font-medium truncate">
+                  {kpi.trend === 'up' && <ArrowUpRight className="w-3 h-3 text-[#34D399] shrink-0" />}
+                  {kpi.trend === 'down' && <ArrowDownRight className="w-3 h-3 text-[#F87171] shrink-0" />}
+                  <span
+                    className={
+                      kpi.trend === 'up'
+                        ? 'text-[#34D399]'
+                        : kpi.trend === 'down'
+                          ? 'text-[#F87171]'
+                          : 'text-[#7C8DA6]'
+                    }
+                  >
+                    {kpi.sub}
+                  </span>
+                </div>
+                <div className="text-[11px] font-semibold text-[#CBD5E1] pt-1 border-t border-[#1D2433] truncate">
+                  {kpi.label}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11.5px] font-medium text-[#3C516C] mb-2">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#0E8A44]" />
-              Component 1 (Addis Ababa)
-            </span>
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#F58220]" />
-              Component 2 (Debre Birhan)
-            </span>
-          </div>
-
-          <div className="flex-1 min-h-[230px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart
-                data={sriTrajectoryData}
-                margin={{ top: 24, right: 20, left: -16, bottom: 8 }}
-              >
-                <defs>
-                  <linearGradient id="c2WarmFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#F58220" stopOpacity={0.24} />
-                    <stop offset="100%" stopColor="#F58220" stopOpacity={0.02} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid stroke="#E9F0F8" strokeDasharray="3 3" vertical={false} />
-                <XAxis
-                  dataKey="quarter"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 11, fill: '#4A5F79', fontWeight: 500 }}
-                />
-                <YAxis
-                  domain={[0, 100]}
-                  ticks={[0, 25, 50, 75, 100]}
-                  unit="%"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 11, fill: '#5B6E87' }}
-                />
-                <Tooltip content={<SriChartTooltip />} />
-                <Area
-                  type="monotone"
-                  dataKey="c2"
-                  stroke="#F58220"
-                  strokeWidth={2.5}
-                  fill="url(#c2WarmFill)"
-                  dot={{ r: 4.5, fill: '#F58220', stroke: '#FFFFFF', strokeWidth: 2 }}
-                  activeDot={{ r: 6.5, fill: '#F58220', stroke: '#FFFFFF', strokeWidth: 2 }}
-                >
-                  <LabelList
-                    dataKey="c2"
-                    position="bottom"
-                    offset={11}
-                    formatter={(val: unknown) => `${String(val)}%`}
-                    style={{ fontSize: 11, fontWeight: 700, fill: '#0D2240' }}
-                  />
-                </Area>
-                <Line
-                  type="monotone"
-                  dataKey="c1"
-                  stroke="#0E8A44"
-                  strokeWidth={2.5}
-                  dot={{ r: 4.5, fill: '#0E8A44', stroke: '#FFFFFF', strokeWidth: 2 }}
-                  activeDot={{ r: 6.5, fill: '#0E8A44', stroke: '#FFFFFF', strokeWidth: 2 }}
-                >
-                  <LabelList
-                    dataKey="c1"
-                    position="top"
-                    offset={11}
-                    formatter={(val: unknown) => `${String(val)}%`}
-                    style={{ fontSize: 11, fontWeight: 700, fill: '#0D2240' }}
-                  />
-                </Line>
-              </ComposedChart>
-            </ResponsiveContainer>
-          </div>
-          <p className="text-[11px] text-[#5B6E87] mt-1">
-            {isHistoricalView
-              ? 'Illustrative historical progression · Sep 2024 – Aug 2026 reference'
-              : 'Illustrative quarterly SRI trajectory · Demo dataset'}
-          </p>
-        </section>
-
-        {/* Center: Programme Outcomes (Clean Typographic Groups — No thick left borders) */}
-        <section className="mignote-card p-5 xl:col-span-4 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <div className="flex items-center gap-2 min-w-0">
-                <Target className="w-4.5 h-4.5 text-[#F58220] shrink-0" />
-                <h2 className="text-[15px] font-bold text-[#0D2240] tracking-[-0.015em]">
-                  Programme Outcomes
+      {/* BAND 2 (Image 3 signature): Smooth Area Statistics + Ongoing Dot-Matrix Cards | Right Rail + Gradient KPI */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+        {/* Left Main Analytics Column */}
+        <div className="xl:col-span-8 flex flex-col gap-4">
+          {/* Smooth Curved Dual-Series Area Statistics Card */}
+          <section className="mignote-card p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-[18px] font-bold text-[#F8FAFC] leading-tight">
+                  Self-Reliance Statistics
                 </h2>
+                <p className="text-[11.5px] text-[#7C8DA6] mt-0.5">
+                  {activePeriodPoint.label} · C1 Addis Ababa {activePeriodPoint.c1}% · C2 Debre Birhan {activePeriodPoint.c2}%
+                </p>
               </div>
+              <div className="flex items-center gap-1 p-1 rounded-[10px] bg-[#0B0E15] border border-[#232B3B]">
+                {(
+                  [
+                    ['ALL', 'All'],
+                    ['COHORT_2', 'Cohort 2'],
+                    ['COHORT_3', 'Cohort 3'],
+                    ['HIST_2024_2026', 'Hist. 24–26'],
+                  ] as Array<[CohortId, string]>
+                ).map(([cid, label]) => (
+                  <button
+                    key={cid}
+                    type="button"
+                    onClick={() => setCohortFilter(cid)}
+                    className={`px-2.5 py-1 rounded-[7px] text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                      cohortFilter === cid
+                        ? 'bg-[#232B3B] text-[#F8FAFC]'
+                        : 'text-[#7C8DA6] hover:text-[#E2E8F0]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive Horizontal Period Strip (Image 3 calendar-strip motif) */}
+            <div className="grid grid-cols-5 sm:grid-cols-7 gap-2">
+              {sriSeries.map((pt, idx) => {
+                const isActive = idx === Math.min(selectedPeriodIdx, sriSeries.length - 1);
+                return (
+                  <button
+                    key={pt.code}
+                    type="button"
+                    onClick={() => setSelectedPeriodIdx(idx)}
+                    className={`py-2 px-1 rounded-[10px] text-center transition-colors border cursor-pointer ${
+                      isActive
+                        ? 'bg-[#2D52A2] text-white border-[#F47B20]/60 shadow-[0_6px_16px_rgba(45,82,162,0.35)]'
+                        : 'bg-[#151A25] text-[#CBD5E1] border-[#232B3B] hover:border-[#3A4660]'
+                    }`}
+                  >
+                    <div className="text-[13px] font-extrabold font-mono tabular-nums leading-none">
+                      {pt.c1}%
+                    </div>
+                    <div className={`text-[10px] mt-1 ${isActive ? 'text-[#0B0E14]/75 font-semibold' : 'text-[#7C8DA6]'}`}>
+                      {pt.label}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Smooth Lavender Area + Dashed Gold Curve */}
+            <div className="h-[225px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart data={sriSeries} margin={{ top: 10, right: 12, left: -18, bottom: 2 }}>
+                  <defs>
+                    <linearGradient id="obsidianVioletWave" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#3B6FD4" stopOpacity={0.44} />
+                      <stop offset="100%" stopColor="#2D52A2" stopOpacity={0.03} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid stroke="#1E2534" strokeDasharray="3 3" vertical={false} />
+                  <XAxis
+                    dataKey="label"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 11, fill: '#7C8DA6' }}
+                  />
+                  <YAxis
+                    domain={[0, 100]}
+                    unit="%"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 11, fill: '#7C8DA6' }}
+                  />
+                  <Tooltip content={<DarkTooltip />} />
+                  <Area
+                    type="monotone"
+                    dataKey="c1"
+                    name="C1 Addis Ababa (%)"
+                    stroke="#5B8CF5"
+                    strokeWidth={2.5}
+                    fill="url(#obsidianVioletWave)"
+                    activeDot={{ r: 5, fill: '#3B6FD4', stroke: '#FFFFFF', strokeWidth: 2 }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="c2"
+                    name="C2 Debre Birhan (%)"
+                    stroke="#F47B20"
+                    strokeWidth={2.2}
+                    strokeDasharray="5 4"
+                    dot={false}
+                    activeDot={{ r: 5, fill: '#F47B20', stroke: '#FFFFFF', strokeWidth: 2 }}
+                  />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+          </section>
+
+          {/* Ongoing WEEG Groups — Dot-Matrix Cards Row (Image 3 signature) */}
+          <section className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <h2 className="text-[16px] font-bold text-[#F8FAFC]">Ongoing WEEG Groups</h2>
               <button
                 type="button"
-                onClick={() => navigate('/mel')}
-                className="text-[11.5px] font-semibold text-[#0057B8] hover:underline whitespace-nowrap shrink-0"
+                onClick={() => navigate('/finance')}
+                className="text-[12px] font-semibold text-[#A78BFA] hover:underline inline-flex items-center gap-1"
               >
-                LogFrame
+                Open WEEG ledger <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            {/* Component 1 group */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-[12px]">
-                <span className="font-bold text-[#0D2240] inline-flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#0E8A44]" aria-hidden="true" />
-                  Component 1 – Addis Ababa
-                </span>
-                <span className="text-[11px] text-[#5B6E87]">EOTC-DICAC</span>
+            {featuredGroups.length === 0 ? (
+              <div className="mignote-card p-6 text-center text-[13px] text-[#7C8DA6]">
+                No WEEG groups match the current filter selection.
               </div>
-              <div className="space-y-2.5">
-                {c1Outcomes.map((m) => (
-                  <div key={m.key}>
-                    <div className="flex items-center justify-between gap-2 text-[12px] mb-1">
-                      <span className="font-medium text-[#3C516C] truncate">{m.label}</span>
-                      <span className="font-mono font-bold tabular-nums text-[#0D2240] shrink-0">
-                        {m.historical_actual}%
-                      </span>
-                    </div>
-                    <div className="h-1.5 rounded-full bg-[#E8F0F8] overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-[#0E8A44]"
-                        style={{ width: `${Math.min(100, m.historical_actual)}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {featuredGroups.map((g, idx) => {
+                  const repaidPct = g.loans_disbursed_etb
+                    ? Math.round((g.loans_repaid_etb / g.loans_disbursed_etb) * 100)
+                    : 0;
+                  const violetDots = Math.round((repaidPct / 100) * 20);
+                  const goldDots = Math.min(8, Math.round((g.female_count / Math.max(g.members_count, 1)) * 8));
+                  const monogramBg =
+                    idx === 0 ? 'bg-[#A78BFA]/20 text-[#E4D7FF]' : idx === 1 ? 'bg-[#34D399]/20 text-[#6EE7B7]' : 'bg-[#F5C451]/20 text-[#FDE68A]';
+                  return (
+                    <button
+                      key={g.id}
+                      type="button"
+                      onClick={() => navigate('/finance')}
+                      className="mignote-card mignote-card-interactive p-4 text-left flex flex-col justify-between gap-3 cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-[13px] shrink-0 ${monogramBg}`}>
+                          {g.name.slice(0, 2).toUpperCase()}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-[13.5px] font-bold text-[#F8FAFC] truncate">{g.name}</div>
+                          <div className="text-[11px] font-mono text-[#7C8DA6] truncate">{g.location}</div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between text-[12px] font-mono tabular-nums">
+                        <span className="text-[#34D399] font-bold">{g.members_count} members</span>
+                        <span className="text-[#F5C451] font-bold">{formatCompactETB(g.total_savings_etb)} ETB</span>
+                      </div>
+
+                      <DotMatrix activeCount={violetDots} secondaryCount={goldDots} />
+
+                      <div className="flex items-center justify-between pt-2 border-t border-[#1F2636] text-[11px] text-[#7C8DA6]">
+                        <span className="font-mono">{g.id}</span>
+                        <span className="font-semibold text-[#A5B4C9]">Repaid {repaidPct}%</span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
-            </div>
+            )}
+          </section>
+        </div>
 
-            <div className="my-4 border-t border-[#EDF2F8]" />
-
-            {/* Component 2 group */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-[12px]">
-                <span className="font-bold text-[#0D2240] inline-flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#F58220]" aria-hidden="true" />
-                  Component 2 – Debre Birhan
-                </span>
-                <span className="text-[11px] text-[#5B6E87]">JeCCDO</span>
-              </div>
-              <div className="space-y-2.5">
-                {c2Outcomes.map((item) => (
-                  <div key={item.label}>
-                    <div className="flex items-center justify-between gap-2 text-[12px] mb-1">
-                      <span className="font-medium text-[#3C516C] truncate">{item.label}</span>
-                      <span className="font-mono font-bold tabular-nums text-[#0D2240] shrink-0">
-                        {item.display}
-                      </span>
-                    </div>
-                    <div className="h-1.5 rounded-full bg-[#E8F0F8] overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-[#F58220]"
-                        style={{ width: `${item.barPct}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-4 pt-3 border-t border-[#EDF2F8] flex items-center justify-between text-[11px] text-[#5B6E87]">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#0E8A44] shrink-0" />
-              Protection referrals:
-              <strong className="font-mono text-[#0D2240]">
-                {smallCellSuppress(aggregatedProtectionStats.referred)}
-              </strong>
-            </span>
-            <span>Hist. ref 2024–26</span>
-          </div>
-        </section>
-
-        {/* Right: Stacked Human Approvals + Agent Activity */}
-        <div className="xl:col-span-3 flex flex-col gap-4">
-          <section className="mignote-card p-4 flex-1 flex flex-col">
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <AlertCircle className="w-4.5 h-4.5 text-[#C26A08] shrink-0" />
-                <h2 className="text-[14px] font-bold text-[#0D2240] truncate">
-                  Human Approvals
-                </h2>
+        {/* Right Rail (Image 3 signature: Approvals, Agent Status, Gradient Hero KPI Card) */}
+        <div className="xl:col-span-4 flex flex-col gap-4">
+          {/* Pending Approvals */}
+          <section className="mignote-card p-4 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-[#F5C451]" />
+                <h2 className="text-[15px] font-bold text-[#F8FAFC]">Pending Approvals</h2>
               </div>
               <button
                 type="button"
                 onClick={() => navigate('/approvals')}
-                className="text-[11px] font-semibold text-[#0057B8] hover:underline inline-flex items-center gap-0.5 whitespace-nowrap shrink-0"
+                className="text-[11.5px] font-semibold text-[#A78BFA] hover:underline"
               >
-                View All <ArrowRight className="w-3 h-3" />
+                View all
               </button>
             </div>
-
             {pendingApprovals.length === 0 ? (
-              <div className="flex-1 flex items-center justify-center text-[12px] text-[#5B6E87] py-4">
-                All approvals cleared.
-              </div>
+              <div className="py-4 text-[12px] text-[#7C8DA6] text-center">All approvals cleared.</div>
             ) : (
-              <div className="divide-y divide-[#EEF3F9]">
+              <div className="space-y-2">
                 {pendingApprovals.map((apr) => {
                   const isProtected = apr.request_type === 'PROTECTION_WORKFLOW_TASK';
-                  const canReviewProtected = !isProtected || permissions.canAccessVault;
+                  const canReview = !isProtected || permissions.canAccessVault;
                   return (
                     <div
                       key={apr.id}
-                      className="py-2.5 first:pt-1 last:pb-1 flex items-center justify-between gap-2"
+                      className="rounded-[10px] bg-[#161B26] border border-[#232B3B] px-3 py-2.5 flex items-center justify-between gap-2.5"
                     >
-                      <div className="min-w-0 flex-1">
-                        <div className="text-[11.5px] font-bold text-[#0D2240] font-mono leading-tight">
-                          {apr.id}
-                        </div>
-                        <div
-                          className="text-[11px] text-[#5B6E87] truncate mt-0.5"
-                          title={isProtected && !canReviewProtected ? 'Restricted' : apr.title}
-                        >
-                          {isProtected && !canReviewProtected
-                            ? 'Protected review task'
-                            : apr.title}
+                      <div className="min-w-0">
+                        <div className="text-[12px] font-mono font-bold text-[#F8FAFC]">{apr.id}</div>
+                        <div className="text-[11px] text-[#7C8DA6] truncate">
+                          {isProtected && !canReview ? 'Protected review task' : apr.title}
                         </div>
                       </div>
                       <button
                         type="button"
-                        disabled={!canReviewProtected}
+                        disabled={!canReview}
                         onClick={() => {
                           setReviewItem(apr);
                           setDecisionReason('');
                         }}
-                        className="px-2.5 py-1 rounded-[7px] bg-[#EBF3FD] hover:bg-[#0057B8] text-[#0057B8] hover:text-white text-[11px] font-semibold transition-colors disabled:opacity-40 whitespace-nowrap shrink-0"
+                        className="px-2.5 py-1 rounded-[7px] bg-[#2D52A2] hover:bg-[#3B64C0] text-white text-[11px] font-bold disabled:opacity-35 shrink-0"
                       >
                         Review
                       </button>
@@ -904,342 +842,425 @@ export const ExecutiveDashboard: React.FC = () => {
             )}
           </section>
 
-          <section className="mignote-card p-4 flex flex-col">
-            <div className="flex items-center justify-between gap-2 mb-2.5">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <Sparkles className="w-4 h-4 text-[#0057B8] shrink-0" />
-                <h2 className="text-[14px] font-bold text-[#0D2240] truncate">
-                  Agent Activity
-                </h2>
+          {/* Agent Activity */}
+          <section className="mignote-card p-4 space-y-2.5 flex-1">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Activity className="w-4 h-4 text-[#A78BFA]" />
+                <h2 className="text-[15px] font-bold text-[#F8FAFC]">Agent Activity</h2>
               </div>
               <button
                 type="button"
                 onClick={() => navigate('/agents')}
-                className="text-[11px] font-semibold text-[#0057B8] hover:underline inline-flex items-center gap-0.5 whitespace-nowrap shrink-0"
+                className="text-[11.5px] font-semibold text-[#A78BFA] hover:underline"
               >
-                Details <ArrowRight className="w-3 h-3" />
+                Logs
               </button>
             </div>
-
-            <div className="space-y-1">
+            <div className="space-y-2">
               {AGENT_DIRECTORY.map((agent) => {
-                const runs = agentRuns.filter((r) => r.agent_id === agent.id);
-                const latest = runs[0];
-                const stateLabel = latest
+                const latest = agentRuns.find((r) => r.agent_id === agent.id);
+                const tag = latest
                   ? latest.status === 'COMPLETED'
-                    ? `Done ${formatRelativeTime(latest.timestamp)}`
-                    : 'Error'
-                  : 'Standby';
-                const stateClass = latest
+                    ? formatRelativeTime(latest.timestamp)
+                    : 'ERR'
+                  : 'READY';
+                const tagCls = latest
                   ? latest.status === 'COMPLETED'
-                    ? 'text-[#0A6B34]'
-                    : 'text-[#C81E1E]'
-                  : 'text-[#5B6E87]';
+                    ? 'bg-[#34D399]/18 text-[#34D399]'
+                    : 'bg-[#F87171]/18 text-[#F87171]'
+                  : 'bg-[#F5C451]/18 text-[#F5C451]';
                 return (
                   <button
                     key={agent.id}
                     type="button"
                     onClick={() => navigate(agent.route)}
-                    className="w-full flex items-center justify-between gap-2 px-2 py-1.5 -mx-2 rounded-[8px] hover:bg-[#F3F7FC] transition-colors text-[12px] text-left"
+                    className="w-full rounded-[10px] bg-[#161B26] border border-[#232B3B] hover:border-[#36435C] px-3 py-2 flex items-center justify-between gap-2 text-left transition-colors"
                   >
-                    <span className="font-medium text-[#0D2240] truncate">
-                      {agent.name}
-                    </span>
-                    <span className={`text-[11px] font-semibold whitespace-nowrap tabular-nums shrink-0 ${stateClass}`}>
-                      {stateLabel}
+                    <div className="min-w-0">
+                      <div className="text-[12.5px] font-semibold text-[#F8FAFC] truncate">{agent.name}</div>
+                      <div className="text-[10.5px] text-[#7C8DA6] truncate">{agent.roleNote}</div>
+                    </div>
+                    <span className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded shrink-0 ${tagCls}`}>
+                      {tag}
                     </span>
                   </button>
                 );
               })}
             </div>
           </section>
+
+          {/* Signature Gradient Hero KPI Card (JeCCDO Cobalt → Tangerine) */}
+          <button
+            type="button"
+            onClick={() => navigate('/beneficiaries')}
+            className="signature-gradient-card rounded-[16px] p-5 text-left transition-transform hover:-translate-y-0.5 cursor-pointer"
+          >
+            <div className="flex items-center justify-between text-[11.5px] font-bold text-white/85">
+              <span>{isHistoricalView ? 'Historical Reference' : 'Programme Reach'}</span>
+              <ShieldCheck className="w-4 h-4 text-white" />
+            </div>
+            <div className="text-[38px] font-extrabold font-mono tabular-nums tracking-[-0.03em] leading-none mt-3 text-white">
+              +{hhValue.toLocaleString()}
+            </div>
+            <div className="text-[12.5px] font-bold text-white/95 mt-1.5">
+              Right holders reached · {weegValue} women in WEEG
+            </div>
+            <div className="text-[11px] font-medium text-white/80 mt-2">
+              Protection referrals (suppressed): {smallCellSuppress(aggregatedProtectionStats.referred)}
+            </div>
+          </button>
         </div>
       </div>
 
-      {/* Bottom 2-Column Row */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
-        {/* Left: Community Impact Interactive Pastel SVG Map */}
-        <section className="mignote-card p-5 xl:col-span-5 flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <MapPin className="w-4.5 h-4.5 text-[#0057B8] shrink-0" />
-              <h2 className="text-[15px] font-bold text-[#0D2240] tracking-[-0.015em] truncate">
-                Community Impact ·{' '}
-                {effectiveMapCity === 'DEBRE_BIRHAN' ? 'Debre Birhan' : 'Addis Ababa'}
-              </h2>
-            </div>
+      {/* BAND 3 (Image 1 signature): Multi-Gauge & Comparison Visualization Row */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <section className="mignote-card p-4 flex flex-col">
+          <h3 className="text-[13px] font-bold text-[#F8FAFC] mb-2">
+            Sites · Households &amp; Groups
+          </h3>
+          <div className="h-44 w-full flex-1">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={siteBarData} margin={{ top: 6, right: 6, left: -24, bottom: 0 }}>
+                <CartesianGrid stroke="#1E2534" strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#7C8DA6' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 10, fill: '#7C8DA6' }} axisLine={false} tickLine={false} allowDecimals={false} />
+                <Tooltip content={<DarkTooltip />} />
+                <Bar dataKey="Households" fill="#38BDF8" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="Groups" fill="#34D399" radius={[3, 3, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
 
-            {componentFilter === 'ALL' && (
-              <div className="inline-flex rounded-[9px] border border-[#D4DFEC] bg-[#EEF4FA] p-0.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMapCity('DEBRE_BIRHAN');
-                    setSelectedLocation(null);
-                  }}
-                  className={`px-2.5 py-1 rounded-[7px] text-[11px] font-semibold whitespace-nowrap transition-all ${
-                    effectiveMapCity === 'DEBRE_BIRHAN'
-                      ? 'bg-[#0057B8] text-white shadow-xs'
-                      : 'text-[#4A5F79] hover:text-[#0D2240]'
-                  }`}
-                >
-                  Debre Birhan
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMapCity('ADDIS_ABABA');
-                    setSelectedLocation(null);
-                  }}
-                  className={`px-2.5 py-1 rounded-[7px] text-[11px] font-semibold whitespace-nowrap transition-all ${
-                    effectiveMapCity === 'ADDIS_ABABA'
-                      ? 'bg-[#0057B8] text-white shadow-xs'
-                      : 'text-[#4A5F79] hover:text-[#0D2240]'
-                  }`}
-                >
-                  Addis Ababa
-                </button>
-              </div>
-            )}
+        <section className="mignote-card p-4 flex flex-col">
+          <h3 className="text-[13px] font-bold text-[#F8FAFC] mb-1">WEEG Participation Rate</h3>
+          <RingGauge
+            pct={weegProgressPct}
+            color="#38BDF8"
+            label="of 550"
+            sub={`${weegValue.toLocaleString()} women enrolled`}
+          />
+        </section>
+
+        <section className="mignote-card p-4 flex flex-col">
+          <h3 className="text-[13px] font-bold text-[#F8FAFC] mb-1">Loan Repayment Progress</h3>
+          <SemiGauge
+            pct={repaidRatePct}
+            color="#F5C451"
+            caption={`ETB ${formatCompactETB(totalRepaidDemo)} repaid of ${formatCompactETB(totalLoansDemo)}`}
+          />
+        </section>
+
+        <section className="mignote-card p-4 flex flex-col">
+          <h3 className="text-[13px] font-bold text-[#F8FAFC] mb-2">
+            Savings vs Loans (ETB K)
+          </h3>
+          <div className="h-44 w-full flex-1">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={savingsVsLoansData} margin={{ top: 6, right: 6, left: -24, bottom: 0 }}>
+                <CartesianGrid stroke="#1E2534" strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#7C8DA6' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 10, fill: '#7C8DA6' }} axisLine={false} tickLine={false} />
+                <Tooltip content={<DarkTooltip />} />
+                <Bar dataKey="Savings" fill="#38BDF8" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="Loans" fill="#F87171" radius={[3, 3, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
+      </div>
+
+      {/* BAND 4 (Image 2 signature): Obsidian Dotted Site Intelligence Map + Inspector */}
+      <section className="mignote-card overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#1F2636] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-[#38BDF8]" />
+            <div>
+              <h2 className="text-[15px] font-bold text-[#F8FAFC]">
+                Site Intelligence · {effectiveMapCity === 'DEBRE_BIRHAN' ? 'Debre Birhan (C2)' : 'Addis Ababa (C1)'}
+              </h2>
+              <p className="text-[11px] text-[#7C8DA6]">
+                Column height reflects site households · Click any pin to inspect live figures
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center flex-1">
-            <div className="sm:col-span-6 flex flex-col items-center">
-              <svg
-                viewBox="0 0 280 256"
-                className="w-full max-w-[235px] h-[196px]"
-                role="img"
-                aria-label={`Schematic community coverage map for ${
-                  effectiveMapCity === 'DEBRE_BIRHAN' ? 'Debre Birhan' : 'Addis Ababa'
+          {componentFilter === 'ALL' && (
+            <div className="inline-flex rounded-[9px] border border-[#232B3B] bg-[#0B0E15] p-0.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setMapCity('DEBRE_BIRHAN');
+                  setSelectedLocation(null);
+                }}
+                className={`px-3 py-1 rounded-[7px] text-[11px] font-semibold transition-colors ${
+                  effectiveMapCity === 'DEBRE_BIRHAN' ? 'bg-[#2D52A2] text-white' : 'text-[#7C8DA6] hover:text-[#F8FAFC]'
                 }`}
               >
-                <defs>
-                  <filter id="activeRegionShadow" x="-15%" y="-15%" width="130%" height="130%">
-                    <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#0D2240" floodOpacity="0.18" />
-                  </filter>
-                </defs>
-                {REGION_PATHS.map((region, idx) => {
-                  const label = mapSites[idx];
-                  const isActive = activeSite === label;
-                  const shortLabel = label.length > 11 ? label.split(' ')[0] : label;
-                  return (
-                    <g
-                      key={region.key}
-                      onClick={() =>
-                        setSelectedLocation((prev) => (prev === label ? null : label))
-                      }
-                      className="cursor-pointer transition-opacity duration-150 hover:opacity-90"
-                      style={{ filter: isActive ? 'url(#activeRegionShadow)' : undefined }}
+                Debre Birhan
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMapCity('ADDIS_ABABA');
+                  setSelectedLocation(null);
+                }}
+                className={`px-3 py-1 rounded-[7px] text-[11px] font-semibold transition-colors ${
+                  effectiveMapCity === 'ADDIS_ABABA' ? 'bg-[#2D52A2] text-white' : 'text-[#7C8DA6] hover:text-[#F8FAFC]'
+                }`}
+              >
+                Addis Ababa
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Dotted canvas with vertical glowing columns */}
+          <div className="lg:col-span-8 site-dot-matrix p-4 relative min-h-[250px]">
+            <svg viewBox="0 0 720 250" className="w-full h-[230px]" role="img" aria-label="Site intelligence column map">
+              <defs>
+                <linearGradient id="colBlue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#E0F2FE" />
+                  <stop offset="35%" stopColor="#38BDF8" />
+                  <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.1" />
+                </linearGradient>
+                <linearGradient id="colAmber" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FEF3C7" />
+                  <stop offset="35%" stopColor="#F5C451" />
+                  <stop offset="100%" stopColor="#F5C451" stopOpacity="0.1" />
+                </linearGradient>
+                <linearGradient id="colCoral" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FEE2E2" />
+                  <stop offset="35%" stopColor="#F87171" />
+                  <stop offset="100%" stopColor="#F87171" stopOpacity="0.1" />
+                </linearGradient>
+              </defs>
+
+              {/* Soft connecting arcs */}
+              <path
+                d={`M ${siteCoords[0].x} ${siteCoords[0].y} Q ${(siteCoords[0].x + siteCoords[1].x) / 2} 65 ${siteCoords[1].x} ${siteCoords[1].y} T ${siteCoords[3].x} ${siteCoords[3].y}`}
+                fill="none"
+                stroke="#38BDF8"
+                strokeOpacity="0.22"
+                strokeDasharray="4 4"
+              />
+
+              {mapSites.map((siteName, idx) => {
+                const pos = siteCoords[idx] || { x: 180 + idx * 120, y: 150 };
+                const hhCount = households.filter((h) => h.subcity === siteName).length;
+                const grpAlert = savingsGroups.some(
+                  (g) => g.location === siteName && g.maturity_stage === 'Needs Support'
+                );
+                const isSelected = activeSite === siteName;
+                const colHeight = Math.max(44, Math.min(110, 38 + hhCount * 14));
+                const grad = grpAlert ? 'url(#colCoral)' : isSelected ? 'url(#colAmber)' : 'url(#colBlue)';
+
+                return (
+                  <g
+                    key={siteName}
+                    onClick={() => setSelectedLocation((prev) => (prev === siteName ? null : siteName))}
+                    className="cursor-pointer"
+                  >
+                    {/* Base halo */}
+                    <ellipse
+                      cx={pos.x}
+                      cy={pos.y + 42}
+                      rx={isSelected ? 28 : 20}
+                      ry={7}
+                      fill={grpAlert ? '#F87171' : isSelected ? '#F5C451' : '#38BDF8'}
+                      opacity={isSelected ? 0.3 : 0.16}
+                    />
+                    {/* Luminous vertical column */}
+                    <rect
+                      x={pos.x - 6}
+                      y={pos.y + 42 - colHeight}
+                      width={12}
+                      height={colHeight}
+                      rx={3}
+                      fill={grad}
+                    />
+                    <rect
+                      x={pos.x + 9}
+                      y={pos.y + 42 - colHeight * 0.65}
+                      width={6}
+                      height={colHeight * 0.65}
+                      rx={2}
+                      fill={grad}
+                      opacity={0.55}
+                    />
+                    {/* Callout label */}
+                    <line
+                      x1={pos.x}
+                      y1={pos.y + 42 - colHeight}
+                      x2={pos.x + 22}
+                      y2={pos.y + 42 - colHeight - 16}
+                      stroke={isSelected ? '#F5C451' : '#64748B'}
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={pos.x + 26}
+                      y={pos.y + 42 - colHeight - 18}
+                      fill={isSelected ? '#F5C451' : '#F1F5F9'}
+                      fontSize="11.5"
+                      fontWeight="700"
                     >
-                      <path
-                        d={region.path}
-                        fill={isActive ? region.activeFill : region.fill}
-                        stroke={isActive ? '#0057B8' : '#FFFFFF'}
-                        strokeWidth={isActive ? 2.8 : 2.4}
-                      />
-                      <text
-                        x={region.labelX}
-                        y={region.labelY}
-                        textAnchor="middle"
-                        dominantBaseline="middle"
-                        fill="#0D2240"
-                        fontSize="11.5"
-                        fontWeight="700"
-                        className="pointer-events-none select-none"
-                      >
-                        {shortLabel}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-              <div className="flex items-center gap-2 mt-1 text-[11px] text-[#5B6E87]">
-                <span>{activeSite ? activeSite : 'Schematic map · click area'}</span>
+                      {siteName}
+                    </text>
+                    <text
+                      x={pos.x + 26}
+                      y={pos.y + 42 - colHeight - 5}
+                      fill="#7C8DA6"
+                      fontSize="9.5"
+                      fontFamily="JetBrains Mono, monospace"
+                    >
+                      {hhCount} HH{grpAlert ? ' · WATCH' : ''}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+
+          {/* Embedded Site Intelligence Inspector Panel */}
+          <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-[#1F2636] bg-[#0F131C] p-5 flex flex-col justify-between gap-4">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-mono text-[#7C8DA6]">
+                  {activeSite ? 'SELECTED SITE' : 'CITY AGGREGATE'}
+                </span>
                 {activeSite && (
                   <button
                     type="button"
                     onClick={() => setSelectedLocation(null)}
-                    className="font-semibold text-[#0057B8] hover:underline"
+                    className="text-[11px] font-semibold text-[#A78BFA] hover:underline"
                   >
-                    Clear
+                    Reset
                   </button>
                 )}
               </div>
+              <h3 className="text-[18px] font-bold text-[#F8FAFC]">
+                {activeSite || (effectiveMapCity === 'DEBRE_BIRHAN' ? 'Debre Birhan · All 4 Kebeles' : 'Addis Ababa · All 4 Subcities')}
+              </h3>
+
+              <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#1F2636]">
+                <div>
+                  <div className="text-[11px] text-[#7C8DA6]">Households</div>
+                  <div className="text-[22px] font-extrabold font-mono tabular-nums text-[#F5C451]">
+                    {siteHouseholds.length}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-[#7C8DA6]">WEEG Groups</div>
+                  <div className="text-[22px] font-extrabold font-mono tabular-nums text-[#34D399]">
+                    {siteGroups.length}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-[#7C8DA6]">Avg SRI</div>
+                  <div className="text-[20px] font-bold font-mono tabular-nums text-[#A78BFA]">
+                    {siteAvgSri}%
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-[#7C8DA6]">Savings</div>
+                  <div className="text-[18px] font-bold font-mono tabular-nums text-[#38BDF8]">
+                    {formatCompactETB(siteSavings)}
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="sm:col-span-6 rounded-[12px] bg-[#F5F9FE] border border-[#E1E9F2] p-4 space-y-3.5">
-              {effectiveMapCity === 'DEBRE_BIRHAN' && !activeSite ? (
-                <>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8.5 h-8.5 rounded-[9px] bg-[#EBF3FD] text-[#0057B8] flex items-center justify-center shrink-0">
-                      <Users className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[16px] font-extrabold tabular-nums text-[#0D2240] leading-tight">
-                        550
-                      </div>
-                      <div className="text-[11px] font-medium text-[#4A5F79]">
-                        Women in Self-Employment
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8.5 h-8.5 rounded-[9px] bg-[#FFF4E3] text-[#C26A08] flex items-center justify-center shrink-0">
-                      <Coins className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[16px] font-extrabold tabular-nums text-[#0D2240] leading-tight">
-                        ETB 8.25M
-                      </div>
-                      <div className="text-[11px] font-medium text-[#4A5F79]">
-                        Startup Capital · Hist.
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8.5 h-8.5 rounded-[9px] bg-[#EBF3FD] text-[#0057B8] flex items-center justify-center shrink-0">
-                      <BookOpen className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[16px] font-extrabold tabular-nums text-[#0D2240] leading-tight">
-                        502
-                      </div>
-                      <div className="text-[11px] font-medium text-[#9A4E0B]">
-                        Students · Hist. {openReconciliationCount > 0 ? '(Disputed: 502 vs 254)' : ''}
-                      </div>
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8.5 h-8.5 rounded-[9px] bg-[#EBF3FD] text-[#0057B8] flex items-center justify-center shrink-0">
-                      <Users className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[16px] font-extrabold tabular-nums text-[#0D2240] leading-tight">
-                        {activeSite
-                          ? siteHouseholds.length
-                          : effectiveMapCity === 'ADDIS_ABABA'
-                            ? 621
-                            : 550}
-                      </div>
-                      <div className="text-[11px] font-medium text-[#4A5F79]">
-                        {activeSite ? `Demo HH · ${activeSite}` : 'Households · Hist. ref'}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8.5 h-8.5 rounded-[9px] bg-[#FFF4E3] text-[#C26A08] flex items-center justify-center shrink-0">
-                      <Coins className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[16px] font-extrabold tabular-nums text-[#0D2240] leading-tight">
-                        {formatCompactETB(siteSavings)}
-                      </div>
-                      <div className="text-[11px] font-medium text-[#4A5F79]">
-                        Demo Group Savings
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8.5 h-8.5 rounded-[9px] bg-[#E6F6EC] text-[#0E8A44] flex items-center justify-center shrink-0">
-                      <TrendingUp className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[16px] font-extrabold tabular-nums text-[#0D2240] leading-tight">
-                        {siteAvgSri}%
-                      </div>
-                      <div className="text-[11px] font-medium text-[#4A5F79]">
-                        Avg. SRI Score · Demo
-                      </div>
-                    </div>
-                  </div>
-                </>
-              )}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => navigate('/beneficiaries')}
+                className="flex-1 h-9 rounded-[9px] bg-[#1A202E] hover:bg-[#242C3F] border border-[#2B354A] text-[12px] font-semibold text-[#F1F5F9]"
+              >
+                Registry
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/finance')}
+                className="flex-1 h-9 rounded-[9px] bg-[#2D52A2] hover:bg-[#3B64C0] text-white text-[12px] font-bold"
+              >
+                Open Ledger
+              </button>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Right: High-Density WEEG & Revolving Fund Ledger */}
-        <section className="mignote-card p-5 xl:col-span-7 flex flex-col">
-          <div className="flex items-center justify-between gap-2 mb-3">
-            <div className="flex items-center gap-2 min-w-0">
-              <Users className="w-4.5 h-4.5 text-[#0057B8] shrink-0" />
-              <h2 className="text-[15px] font-bold text-[#0D2240] tracking-[-0.015em] truncate">
-                {componentFilter === 'COMPONENT_1'
-                  ? 'VSLA Savings & Revolving Ledger'
-                  : 'WEEG & Revolving Fund Ledger'}
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => navigate('/finance')}
-              className="text-[11.5px] font-semibold text-[#0057B8] hover:underline inline-flex items-center gap-0.5 whitespace-nowrap shrink-0"
-            >
-              Open Ledger <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+      {/* BAND 5: Compact High-Density WEEG & Revolving Fund Ledger */}
+      <section className="mignote-card overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#1F2636] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Users className="w-4 h-4 text-[#A78BFA]" />
+            <h2 className="text-[15px] font-bold text-[#F8FAFC]">WEEG &amp; Revolving Fund Ledger</h2>
           </div>
+          <button
+            type="button"
+            onClick={() => navigate('/finance')}
+            className="text-[12px] font-semibold text-[#A78BFA] hover:underline inline-flex items-center gap-1"
+          >
+            Full ledger <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
 
-          <div className="rounded-[12px] border border-[#E1E9F2] overflow-x-auto flex-1">
-            <table className="w-full text-[12.5px] border-collapse">
-              <thead>
-                <tr className="bg-[#F1F6FC] text-left text-[#3C516C] border-b border-[#E1E9F2]">
-                  <th className="px-4 py-2.5 font-semibold whitespace-nowrap">Group Name</th>
-                  <th className="px-3 py-2.5 font-semibold text-right whitespace-nowrap">Members</th>
-                  <th className="px-3 py-2.5 font-semibold text-right whitespace-nowrap">Savings (ETB)</th>
-                  <th className="px-3 py-2.5 font-semibold text-right whitespace-nowrap">Repaid</th>
-                  <th className="px-3 py-2.5 font-semibold text-center whitespace-nowrap">Status</th>
-                  <th className="w-8 pr-3" aria-hidden="true" />
+        <div className="overflow-x-auto">
+          <table className="w-full text-[12.5px] border-collapse">
+            <thead>
+              <tr className="bg-[#151A25] text-left text-[#7C8DA6] border-b border-[#1F2636]">
+                <th className="px-5 py-2.5 font-semibold whitespace-nowrap">Group / CBO Union</th>
+                <th className="px-3 py-2.5 font-semibold text-right whitespace-nowrap">Members</th>
+                <th className="px-3 py-2.5 font-semibold text-right whitespace-nowrap">Savings (ETB)</th>
+                <th className="px-3 py-2.5 font-semibold text-right whitespace-nowrap">Loans (ETB)</th>
+                <th className="px-3 py-2.5 font-semibold text-right whitespace-nowrap">Repaid</th>
+                <th className="px-3 py-2.5 font-semibold text-center whitespace-nowrap">Status</th>
+                <th className="w-8 pr-4" aria-hidden="true" />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#1C2332]">
+              {ledgerRows.map((row) => (
+                <tr
+                  key={row.id}
+                  onClick={() => navigate('/finance')}
+                  className="group hover:bg-[#161B26] cursor-pointer transition-colors"
+                >
+                  <td className="px-5 py-3 font-semibold text-[#F8FAFC] whitespace-nowrap">{row.name}</td>
+                  <td className="px-3 py-3 text-right font-mono tabular-nums text-[#A5B4C9]">{row.members}</td>
+                  <td className="px-3 py-3 text-right font-mono tabular-nums text-[#F5C451] font-semibold">
+                    {formatETB(row.savings).replace('ETB ', '')}
+                  </td>
+                  <td className="px-3 py-3 text-right font-mono tabular-nums text-[#94A3B8]">
+                    {formatETB(row.loans).replace('ETB ', '')}
+                  </td>
+                  <td className="px-3 py-3 text-right whitespace-nowrap">
+                    <div className="inline-flex items-center gap-2 justify-end">
+                      <div className="w-12 h-1.5 rounded-full bg-[#1E2534] overflow-hidden hidden sm:block">
+                        <div
+                          className={`h-full rounded-full ${row.needsReview ? 'bg-[#F5C451]' : 'bg-[#34D399]'}`}
+                          style={{ width: `${Math.min(100, row.repaidPct)}%` }}
+                        />
+                      </div>
+                      <span className="font-mono tabular-nums text-[12px] text-[#E2E8F0]">{row.repaidPct}%</span>
+                    </div>
+                  </td>
+                  <td className="px-3 py-3 text-center">
+                    <StatusLabel variant={row.needsReview ? 'amber' : 'green'}>
+                      {row.needsReview ? 'Review' : 'Active'}
+                    </StatusLabel>
+                  </td>
+                  <td className="pr-4 text-right">
+                    <ChevronRight className="w-4 h-4 text-[#5B6B85] group-hover:text-[#A78BFA] inline-block" />
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-[#EDF2F8]">
-                {ledgerRows.map((row) => (
-                  <tr
-                    key={row.id}
-                    onClick={() => navigate('/finance')}
-                    className="group hover:bg-[#F6FAFF] cursor-pointer transition-colors"
-                  >
-                    <td className="px-4 py-3 font-semibold text-[#0D2240] whitespace-nowrap">
-                      {row.name}
-                    </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#3C516C]">
-                      {row.members}
-                    </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#0D2240] font-semibold">
-                      {row.savings.toLocaleString()}
-                    </td>
-                    <td className="px-3 py-3 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center gap-2 justify-end">
-                        <div className="w-12 h-1.5 rounded-full bg-[#E8F0F8] overflow-hidden hidden sm:block">
-                          <div
-                            className={`h-full rounded-full ${row.needsReview ? 'bg-[#F58220]' : 'bg-[#0E8A44]'}`}
-                            style={{ width: `${Math.min(100, row.repaidPct)}%` }}
-                          />
-                        </div>
-                        <span className="font-mono tabular-nums text-[12px] text-[#3C516C]">
-                          {row.repaidPct}%
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-3 py-3 text-center">
-                      <StatusLabel variant={row.needsReview ? 'amber' : 'green'}>
-                        {row.needsReview ? 'Review' : 'Active'}
-                      </StatusLabel>
-                    </td>
-                    <td className="pr-3 text-right">
-                      <ChevronRight className="w-4 h-4 text-[#9FB3CA] group-hover:text-[#0057B8] transition-colors inline-block" />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-[11px] text-[#5B6E87] mt-2">
-            Demo CBO union rollups from active ledger · Repayment rules pending policy verification
-          </p>
-        </section>
-      </div>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       {/* Review Decision Modal */}
       {reviewItem && (
@@ -1248,22 +1269,22 @@ export const ExecutiveDashboard: React.FC = () => {
           subtitle={`${reviewItem.id} · ${reviewItem.request_type}`}
           onClose={() => setReviewItem(null)}
         >
-          <div className="p-3.5 rounded-[10px] bg-[#F5F9FE] border border-[#E1E9F2] text-[12.5px] space-y-2">
+          <div className="p-3.5 rounded-[10px] bg-[#161B26] border border-[#232B3B] text-[12.5px] space-y-2">
             <div>
-              <span className="font-semibold text-[#0D2240]">Requesting Officer:</span>{' '}
-              <span className="text-[#3C516C]">{reviewItem.requesting_officer}</span>
+              <span className="font-semibold text-[#F8FAFC]">Requesting Officer:</span>{' '}
+              <span className="text-[#A5B4C9]">{reviewItem.requesting_officer}</span>
             </div>
             <div>
-              <span className="font-semibold text-[#0D2240]">Agent Recommendation:</span>{' '}
-              <span className="text-[#3C516C]">{reviewItem.agent_recommendation}</span>
+              <span className="font-semibold text-[#F8FAFC]">Agent Recommendation:</span>{' '}
+              <span className="text-[#A5B4C9]">{reviewItem.agent_recommendation}</span>
             </div>
             <div>
-              <span className="font-semibold text-[#0D2240]">Evidence:</span>{' '}
-              <span className="text-[#3C516C]">{reviewItem.supporting_evidence.join(', ')}</span>
+              <span className="font-semibold text-[#F8FAFC]">Evidence:</span>{' '}
+              <span className="text-[#A5B4C9]">{reviewItem.supporting_evidence.join(', ')}</span>
             </div>
           </div>
           <div className="mt-4">
-            <label className="block text-[12px] font-semibold text-[#0D2240] mb-1.5">
+            <label className="block text-[12px] font-semibold text-[#CBD5E1] mb-1.5">
               Decision Reason (mandatory for Reject, Override, or Request Info)
             </label>
             <textarea
@@ -1271,7 +1292,7 @@ export const ExecutiveDashboard: React.FC = () => {
               value={decisionReason}
               onChange={(e) => setDecisionReason(e.target.value)}
               placeholder="Enter justification for audit trail..."
-              className="w-full px-3 py-2 text-[13px] border border-[#D4DFEC] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#0057B8]/20 focus:border-[#0057B8]"
+              className="w-full px-3 py-2 text-[13px] rounded-[10px] border border-[#283246] bg-[#141925] text-[#F1F5F9] placeholder:text-[#6B7E99] focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/25 focus:border-[#A78BFA]"
             />
           </div>
           <div className="mt-5 flex flex-wrap justify-end gap-2">
@@ -1279,7 +1300,7 @@ export const ExecutiveDashboard: React.FC = () => {
               type="button"
               onClick={() => handleDecision('INFO_REQUESTED')}
               disabled={!decisionReason.trim()}
-              className="px-3.5 py-2 text-[12px] font-semibold rounded-[9px] border border-[#D4DFEC] text-[#3C516C] hover:bg-[#F5F9FE] disabled:opacity-45 transition-colors"
+              className="px-3.5 py-2 text-[12px] font-semibold rounded-[9px] border border-[#283246] bg-[#161B26] text-[#CBD5E1] hover:bg-[#1E2534] disabled:opacity-45"
             >
               {t(language, 'requestInfo')}
             </button>
@@ -1287,14 +1308,14 @@ export const ExecutiveDashboard: React.FC = () => {
               type="button"
               onClick={() => handleDecision('REJECTED')}
               disabled={!decisionReason.trim()}
-              className="px-3.5 py-2 text-[12px] font-semibold rounded-[9px] border border-[#F7D49B] bg-[#FFF4E3] text-[#9A4E0B] hover:bg-[#FDE8C6] disabled:opacity-45 transition-colors"
+              className="px-3.5 py-2 text-[12px] font-semibold rounded-[9px] border border-[#F87171]/35 bg-[#F87171]/15 text-[#FCA5A5] hover:bg-[#F87171]/25 disabled:opacity-45"
             >
               {t(language, 'reject')}
             </button>
             <button
               type="button"
               onClick={() => handleDecision('APPROVED')}
-              className="px-4 py-2 text-[12px] font-semibold rounded-[9px] bg-[#0E8A44] text-white hover:bg-[#0A6B34] inline-flex items-center gap-1.5 transition-colors"
+              className="px-4 py-2 text-[12px] font-bold rounded-[9px] bg-[#34D399] text-[#0B0E14] hover:bg-[#6EE7B7] inline-flex items-center gap-1.5"
             >
               <CheckSquare className="w-3.5 h-3.5" />
               {t(language, 'approve')}

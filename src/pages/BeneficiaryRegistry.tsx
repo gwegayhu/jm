@@ -48,7 +48,7 @@ export const BeneficiaryRegistry: React.FC = () => {
   if (!permissions.canAccessPersonalRecords) {
     return (
       <RestrictedAccessView
-        title="Identifiable Beneficiary Registry Restricted"
+        title="Identifiable Right Holders Registry Restricted"
         description="Individual household records are restricted to EOTC-DICAC Lead, JeCCDO Coordinator (C2 only), MEAL Officer, Livelihood Officer, and assigned Mentors."
         currentRole={ROLE_META[role].short}
         requiredRole="MEAL Officer, Livelihood Officer, Mentor, or Programme Lead"
@@ -58,7 +58,7 @@ export const BeneficiaryRegistry: React.FC = () => {
 
   const handleExport = () => {
     exportToCsv(
-      'mignote_beneficiary_registry_demo.csv',
+      'mignote_right_holders_registry_demo.csv',
       ['ID', 'Reference', 'Component', 'Cohort', 'Location', 'Displacement', 'Head Gender', 'Size', 'SRI Score', 'Risk Tag', 'Enrollment Status', 'Savings ETB', 'Mentor'],
       filtered.map((h) => [
         h.id,
@@ -76,10 +76,10 @@ export const BeneficiaryRegistry: React.FC = () => {
         h.assigned_mentor_name,
       ]),
       {
-        title: 'Beneficiary Registry Export (Synthetic Demo)',
+        title: 'Right Holders Registry Export (Synthetic Demo)',
         component: componentFilter,
         reportingPeriod: periodFilter,
-        dataStatus: 'DEMO DATA — NO REAL BENEFICIARY IDENTITIES',
+        dataStatus: 'DEMO DATA — NO REAL RIGHT HOLDER IDENTITIES',
         responsibleOfficer: ROLE_META[role].short,
         sourceRef: 'DEMO-SEED-2026',
       }
@@ -101,15 +101,15 @@ export const BeneficiaryRegistry: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[22px] font-bold text-[#0D2240] tracking-tight">Beneficiary Registry</h1>
-          <p className="text-[13px] text-[#5B6E87] mt-1">
+          <h1 className="text-[22px] font-bold text-[#F8FAFC] tracking-tight">Right Holders Registry</h1>
+          <p className="text-[13px] text-[#7C8DA6] mt-1">
             {filtered.length} synthetic household records · All identities are non-real demonstration records.
           </p>
         </div>
         <button
           type="button"
           onClick={handleExport}
-          className="px-3.5 py-2 rounded-[10px] border border-[#E1E9F2] bg-white text-[12.5px] font-medium text-[#0D2240] hover:bg-[#F5F9FE] inline-flex items-center gap-1.5 whitespace-nowrap"
+          className="px-3.5 py-2 rounded-[10px] border border-[#232B3B] bg-[#11151E] text-[12.5px] font-medium text-[#F8FAFC] hover:bg-[#161B26] inline-flex items-center gap-1.5 whitespace-nowrap"
         >
           <Download className="w-4 h-4" /> Export CSV
         </button>
@@ -117,14 +117,14 @@ export const BeneficiaryRegistry: React.FC = () => {
 
       {/* Mentor Caseload Scoping Banner when viewing as Mentor */}
       {role === 'MENTOR' && (
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-[10px] border border-[#BBE7CC] bg-[#E6F6EC] text-[12.5px]">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-[10px] border border-[#34D399]/35 bg-[#34D399]/12 text-[12.5px]">
           <div>
-            <strong className="text-[#0A6B34]">Mentor Caseload Scoping Active:</strong> Mentors see only households assigned to them (target caseload 25–35 HH/mentor).
+            <strong className="text-[#6EE7B7]">Mentor Caseload Scoping Active:</strong> Mentors see only households assigned to them (target caseload 25–35 HH/mentor).
           </div>
           <select
             value={activeMentorId}
             onChange={(e) => setActiveMentorId(e.target.value)}
-            className="h-8 px-2.5 text-[12px] bg-white border border-[#BBE7CC] rounded-[8px]"
+            className="h-8 px-2.5 text-[12px] bg-[#11151E] border border-[#34D399]/35 rounded-[8px]"
           >
             {INITIAL_MENTOR_ASSIGNMENTS.map((m) => (
               <option key={m.mentor_id} value={m.mentor_id}>
@@ -138,18 +138,18 @@ export const BeneficiaryRegistry: React.FC = () => {
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px]">
-          <Search className="w-4 h-4 text-[#5B6E87] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#7C8DA6] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search reference, sub-city, sector, or mentor..."
-            className="w-full h-9 pl-9 pr-3 text-[13px] bg-white border border-[#E1E9F2] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#0E8A44]/30"
+            className="w-full h-9 pl-9 pr-3 text-[13px] bg-[#11151E] border border-[#232B3B] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
           />
         </div>
         <select
           value={riskFilter}
           onChange={(e) => setRiskFilter(e.target.value)}
-          className="h-9 px-3 text-[12.5px] bg-white border border-[#E1E9F2] rounded-[10px]"
+          className="h-9 px-3 text-[12.5px] bg-[#11151E] border border-[#232B3B] rounded-[10px]"
         >
           <option value="ALL">All Risk Categories</option>
           <option value="On Track">On Track</option>
@@ -161,7 +161,7 @@ export const BeneficiaryRegistry: React.FC = () => {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-9 px-3 text-[12.5px] bg-white border border-[#E1E9F2] rounded-[10px]"
+          className="h-9 px-3 text-[12.5px] bg-[#11151E] border border-[#232B3B] rounded-[10px]"
         >
           <option value="ALL">All Enrollment Statuses</option>
           <option value="ENROLLED">Enrolled</option>
@@ -175,7 +175,7 @@ export const BeneficiaryRegistry: React.FC = () => {
       <SectionCard className="p-0 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-[12.5px]">
-            <thead className="bg-[#F5F9FE] border-b border-[#E1E9F2] text-left text-[#5B6E87]">
+            <thead className="bg-[#161B26] border-b border-[#232B3B] text-left text-[#7C8DA6]">
               <tr>
                 <th className="py-2.5 px-4 font-medium">Reference</th>
                 <th className="py-2.5 px-3 font-medium">Location</th>
@@ -189,29 +189,29 @@ export const BeneficiaryRegistry: React.FC = () => {
                 <th className="py-2.5 px-4 font-medium text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EEF3F9]">
+            <tbody className="divide-y divide-[#1E2534]">
               {filtered.map((h) => (
-                <tr key={h.id} className="hover:bg-[#F5F9FE]">
+                <tr key={h.id} className="hover:bg-[#161B26]">
                   <td className="py-2.5 px-4">
-                    <div className="font-mono font-semibold text-[#0D2240]">{h.reference_no}</div>
-                    <div className="text-[11px] text-[#5B6E87]">{h.assigned_mentor_name}</div>
+                    <div className="font-mono font-semibold text-[#F8FAFC]">{h.reference_no}</div>
+                    <div className="text-[11px] text-[#7C8DA6]">{h.assigned_mentor_name}</div>
                   </td>
                   <td className="py-2.5 px-3">
-                    <div className="text-[#0D2240]">{h.subcity}</div>
-                    <div className="text-[11px] text-[#5B6E87]">{h.component === 'COMPONENT_1' ? 'C1 · AA' : 'C2 · DB'}</div>
+                    <div className="text-[#F8FAFC]">{h.subcity}</div>
+                    <div className="text-[11px] text-[#7C8DA6]">{h.component === 'COMPONENT_1' ? 'C1 · AA' : 'C2 · DB'}</div>
                   </td>
-                  <td className="py-2.5 px-3 text-[11.5px] text-[#4A5F79]">
+                  <td className="py-2.5 px-3 text-[11.5px] text-[#A5B4C9]">
                     <div>{h.displacement_status.replace('_', ' ')}</div>
-                    <div className="text-[#5B6E87]">{h.cohort === 'HIST_2024_2026' ? 'Historical' : h.cohort}</div>
+                    <div className="text-[#7C8DA6]">{h.cohort === 'HIST_2024_2026' ? 'Historical' : h.cohort}</div>
                   </td>
-                  <td className="py-2.5 px-3 text-[11.5px] text-[#4A5F79]">
+                  <td className="py-2.5 px-3 text-[11.5px] text-[#A5B4C9]">
                     {h.head_gender} · {h.household_size} pax{h.disability_flag ? ' · PWD' : ''}
                   </td>
-                  <td className="py-2.5 px-3 text-[#3C516C] max-w-[150px] truncate">{h.business_sector}</td>
-                  <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-[#0D2240]">
+                  <td className="py-2.5 px-3 text-[#A5B4C9] max-w-[150px] truncate">{h.business_sector}</td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-[#F8FAFC]">
                     {h.sri_score !== null ? `${h.sri_score}%` : '—'}
                   </td>
-                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#3C516C]">
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#A5B4C9]">
                     {formatETB(h.savings_etb)}
                   </td>
                   <td className="py-2.5 px-3">
@@ -231,10 +231,10 @@ export const BeneficiaryRegistry: React.FC = () => {
                     <span
                       className={
                         h.risk_tag === 'On Track'
-                          ? 'text-[#0E8A44]'
+                          ? 'text-[#34D399]'
                           : h.risk_tag === 'Stalled' || h.risk_tag === 'Inflation Risk'
-                            ? 'text-[#C26A08]'
-                            : 'text-[#5B6E87]'
+                            ? 'text-[#FBBF24]'
+                            : 'text-[#7C8DA6]'
                       }
                     >
                       {h.risk_tag}
@@ -249,7 +249,7 @@ export const BeneficiaryRegistry: React.FC = () => {
                         setEditSector(h.business_sector);
                         setEditReason('');
                       }}
-                      className="p-1.5 rounded-[8px] border border-[#E1E9F2] text-[#4A5F79] hover:text-[#0D2240] hover:bg-[#EEF3F9]"
+                      className="p-1.5 rounded-[8px] border border-[#232B3B] text-[#A5B4C9] hover:text-[#F8FAFC] hover:bg-[#1B2231]"
                       aria-label={`Edit ${h.reference_no}`}
                     >
                       <Edit3 className="w-3.5 h-3.5" />
@@ -264,14 +264,14 @@ export const BeneficiaryRegistry: React.FC = () => {
 
       {/* Edit Modal */}
       {editing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D2240]/50 p-4">
-          <div className="bg-white border border-[#E1E9F2] rounded-[16px] max-w-md w-full p-5 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+          <div className="bg-[#11151E] border border-[#232B3B] rounded-[16px] max-w-md w-full p-5 shadow-xl">
             <div className="flex items-start justify-between mb-3">
               <div>
-                <div className="text-[11px] font-mono text-[#5B6E87]">{editing.id}</div>
-                <h3 className="text-[16px] font-semibold text-[#0D2240]">Edit {editing.reference_no}</h3>
+                <div className="text-[11px] font-mono text-[#7C8DA6]">{editing.id}</div>
+                <h3 className="text-[16px] font-semibold text-[#F8FAFC]">Edit {editing.reference_no}</h3>
               </div>
-              <button type="button" onClick={() => setEditing(null)} className="text-[#5B6E87] hover:text-[#0D2240]">
+              <button type="button" onClick={() => setEditing(null)} className="text-[#7C8DA6] hover:text-[#F8FAFC]">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -281,7 +281,7 @@ export const BeneficiaryRegistry: React.FC = () => {
                 <select
                   value={editRisk}
                   onChange={(e) => setEditRisk(e.target.value as Household['risk_tag'])}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px] bg-white"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px] bg-[#11151E]"
                 >
                   <option value="On Track">On Track</option>
                   <option value="Stalled">Stalled</option>
@@ -295,7 +295,7 @@ export const BeneficiaryRegistry: React.FC = () => {
                 <input
                   value={editSector}
                   onChange={(e) => setEditSector(e.target.value)}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px]"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px]"
                 />
               </div>
               <div>
@@ -304,7 +304,7 @@ export const BeneficiaryRegistry: React.FC = () => {
                   value={editReason}
                   onChange={(e) => setEditReason(e.target.value)}
                   placeholder="Field verification update..."
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px]"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px]"
                 />
               </div>
             </div>
@@ -312,14 +312,14 @@ export const BeneficiaryRegistry: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="px-3.5 py-2 text-[12px] rounded-[10px] border border-[#E1E9F2] text-[#4A5F79]"
+                className="px-3.5 py-2 text-[12px] rounded-[10px] border border-[#232B3B] text-[#A5B4C9]"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleSaveEdit}
-                className="px-4 py-2 text-[12px] font-medium rounded-[10px] bg-[#0E8A44] text-white hover:bg-[#0A6B34]"
+                className="px-4 py-2 text-[12px] font-medium rounded-[10px] bg-[#059669] text-white hover:bg-[#047857]"
               >
                 Save Update
               </button>

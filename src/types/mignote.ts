@@ -229,7 +229,7 @@ export interface LivelihoodRoadmap extends BaseRecord {
 }
 
 export interface SavingsGroup extends BaseRecord {
-  group_type: 'VSLA' | 'WEEG';
+  group_type: 'WEEG';
   code: string;
   name: string;
   cbo_union?: string;
@@ -266,7 +266,7 @@ export interface RevolvingLoanPolicy {
   standard_loan_amount_etb: number;
   idp_repayment_pct: number;
   host_repayment_pct: number;
-  vsla_min_meetings_threshold: number;
+  weeg_min_meetings_threshold: number;
   logframe_original_min_meetings: number;
   wage_subsidy_max_months: number;
   wage_subsidy_max_pct_min_wage: number;

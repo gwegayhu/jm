@@ -1,61 +1,198 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
   --font-sans: "DM Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy: #0D2240;
-  --color-navy-deep: #09182E;
-  --color-navy-soft: #16335B;
-  --color-royal: #0057B8;
-  --color-royal-dark: #004494;
-  --color-royal-soft: #EBF3FD;
-  --color-amber-brand: #F58220;
-  --color-amber-brand-dark: #D96B0E;
-  --color-amber-soft: #FFF4E6;
-  --color-forest: #0E8A44;
-  --color-forest-dark: #0A6B34;
-  --color-forest-light: #E6F6EC;
-  --color-canvas: #EEF4FA;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #F6F9FD;
-  --color-border-subtle: #E1E9F2;
-  --color-border-strong: #CBD8E6;
-  --color-ink: #0D2240;
-  --color-ink-secondary: #3C516C;
-  --color-ink-muted: #5B6E87;
-  --color-approval: #C26A08;
-  --color-safeguarding: #C81E1E;
-  --color-info: #0057B8;
+  /* Official JeCCDO Brand Tokens (sampled from emblem) */
+  --color-jeccdo-blue: #2D52A2;
+  --color-jeccdo-blue-hover: #3B64C0;
+  --color-jeccdo-blue-deep: #1E3A7A;
+  --color-jeccdo-blue-soft: #4E7FE8;
+  --color-jeccdo-orange: #F47B20;
+  --color-jeccdo-orange-bright: #FF9442;
+  --color-jeccdo-orange-deep: #D96510;
+
+  /* Theme-bound semantic tokens */
+  --color-obsidian: #090B10;
+  --color-surface-1: #11151E;
+  --color-surface-2: #161B26;
+  --color-surface-3: #1C2332;
+  --color-hairline: #232B3B;
+  --color-hairline-strong: #323D54;
+
+  --color-ink-primary: #F1F5F9;
+  --color-ink-secondary: #A5B4C9;
+  --color-ink-muted: #7C8DA6;
+
+  --color-gold: #F5C451;
+  --color-gold-soft: rgba(245, 196, 81, 0.14);
+  --color-violet: #A78BFA;
+  --color-violet-soft: #E4D7FF;
+  --color-cyan-site: #38BDF8;
+  --color-emerald-ok: #34D399;
+  --color-coral-alert: #F87171;
+  --color-amber-brand: #F47B20;
+
+  /* Legacy aliases */
+  --color-navy: #11151E;
+  --color-navy-deep: #090B10;
+  --color-navy-soft: #1B2231;
+  --color-royal: #2D52A2;
+  --color-royal-dark: #223F82;
+  --color-royal-soft: rgba(45, 82, 162, 0.18);
+  --color-forest: #34D399;
+  --color-forest-dark: #10B981;
+  --color-forest-light: rgba(52, 211, 153, 0.14);
+  --color-canvas: #090B10;
+  --color-surface: #11151E;
+  --color-surface-subtle: #161B26;
+  --color-border-subtle: #232B3B;
+  --color-border-strong: #323D54;
+  --color-ink: #F1F5F9;
+  --color-approval: #F47B20;
+  --color-safeguarding: #F87171;
+  --color-info: #4E7FE8;
+}
+
+/* =========================================================================
+   Background Color Switcher Themes (all preserve JeCCDO blue & orange brand)
+   ========================================================================= */
+:root,
+[data-theme="obsidian"] {
+  --bg-canvas: #090B10;
+  --bg-sidebar: #0D1017;
+  --bg-header: rgba(9, 11, 16, 0.88);
+  --bg-card: #11151E;
+  --bg-card-hover: #151A25;
+  --bg-subtle: #161B26;
+  --bg-input: #141925;
+  --bg-dot-matrix: #0B0E15;
+  --border-subtle: #232B3B;
+  --border-strong: #323D54;
+  --text-primary: #F8FAFC;
+  --text-body: #E2E8F0;
+  --text-secondary: #A5B4C9;
+  --text-muted: #7C8DA6;
+  --brand-blue: #2D52A2;
+  --brand-blue-glow: #5B8CF5;
+  --brand-orange: #F47B20;
+  --dot-color: rgba(148, 163, 184, 0.18);
+  --body-glow-1: rgba(45, 82, 162, 0.14);
+  --body-glow-2: rgba(244, 123, 32, 0.06);
+  --body-glow-3: rgba(56, 189, 248, 0.04);
+  color-scheme: dark;
+}
+
+[data-theme="jeccdo-navy"] {
+  --bg-canvas: #0B1630;
+  --bg-sidebar: #081228;
+  --bg-header: rgba(11, 22, 48, 0.90);
+  --bg-card: #112247;
+  --bg-card-hover: #162B58;
+  --bg-subtle: #152852;
+  --bg-input: #0F1E40;
+  --bg-dot-matrix: #09132A;
+  --border-subtle: #243C6E;
+  --border-strong: #355494;
+  --text-primary: #F8FAFC;
+  --text-body: #E6EEFF;
+  --text-secondary: #B0C4EA;
+  --text-muted: #829CC9;
+  --brand-blue: #3B6FD4;
+  --brand-blue-glow: #6899FF;
+  --brand-orange: #F47B20;
+  --dot-color: rgba(118, 155, 224, 0.22);
+  --body-glow-1: rgba(45, 82, 162, 0.28);
+  --body-glow-2: rgba(244, 123, 32, 0.09);
+  --body-glow-3: rgba(91, 140, 245, 0.08);
+  color-scheme: dark;
+}
+
+[data-theme="slate"] {
+  --bg-canvas: #121826;
+  --bg-sidebar: #0F1522;
+  --bg-header: rgba(18, 24, 38, 0.90);
+  --bg-card: #1B2436;
+  --bg-card-hover: #212C42;
+  --bg-subtle: #202A3E;
+  --bg-input: #172030;
+  --bg-dot-matrix: #101624;
+  --border-subtle: #2E3B54;
+  --border-strong: #415170;
+  --text-primary: #F8FAFC;
+  --text-body: #E2E8F0;
+  --text-secondary: #B6C2D4;
+  --text-muted: #8C9CB5;
+  --brand-blue: #3462C2;
+  --brand-blue-glow: #6392F5;
+  --brand-orange: #F47B20;
+  --dot-color: rgba(148, 163, 184, 0.2);
+  --body-glow-1: rgba(45, 82, 162, 0.16);
+  --body-glow-2: rgba(244, 123, 32, 0.06);
+  --body-glow-3: rgba(52, 211, 153, 0.04);
+  color-scheme: dark;
+}
+
+[data-theme="daylight"] {
+  --bg-canvas: #F4F7FC;
+  --bg-sidebar: #FFFFFF;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFF;
+  --bg-subtle: #EEF3FB;
+  --bg-input: #FFFFFF;
+  --bg-dot-matrix: #EEF3FB;
+  --border-subtle: #DCE5F2;
+  --border-strong: #BCCBE0;
+  --text-primary: #0F2142;
+  --text-body: #1E3254;
+  --text-secondary: #43577A;
+  --text-muted: #5F7394;
+  --brand-blue: #2D52A2;
+  --brand-blue-glow: #2D52A2;
+  --brand-orange: #E56C12;
+  --dot-color: rgba(45, 82, 162, 0.14);
+  --body-glow-1: rgba(45, 82, 162, 0.06);
+  --body-glow-2: rgba(244, 123, 32, 0.05);
+  --body-glow-3: rgba(56, 189, 248, 0.04);
+  color-scheme: light;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #EEF4FA;
-    color: #0D2240;
+    background-color: var(--bg-canvas);
+    color: var(--text-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   body {
-    background-color: #EEF4FA;
+    background-color: var(--bg-canvas);
     background-image:
-      radial-gradient(ellipse 80% 50% at 12% 0%, rgba(0, 87, 184, 0.045), transparent 60%),
-      radial-gradient(ellipse 65% 40% at 92% 6%, rgba(245, 130, 32, 0.055), transparent 55%);
+      radial-gradient(ellipse 75% 45% at 15% 0%, var(--body-glow-1), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 88% 8%, var(--body-glow-2), transparent 55%),
+      radial-gradient(ellipse 50% 35% at 50% 100%, var(--body-glow-3), transparent 60%);
     background-attachment: fixed;
+    color: var(--text-body);
+    letter-spacing: 0.005em;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    color: var(--text-primary);
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   button, a, select, input, textarea {
-    outline-color: #0057B8;
+    outline-color: var(--brand-blue-glow);
   }
 
   button:focus-visible,
@@ -63,8 +200,13 @@
   select:focus-visible,
   input:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid rgba(0, 87, 184, 0.45);
+    outline: 2px solid color-mix(in srgb, var(--brand-blue-glow) 70%, transparent);
     outline-offset: 2px;
+  }
+
+  select option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
   }
 
   .lang-am {
@@ -76,42 +218,215 @@
   }
 }
 
-/* Single-elevation architectural surface */
+/* Theme-aware shell primitives */
+.mignote-shell {
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+}
+
+.mignote-sidebar {
+  background-color: var(--bg-sidebar);
+  border-color: var(--border-subtle);
+  color: var(--text-body);
+}
+
+.mignote-header {
+  background-color: var(--bg-header);
+  border-color: var(--border-subtle);
+}
+
+/* Single-elevation theme-aware card surface */
 .mignote-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E1E9F2;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(13, 34, 64, 0.03), 0 4px 16px rgba(13, 34, 64, 0.035);
   transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mignote-card-interactive:hover {
-  border-color: #CBD8E6;
-  box-shadow: 0 2px 4px rgba(13, 34, 64, 0.04), 0 8px 22px rgba(13, 34, 64, 0.065);
+  border-color: var(--border-strong);
+  background-color: var(--bg-card-hover);
   transform: translateY(-1px);
 }
 
-/* Consistent elevated form controls */
+/* Frosted glass command modal */
+.obsidian-glass {
+  background: color-mix(in srgb, var(--bg-card) 93%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="daylight"] .obsidian-glass {
+  box-shadow: 0 24px 64px rgba(15, 33, 66, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Dotted geographic telemetry surface */
+.site-dot-matrix {
+  background-color: var(--bg-dot-matrix);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Signature bottom-right hero gradient card using JeCCDO cobalt blue + tangerine orange */
+.signature-gradient-card {
+  background: linear-gradient(145deg, #2D52A2 0%, #3E63B8 54%, #F47B20 100%);
+  color: #FFFFFF;
+  box-shadow: 0 16px 40px rgba(45, 82, 162, 0.34);
+}
+
+/* Consistent theme-aware form controls */
 .mignote-input {
   height: 38px;
   border-radius: 10px;
-  border: 1px solid #D4DFEC;
-  background-color: #FFFFFF;
-  color: #0D2240;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-input);
+  color: var(--text-primary);
   font-size: 13px;
   transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
 
+.mignote-input::placeholder {
+  color: var(--text-muted);
+}
+
 .mignote-input:hover {
-  border-color: #B4C6DA;
+  border-color: var(--border-strong);
 }
 
 .mignote-input:focus {
-  border-color: #0057B8;
-  box-shadow: 0 0 0 3px rgba(0, 87, 184, 0.14);
+  border-color: var(--brand-blue-glow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-blue) 28%, transparent);
   outline: none;
+}
+
+/* Clean non-Obsidian theme surface/border/ink remapping for all pages */
+[data-theme="jeccdo-navy"] .bg-\[\#090B10\],
+[data-theme="slate"] .bg-\[\#090B10\],
+[data-theme="daylight"] .bg-\[\#090B10\] {
+  background-color: var(--bg-canvas);
+}
+
+[data-theme="jeccdo-navy"] .bg-\[\#0D1017\],
+[data-theme="slate"] .bg-\[\#0D1017\],
+[data-theme="daylight"] .bg-\[\#0D1017\] {
+  background-color: var(--bg-sidebar);
+}
+
+[data-theme="jeccdo-navy"] .bg-\[\#11151E\],
+[data-theme="slate"] .bg-\[\#11151E\],
+[data-theme="daylight"] .bg-\[\#11151E\] {
+  background-color: var(--bg-card);
+}
+
+[data-theme="jeccdo-navy"] .bg-\[\#131722\],
+[data-theme="slate"] .bg-\[\#131722\],
+[data-theme="daylight"] .bg-\[\#131722\],
+[data-theme="jeccdo-navy"] .bg-\[\#141925\],
+[data-theme="slate"] .bg-\[\#141925\],
+[data-theme="daylight"] .bg-\[\#141925\],
+[data-theme="jeccdo-navy"] .bg-\[\#151A25\],
+[data-theme="slate"] .bg-\[\#151A25\],
+[data-theme="daylight"] .bg-\[\#151A25\],
+[data-theme="jeccdo-navy"] .bg-\[\#161B26\],
+[data-theme="slate"] .bg-\[\#161B26\],
+[data-theme="daylight"] .bg-\[\#161B26\],
+[data-theme="jeccdo-navy"] .bg-\[\#1A2130\],
+[data-theme="slate"] .bg-\[\#1A2130\],
+[data-theme="daylight"] .bg-\[\#1A2130\],
+[data-theme="jeccdo-navy"] .bg-\[\#0B0E15\],
+[data-theme="slate"] .bg-\[\#0B0E15\],
+[data-theme="daylight"] .bg-\[\#0B0E15\] {
+  background-color: var(--bg-subtle);
+}
+
+[data-theme="jeccdo-navy"] .border-\[\#232B3B\],
+[data-theme="slate"] .border-\[\#232B3B\],
+[data-theme="daylight"] .border-\[\#232B3B\],
+[data-theme="jeccdo-navy"] .border-\[\#1F2636\],
+[data-theme="slate"] .border-\[\#1F2636\],
+[data-theme="daylight"] .border-\[\#1F2636\],
+[data-theme="jeccdo-navy"] .border-\[\#1E2534\],
+[data-theme="slate"] .border-\[\#1E2534\],
+[data-theme="daylight"] .border-\[\#1E2534\] {
+  border-color: var(--border-subtle);
+}
+
+[data-theme="jeccdo-navy"] .border-\[\#2C364B\],
+[data-theme="slate"] .border-\[\#2C364B\],
+[data-theme="daylight"] .border-\[\#2C364B\],
+[data-theme="jeccdo-navy"] .border-\[\#283246\],
+[data-theme="slate"] .border-\[\#283246\],
+[data-theme="daylight"] .border-\[\#283246\],
+[data-theme="jeccdo-navy"] .border-\[\#323E56\],
+[data-theme="slate"] .border-\[\#323E56\],
+[data-theme="daylight"] .border-\[\#323E56\] {
+  border-color: var(--border-strong);
+}
+
+[data-theme="jeccdo-navy"] .divide-\[\#1E2534\] > :not(:first-child),
+[data-theme="slate"] .divide-\[\#1E2534\] > :not(:first-child),
+[data-theme="daylight"] .divide-\[\#1E2534\] > :not(:first-child),
+[data-theme="jeccdo-navy"] .divide-\[\#232B3B\] > :not(:first-child),
+[data-theme="slate"] .divide-\[\#232B3B\] > :not(:first-child),
+[data-theme="daylight"] .divide-\[\#232B3B\] > :not(:first-child) {
+  border-color: var(--border-subtle);
+}
+
+/* Crisp Daylight typography & contrast overrides */
+[data-theme="daylight"] .text-\[\#F8FAFC\],
+[data-theme="daylight"] .text-\[\#F1F5F9\],
+[data-theme="daylight"] .text-\[\#E2E8F0\],
+[data-theme="daylight"] .text-\[\#CBD5E1\] {
+  color: var(--text-primary);
+}
+
+[data-theme="daylight"] .text-\[\#A5B4C9\],
+[data-theme="daylight"] .text-\[\#94A3B8\] {
+  color: var(--text-secondary);
+}
+
+[data-theme="daylight"] .text-\[\#7C8DA6\],
+[data-theme="daylight"] .text-\[\#64748B\] {
+  color: var(--text-muted);
+}
+
+[data-theme="daylight"] .hover\:bg-\[\#161B26\]:hover,
+[data-theme="daylight"] .hover\:bg-\[\#1B2231\]:hover,
+[data-theme="daylight"] .hover\:bg-\[\#1F2737\]:hover,
+[data-theme="daylight"] .hover\:bg-\[\#151A25\]:hover {
+  background-color: #E7EEF9;
+}
+
+[data-theme="daylight"] .bg-\[\#1F2737\] {
+  background-color: #2D52A2;
+  color: #FFFFFF;
+}
+
+[data-theme="daylight"] .text-\[\#F5C451\],
+[data-theme="daylight"] .text-\[\#FDE68A\],
+[data-theme="daylight"] .text-\[\#FBBF24\] {
+  color: #B45309;
+}
+
+[data-theme="daylight"] .text-\[\#34D399\],
+[data-theme="daylight"] .text-\[\#6EE7B7\] {
+  color: #047857;
+}
+
+[data-theme="daylight"] .text-\[\#F87171\],
+[data-theme="daylight"] .text-\[\#FCA5A5\] {
+  color: #B91C1C;
+}
+
+[data-theme="daylight"] .text-\[\#38BDF8\],
+[data-theme="daylight"] .text-\[\#BAE6FD\],
+[data-theme="daylight"] .text-\[\#A78BFA\],
+[data-theme="daylight"] .text-\[\#E4D7FF\] {
+  color: #2D52A2;
 }
 
 /* Motion preferences */
@@ -127,7 +442,7 @@
 }
 
 .page-enter {
-  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -140,7 +455,7 @@
   }
 }
 
-/* Refined scrollbars */
+/* Subtle theme-aware scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -151,12 +466,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C3D2E2;
+  background: var(--border-strong);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #92A8C2;
+  background: var(--brand-blue-glow);
 }
 
 /* Print layout for donor reports */
@@ -169,12 +484,16 @@
     margin: 0 !important;
     max-width: 100% !important;
   }
-  body {
+  html, body {
     background: #ffffff !important;
     background-image: none !important;
+    color: #0F172A !important;
+    color-scheme: light !important;
   }
   .mignote-card {
+    background: #ffffff !important;
     box-shadow: none !important;
     border-color: #CBD5E1 !important;
+    color: #0F172A !important;
   }
 }

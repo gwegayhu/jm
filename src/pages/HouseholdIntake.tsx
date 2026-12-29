@@ -250,10 +250,10 @@ export const HouseholdIntake: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[22px] font-bold text-[#0D2240] tracking-tight">
+          <h1 className="text-[22px] font-bold text-[#F8FAFC] tracking-tight">
             Household Intake and Eligibility Assessment
           </h1>
-          <p className="text-[13px] text-[#5B6E87] mt-1">
+          <p className="text-[13px] text-[#7C8DA6] mt-1">
             Multi-step registration with transparent weighted triage (Agent 1) and mandatory human approval gate.
           </p>
         </div>
@@ -276,8 +276,8 @@ export const HouseholdIntake: React.FC = () => {
             onClick={() => setStep(s.num)}
             className={`px-4 py-2.5 rounded-[10px] border text-left transition-colors ${
               step === s.num
-                ? 'bg-[#0E8A44] text-white border-[#0E8A44]'
-                : 'bg-white text-[#4A5F79] border-[#E1E9F2] hover:bg-[#F5F9FE]'
+                ? 'bg-[#059669] text-white border-[#34D399]/60'
+                : 'bg-[#11151E] text-[#A5B4C9] border-[#232B3B] hover:bg-[#161B26]'
             }`}
           >
             <div className="text-[10.5px] font-mono opacity-80">Step {s.num}</div>
@@ -304,24 +304,24 @@ export const HouseholdIntake: React.FC = () => {
           {step === 1 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Component</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Component</label>
                 <select
                   value={component}
                   onChange={(e) => handleComponentChange(e.target.value as ConcreteComponentId)}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px] bg-white"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px] bg-[#11151E]"
                 >
                   <option value="COMPONENT_1">Component 1 — Addis Ababa / EOTC-DICAC</option>
                   <option value="COMPONENT_2">Component 2 — Debre Birhan / JeCCDO</option>
                 </select>
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">
                   {component === 'COMPONENT_1' ? 'Sub-city' : 'Kebele / Area'}
                 </label>
                 <select
                   value={subcity}
                   onChange={(e) => setSubcity(e.target.value)}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px] bg-white"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px] bg-[#11151E]"
                 >
                   {subcityOptions.map((opt) => (
                     <option key={opt} value={opt}>{opt}</option>
@@ -329,39 +329,39 @@ export const HouseholdIntake: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Kebele / Woreda</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Kebele / Woreda</label>
                 <input
                   value={kebele}
                   onChange={(e) => setKebele(e.target.value)}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px]"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Cohort</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Cohort</label>
                 <select
                   value={cohort}
                   onChange={(e) => setCohort(e.target.value as ConcreteCohortId)}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px] bg-white"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px] bg-[#11151E]"
                 >
                   <option value="COHORT_2">Cohort 2 (2026–2028)</option>
                   <option value="COHORT_3">Cohort 3 (2027–2029)</option>
                 </select>
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Registration Date</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Registration Date</label>
                 <input
                   type="date"
                   value={regDate}
                   onChange={(e) => setRegDate(e.target.value)}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px]"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Assigned Registration Officer</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Assigned Registration Officer</label>
                 <input
                   value={officer}
                   onChange={(e) => setOfficer(e.target.value)}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px]"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px]"
                 />
               </div>
             </div>
@@ -370,41 +370,41 @@ export const HouseholdIntake: React.FC = () => {
           {step === 2 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Household Reference No.</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Household Reference No.</label>
                 <input
                   value={referenceNo}
                   onChange={(e) => setReferenceNo(e.target.value)}
-                  className="w-full h-9 px-3 text-[13px] font-mono border border-[#E1E9F2] rounded-[10px]"
+                  className="w-full h-9 px-3 text-[13px] font-mono border border-[#232B3B] rounded-[10px]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Household Size</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Household Size</label>
                 <input
                   type="number"
                   min={1}
                   max={20}
                   value={hhSize}
                   onChange={(e) => setHhSize(Number(e.target.value))}
-                  className="w-full h-9 px-3 text-[13px] font-mono border border-[#E1E9F2] rounded-[10px]"
+                  className="w-full h-9 px-3 text-[13px] font-mono border border-[#232B3B] rounded-[10px]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Household Head Gender</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Household Head Gender</label>
                 <select
                   value={headGender}
                   onChange={(e) => setHeadGender(e.target.value as 'Female' | 'Male')}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px] bg-white"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px] bg-[#11151E]"
                 >
                   <option value="Female">Female</option>
                   <option value="Male">Male</option>
                 </select>
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Age Group</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Age Group</label>
                 <select
                   value={ageGroup}
                   onChange={(e) => setAgeGroup(e.target.value as Household['age_group'])}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px] bg-white"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px] bg-[#11151E]"
                 >
                   <option value="18-29">18–29 (Youth)</option>
                   <option value="30-45">30–45</option>
@@ -413,19 +413,19 @@ export const HouseholdIntake: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Primary Livelihood Status</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Primary Livelihood Status</label>
                 <input
                   value={primaryLivelihood}
                   onChange={(e) => setPrimaryLivelihood(e.target.value)}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px]"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Housing Situation</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Housing Situation</label>
                 <select
                   value={housingSituation}
                   onChange={(e) => setHousingSituation(e.target.value as Household['housing_situation'])}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px] bg-white"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px] bg-[#11151E]"
                 >
                   <option value="Rental - At Risk">Rental - At Risk</option>
                   <option value="Temporary Shelter">Temporary Shelter</option>
@@ -434,11 +434,11 @@ export const HouseholdIntake: React.FC = () => {
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Household Composition</label>
+                <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Household Composition</label>
                 <input
                   value={composition}
                   onChange={(e) => setComposition(e.target.value)}
-                  className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px]"
+                  className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px]"
                 />
               </div>
               <div className="flex items-center gap-4">
@@ -447,7 +447,7 @@ export const HouseholdIntake: React.FC = () => {
                     type="checkbox"
                     checked={disabilityFlag}
                     onChange={(e) => setDisabilityFlag(e.target.checked)}
-                    className="rounded border-[#CBD8E6]"
+                    className="rounded border-[#323E56]"
                   />
                   Disability inclusion flag
                 </label>
@@ -458,7 +458,7 @@ export const HouseholdIntake: React.FC = () => {
                     max={10}
                     value={disabilityCount || 1}
                     onChange={(e) => setDisabilityCount(Number(e.target.value))}
-                    className="w-16 h-8 px-2 text-[12px] font-mono border border-[#E1E9F2] rounded-[8px]"
+                    className="w-16 h-8 px-2 text-[12px] font-mono border border-[#232B3B] rounded-[8px]"
                   />
                 )}
               </div>
@@ -468,7 +468,7 @@ export const HouseholdIntake: React.FC = () => {
                     type="checkbox"
                     checked={youthEligible}
                     onChange={(e) => setYouthEligible(e.target.checked)}
-                    className="rounded border-[#CBD8E6]"
+                    className="rounded border-[#323E56]"
                   />
                   Youth participation eligible (18–29)
                 </label>
@@ -490,16 +490,16 @@ export const HouseholdIntake: React.FC = () => {
                     onClick={() => setDisplacement(opt.id as DisplacementStatus)}
                     className={`p-4 rounded-[10px] border text-left transition-colors ${
                       displacement === opt.id
-                        ? 'border-[#0E8A44] bg-[#E6F6EC]'
-                        : 'border-[#E1E9F2] bg-white hover:bg-[#F5F9FE]'
+                        ? 'border-[#34D399]/60 bg-[#34D399]/12'
+                        : 'border-[#232B3B] bg-[#11151E] hover:bg-[#161B26]'
                     }`}
                   >
-                    <div className="text-[13px] font-semibold text-[#0D2240]">{opt.label}</div>
-                    <div className="text-[11px] text-[#5B6E87] mt-1">{opt.note}</div>
+                    <div className="text-[13px] font-semibold text-[#F8FAFC]">{opt.label}</div>
+                    <div className="text-[11px] text-[#7C8DA6] mt-1">{opt.note}</div>
                   </button>
                 ))}
               </div>
-              <div className="p-3.5 rounded-[10px] bg-[#F5F9FE] border border-[#E1E9F2] text-[12px] text-[#4A5F79] leading-relaxed">
+              <div className="p-3.5 rounded-[10px] bg-[#161B26] border border-[#232B3B] text-[12px] text-[#A5B4C9] leading-relaxed">
                 <strong>Inclusion safeguards:</strong> Component 1 tracks 60% OCP refugee / 40% host community, female-headed inclusion (60% host / 25% refugee references), and ≥85% youth participation. Inclusion targets are monitored for equity and are never used as automatic exclusion rules.
               </div>
             </div>
@@ -509,13 +509,13 @@ export const HouseholdIntake: React.FC = () => {
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[12px] font-medium text-[#0D2240] mb-1">
+                  <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">
                     Fayda Verification Status (status only)
                   </label>
                   <select
                     value={faydaStatus}
                     onChange={(e) => setFaydaStatus(e.target.value as Household['fayda_verification_status'])}
-                    className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px] bg-white"
+                    className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px] bg-[#11151E]"
                   >
                     <option value="Verified">Verified</option>
                     <option value="Pending">Pending</option>
@@ -524,18 +524,18 @@ export const HouseholdIntake: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[12px] font-medium text-[#0D2240] mb-1">Identity Documentation Note</label>
+                  <label className="block text-[12px] font-medium text-[#F8FAFC] mb-1">Identity Documentation Note</label>
                   <input
                     value={idDoc}
                     onChange={(e) => setIdDoc(e.target.value)}
-                    className="w-full h-9 px-3 text-[13px] border border-[#E1E9F2] rounded-[10px]"
+                    className="w-full h-9 px-3 text-[13px] border border-[#232B3B] rounded-[10px]"
                   />
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-[10px] border border-[#E1E9F2] bg-[#F5F9FE] space-y-2.5 text-[13px]">
+              <div className="p-3.5 rounded-[10px] border border-[#232B3B] bg-[#161B26] space-y-2.5 text-[13px]">
                 <div className="flex items-center justify-between">
-                  <span className="font-medium text-[#0D2240]">Automated Duplicate Screening</span>
+                  <span className="font-medium text-[#F8FAFC]">Automated Duplicate Screening</span>
                   {duplicateCandidates.length > 0 ? (
                     <StatusLabel variant="amber" icon="warn">
                       POSSIBLE_DUPLICATE ({duplicateCandidates.length})
@@ -545,7 +545,7 @@ export const HouseholdIntake: React.FC = () => {
                   )}
                 </div>
                 {duplicateCandidates.length > 0 && (
-                  <p className="text-[12px] text-[#9A4E0B]">
+                  <p className="text-[12px] text-[#F5C451]">
                     Potential similarity with: <strong className="font-mono">{duplicateCandidates.join(', ')}</strong>. Never auto-rejected — requires human review.
                   </p>
                 )}
@@ -557,7 +557,7 @@ export const HouseholdIntake: React.FC = () => {
                     type="checkbox"
                     checked={communityVerified}
                     onChange={(e) => setCommunityVerified(e.target.checked)}
-                    className="rounded border-[#CBD8E6]"
+                    className="rounded border-[#323E56]"
                   />
                   Community / CBO validation documented
                 </label>
@@ -566,7 +566,7 @@ export const HouseholdIntake: React.FC = () => {
                     type="checkbox"
                     checked={consentCollected}
                     onChange={(e) => setConsentCollected(e.target.checked)}
-                    className="rounded border-[#CBD8E6]"
+                    className="rounded border-[#323E56]"
                   />
                   Informed consent for programme data collection obtained
                 </label>
@@ -575,13 +575,13 @@ export const HouseholdIntake: React.FC = () => {
           )}
 
           {/* Step Footer Actions */}
-          <div className="mt-6 pt-4 border-t border-[#E1E9F2] flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-6 pt-4 border-t border-[#232B3B] flex flex-wrap items-center justify-between gap-3">
             <div className="flex gap-2">
               <button
                 type="button"
                 disabled={step === 1}
                 onClick={() => setStep((s) => Math.max(1, s - 1))}
-                className="px-3.5 py-2 text-[12.5px] font-medium rounded-[10px] border border-[#E1E9F2] bg-white text-[#0D2240] disabled:opacity-40"
+                className="px-3.5 py-2 text-[12.5px] font-medium rounded-[10px] border border-[#232B3B] bg-[#11151E] text-[#F8FAFC] disabled:opacity-40"
               >
                 Previous
               </button>
@@ -589,7 +589,7 @@ export const HouseholdIntake: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setStep((s) => Math.min(4, s + 1))}
-                  className="px-4 py-2 text-[12.5px] font-medium rounded-[10px] bg-[#0D2240] text-white hover:bg-[#1E293B]"
+                  className="px-4 py-2 text-[12.5px] font-medium rounded-[10px] bg-[#1F2737] text-white hover:bg-[#1E293B]"
                 >
                   Next Step
                 </button>
@@ -600,7 +600,7 @@ export const HouseholdIntake: React.FC = () => {
               type="button"
               onClick={runEligibilityAgent}
               disabled={runningAgent}
-              className="px-4 py-2 text-[12.5px] font-medium rounded-[10px] bg-[#0E8A44] text-white hover:bg-[#0A6B34] inline-flex items-center gap-2 disabled:opacity-60"
+              className="px-4 py-2 text-[12.5px] font-medium rounded-[10px] bg-[#059669] text-white hover:bg-[#047857] inline-flex items-center gap-2 disabled:opacity-60"
             >
               {runningAgent ? <Loader2 className="w-4 h-4 animate-spin" /> : <Bot className="w-4 h-4" />}
               Run Eligibility Assessment
@@ -615,7 +615,7 @@ export const HouseholdIntake: React.FC = () => {
           className="xl:col-span-5"
         >
           {agentError && (
-            <div className="p-3.5 rounded-[10px] border border-[#F7D49B] bg-[#FFFBEB] text-[#9A4E0B] text-[12.5px] flex items-start gap-2 mb-4">
+            <div className="p-3.5 rounded-[10px] border border-[#F5C451]/35 bg-[#F5C451]/12 text-[#F5C451] text-[12.5px] flex items-start gap-2 mb-4">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
               <div>
                 <div className="font-semibold">Live Agent Call Failed</div>
@@ -625,20 +625,20 @@ export const HouseholdIntake: React.FC = () => {
           )}
 
           {!agentEnvelope ? (
-            <div className="py-8 px-4 text-center border border-dashed border-[#CBD8E6] rounded-[10px] bg-[#F5F9FE]">
-              <Bot className="w-7 h-7 text-[#5B6E87] mx-auto mb-2" />
-              <p className="text-[13px] font-medium text-[#0D2240]">Ready for Triage Assessment</p>
-              <p className="text-[12px] text-[#5B6E87] mt-1">
+            <div className="py-8 px-4 text-center border border-dashed border-[#323E56] rounded-[10px] bg-[#161B26]">
+              <Bot className="w-7 h-7 text-[#7C8DA6] mx-auto mb-2" />
+              <p className="text-[13px] font-medium text-[#F8FAFC]">Ready for Triage Assessment</p>
+              <p className="text-[12px] text-[#7C8DA6] mt-1">
                 Complete household details and click <strong>Run Eligibility Assessment</strong> to invoke Agent 1 on the server.
               </p>
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E1E9F2]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#232B3B]">
                 <div>
-                  <div className="text-[11px] font-mono text-[#5B6E87]">{agentEnvelope.recommendation.assessment_id}</div>
-                  <div className="text-[28px] font-bold font-mono tabular-nums text-[#0D2240]">
-                    {agentEnvelope.recommendation.score}<span className="text-[14px] text-[#5B6E87]">/100</span>
+                  <div className="text-[11px] font-mono text-[#7C8DA6]">{agentEnvelope.recommendation.assessment_id}</div>
+                  <div className="text-[28px] font-bold font-mono tabular-nums text-[#F8FAFC]">
+                    {agentEnvelope.recommendation.score}<span className="text-[14px] text-[#7C8DA6]">/100</span>
                   </div>
                 </div>
                 <div className="text-right space-y-1">
@@ -648,7 +648,7 @@ export const HouseholdIntake: React.FC = () => {
                   >
                     {agentEnvelope.recommendation.recommended_action}
                   </StatusLabel>
-                  <div className="text-[11px] text-[#5B6E87]">
+                  <div className="text-[11px] text-[#7C8DA6]">
                     Duplicate flag: {agentEnvelope.recommendation.duplicate_flag ? 'Yes (Hold for review)' : 'No'}
                   </div>
                 </div>
@@ -666,13 +666,13 @@ export const HouseholdIntake: React.FC = () => {
                     { k: 'Community validation', v: breakdown.community_validation, max: eligibilityWeights.community_validation },
                   ].map((row) => (
                     <div key={row.k}>
-                      <div className="flex justify-between text-[#4A5F79] mb-0.5">
+                      <div className="flex justify-between text-[#A5B4C9] mb-0.5">
                         <span>{row.k}</span>
                         <span className="font-mono tabular-nums">{row.v} / {row.max}</span>
                       </div>
-                      <div className="h-1.5 bg-[#EEF3F9] rounded-full overflow-hidden">
+                      <div className="h-1.5 bg-[#1A2130] rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#0E8A44]"
+                          className="h-full bg-[#059669]"
                           style={{ width: `${row.max > 0 ? Math.min(100, (row.v / row.max) * 100) : 0}%` }}
                         />
                       </div>
@@ -681,8 +681,8 @@ export const HouseholdIntake: React.FC = () => {
                 </div>
               )}
 
-              <div className="p-3 rounded-[10px] bg-[#F5F9FE] border border-[#E1E9F2] text-[12px] text-[#3C516C]">
-                <div className="font-semibold text-[#0D2240] mb-1">Conflict-Sensitivity Note</div>
+              <div className="p-3 rounded-[10px] bg-[#161B26] border border-[#232B3B] text-[12px] text-[#A5B4C9]">
+                <div className="font-semibold text-[#F8FAFC] mb-1">Conflict-Sensitivity Note</div>
                 {agentEnvelope.recommendation.conflict_sensitivity_note}
               </div>
 
@@ -691,16 +691,16 @@ export const HouseholdIntake: React.FC = () => {
           )}
 
           {/* Human Approval Gate */}
-          <div className="mt-5 pt-4 border-t border-[#E1E9F2]">
-            <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0D2240] mb-2">
-              <ShieldAlert className="w-4 h-4 text-[#C26A08]" />
+          <div className="mt-5 pt-4 border-t border-[#232B3B]">
+            <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#F8FAFC] mb-2">
+              <ShieldAlert className="w-4 h-4 text-[#FBBF24]" />
               <span>Human Approval Gate</span>
             </div>
-            <p className="text-[11.5px] text-[#5B6E87] mb-3">
+            <p className="text-[11.5px] text-[#7C8DA6] mb-3">
               Submitting creates a <strong>PROPOSED_ENROLLMENT</strong> (or <strong>FIELD_VERIFICATION_REQUIRED</strong> if flagged duplicate) record and routes it to the Approval Queue. It is never marked ENROLLED automatically.
             </p>
             {submitted ? (
-              <div className="flex items-center gap-2 text-[12.5px] text-[#0A6B34] bg-[#DCFCE7] border border-[#BBE7CC] px-3 py-2 rounded-[10px]">
+              <div className="flex items-center gap-2 text-[12.5px] text-[#6EE7B7] bg-[#34D399]/16 border border-[#34D399]/35 px-3 py-2 rounded-[10px]">
                 <CheckCircle2 className="w-4 h-4" />
                 Queued in Approval Centre awaiting authorized decision.
               </div>
@@ -708,7 +708,7 @@ export const HouseholdIntake: React.FC = () => {
               <button
                 type="button"
                 onClick={handleQueueForApproval}
-                className="w-full py-2.5 text-[13px] font-medium rounded-[10px] bg-[#0D2240] text-white hover:bg-[#1E293B]"
+                className="w-full py-2.5 text-[13px] font-medium rounded-[10px] bg-[#1F2737] text-white hover:bg-[#1E293B]"
               >
                 Submit Proposal to Approval Queue
               </button>

@@ -54,7 +54,7 @@ export const ApprovalCentre: React.FC = () => {
         title="Human Approval Centre"
         subtitle="Enrollments, grants, eligibility overrides, and reallocations update authoritative records only after an explicit human decision is logged here."
         actions={
-          <div className="inline-flex bg-[#EEF4FA] p-1 rounded-[10px] border border-[#D8E3EF]">
+          <div className="inline-flex bg-[#1A2130] p-1 rounded-[10px] border border-[#283144]">
             {(['PENDING', 'APPROVED', 'REJECTED', 'INFO_REQUESTED', 'ALL'] as const).map((st) => (
               <button
                 key={st}
@@ -62,8 +62,8 @@ export const ApprovalCentre: React.FC = () => {
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 text-[11.5px] font-semibold rounded-[8px] whitespace-nowrap transition-all ${
                   statusFilter === st
-                    ? 'bg-[#0057B8] text-white shadow-xs'
-                    : 'text-[#4A5F79] hover:text-[#0D2240]'
+                    ? 'bg-[#6D28D9] text-white shadow-xs'
+                    : 'text-[#A5B4C9] hover:text-[#F8FAFC]'
                 }`}
               >
                 {st === 'INFO_REQUESTED' ? 'Info Req.' : st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}
@@ -109,7 +109,7 @@ export const ApprovalCentre: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-[12.5px] border-collapse">
             <thead>
-              <tr className="bg-[#F1F6FC] border-b border-[#E1E9F2] text-left text-[#3C516C]">
+              <tr className="bg-[#171D29] border-b border-[#232B3B] text-left text-[#A5B4C9]">
                 <th className="py-3 px-4 font-semibold whitespace-nowrap">Request</th>
                 <th className="py-3 px-3 font-semibold whitespace-nowrap">Type / Agent</th>
                 <th className="py-3 px-3 font-semibold">Recommendation</th>
@@ -121,7 +121,7 @@ export const ApprovalCentre: React.FC = () => {
             <tbody className="divide-y divide-[#EDF2F8]">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-[13px] text-[#5B6E87]">
+                  <td colSpan={6} className="py-12 text-center text-[13px] text-[#7C8DA6]">
                     No approval requests match the selected filter.
                   </td>
                 </tr>
@@ -147,30 +147,30 @@ export const ApprovalCentre: React.FC = () => {
                   return (
                     <tr
                       key={apr.id}
-                      className="hover:bg-[#F6FAFF] transition-colors align-top"
+                      className="hover:bg-[#181E2B] transition-colors align-top"
                     >
                       <td className="py-3.5 px-4 min-w-[215px]">
-                        <div className="font-mono text-[11px] font-semibold text-[#5B6E87] tabular-nums">
+                        <div className="font-mono text-[11px] font-semibold text-[#7C8DA6] tabular-nums">
                           {apr.id} · {apr.date_submitted}
                         </div>
-                        <div className="font-semibold text-[#0D2240] mt-0.5 leading-snug">
+                        <div className="font-semibold text-[#F8FAFC] mt-0.5 leading-snug">
                           {isVault && !allowed
                             ? 'Authorized protection review task (restricted)'
                             : apr.title}
                         </div>
-                        <div className="text-[11.5px] text-[#5B6E87] mt-0.5">
+                        <div className="text-[11.5px] text-[#7C8DA6] mt-0.5">
                           {apr.requesting_officer} · {apr.component === 'COMPONENT_1' ? 'C1 Addis' : 'C2 Debre Birhan'}
                         </div>
                       </td>
-                      <td className="py-3.5 px-3 text-[11.5px] font-mono text-[#3C516C] whitespace-nowrap">
+                      <td className="py-3.5 px-3 text-[11.5px] font-mono text-[#A5B4C9] whitespace-nowrap">
                         <div className="font-medium">{apr.request_type.replace(/_/g, ' ')}</div>
-                        <div className="text-[#5B6E87] mt-0.5">{apr.agent_id}</div>
+                        <div className="text-[#7C8DA6] mt-0.5">{apr.agent_id}</div>
                       </td>
-                      <td className="py-3.5 px-3 max-w-[290px] text-[12px] text-[#3C516C] leading-relaxed">
+                      <td className="py-3.5 px-3 max-w-[290px] text-[12px] text-[#A5B4C9] leading-relaxed">
                         {apr.agent_recommendation}
                         {apr.decision_reason && (
-                          <div className="text-[11.5px] text-[#5B6E87] mt-1.5 pt-1.5 border-t border-[#EDF2F8]">
-                            <strong className="text-[#0D2240]">Decision:</strong> {apr.decision_reason} ({apr.decided_by})
+                          <div className="text-[11.5px] text-[#7C8DA6] mt-1.5 pt-1.5 border-t border-[#1E2534]">
+                            <strong className="text-[#F8FAFC]">Decision:</strong> {apr.decision_reason} ({apr.decided_by})
                           </div>
                         )}
                       </td>
@@ -218,12 +218,12 @@ export const ApprovalCentre: React.FC = () => {
                               setSelected(apr);
                               setReason('');
                             }}
-                            className="px-3 py-1.5 text-[12px] font-semibold rounded-[8px] bg-[#0057B8] hover:bg-[#004494] text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                            className="px-3 py-1.5 text-[12px] font-semibold rounded-[8px] bg-[#6D28D9] hover:bg-[#5B21B6] text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                           >
                             {isSelf ? 'Creator' : 'Review'}
                           </button>
                         ) : (
-                          <span className="text-[11.5px] font-medium text-[#5B6E87]">Logged</span>
+                          <span className="text-[11.5px] font-medium text-[#7C8DA6]">Logged</span>
                         )}
                       </td>
                     </tr>
@@ -241,22 +241,22 @@ export const ApprovalCentre: React.FC = () => {
           subtitle={`${selected.id} · ${selected.request_type}`}
           onClose={() => setSelected(null)}
         >
-          <div className="p-3.5 rounded-[10px] bg-[#F5F9FE] border border-[#E1E9F2] text-[12.5px] space-y-2">
+          <div className="p-3.5 rounded-[10px] bg-[#161B26] border border-[#232B3B] text-[12.5px] space-y-2">
             <div>
-              <span className="font-semibold text-[#0D2240]">Target Record:</span>{' '}
-              <span className="font-mono text-[#3C516C]">{selected.target_record_id}</span>
+              <span className="font-semibold text-[#F8FAFC]">Target Record:</span>{' '}
+              <span className="font-mono text-[#A5B4C9]">{selected.target_record_id}</span>
             </div>
             <div>
-              <span className="font-semibold text-[#0D2240]">Recommendation:</span>{' '}
-              <span className="text-[#3C516C]">{selected.agent_recommendation}</span>
+              <span className="font-semibold text-[#F8FAFC]">Recommendation:</span>{' '}
+              <span className="text-[#A5B4C9]">{selected.agent_recommendation}</span>
             </div>
             <div>
-              <span className="font-semibold text-[#0D2240]">Evidence:</span>{' '}
-              <span className="text-[#3C516C]">{selected.supporting_evidence.join(', ')}</span>
+              <span className="font-semibold text-[#F8FAFC]">Evidence:</span>{' '}
+              <span className="text-[#A5B4C9]">{selected.supporting_evidence.join(', ')}</span>
             </div>
           </div>
           <div className="mt-4">
-            <label className="block text-[12px] font-semibold text-[#0D2240] mb-1.5">
+            <label className="block text-[12px] font-semibold text-[#F8FAFC] mb-1.5">
               Justification (mandatory for Reject or Request Info)
             </label>
             <textarea
@@ -264,7 +264,7 @@ export const ApprovalCentre: React.FC = () => {
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Enter justification for the immutable audit trail..."
-              className="w-full px-3 py-2 text-[13px] border border-[#D4DFEC] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#0057B8]/20 focus:border-[#0057B8]"
+              className="w-full px-3 py-2 text-[13px] border border-[#2C364B] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/20 focus:border-[#A78BFA]"
             />
           </div>
           <div className="mt-5 flex flex-wrap justify-end gap-2">
@@ -272,7 +272,7 @@ export const ApprovalCentre: React.FC = () => {
               type="button"
               disabled={!reason.trim()}
               onClick={() => handleDecision('INFO_REQUESTED')}
-              className="px-3.5 py-2 text-[12px] font-semibold rounded-[9px] border border-[#D4DFEC] text-[#3C516C] hover:bg-[#F5F9FE] disabled:opacity-45 transition-colors"
+              className="px-3.5 py-2 text-[12px] font-semibold rounded-[9px] border border-[#2C364B] text-[#A5B4C9] hover:bg-[#161B26] disabled:opacity-45 transition-colors"
             >
               Request Info
             </button>
@@ -280,14 +280,14 @@ export const ApprovalCentre: React.FC = () => {
               type="button"
               disabled={!reason.trim()}
               onClick={() => handleDecision('REJECTED')}
-              className="px-3.5 py-2 text-[12px] font-semibold rounded-[9px] border border-[#F7D49B] bg-[#FFF4E3] text-[#9A4E0B] hover:bg-[#FDE8C6] disabled:opacity-45 transition-colors"
+              className="px-3.5 py-2 text-[12px] font-semibold rounded-[9px] border border-[#F5C451]/35 bg-[#F5C451]/12 text-[#F5C451] hover:bg-[#F5C451]/22 disabled:opacity-45 transition-colors"
             >
               Reject
             </button>
             <button
               type="button"
               onClick={() => handleDecision('APPROVED')}
-              className="px-4 py-2 text-[12px] font-semibold rounded-[9px] bg-[#0E8A44] hover:bg-[#0A6B34] text-white inline-flex items-center gap-1.5 transition-colors"
+              className="px-4 py-2 text-[12px] font-semibold rounded-[9px] bg-[#059669] hover:bg-[#047857] text-white inline-flex items-center gap-1.5 transition-colors"
             >
               <CheckSquare className="w-3.5 h-3.5" /> Approve
             </button>

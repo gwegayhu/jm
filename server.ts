@@ -45,6 +45,23 @@ import {
   type StoredUser,
   type VaultCaseRecord,
 } from './server/store.ts';
+import {
+  calculateExpectedCohortLoanDue,
+  calculateIndicatorRatio,
+  calculateLoanDue,
+  DEFAULT_LOAN_TERMS,
+  evaluateTrancheEligibility,
+  filterComplaintsForViewer,
+  type CBCMComplaintRecord,
+  type TrancheRecord,
+} from './server/domain.ts';
+import {
+  COMPONENT_1_INDICATORS,
+  COMPONENT_2_TARGETS,
+  INSTITUTION_ALIASES,
+  PHASE_1_HISTORICAL_REFERENCE,
+  PHASE_2_PARTNER_CBOS,
+} from './server/programmeData.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1853,6 +1870,289 @@ Never mix Historical Reference (Sep 2024 – Aug 2026, €2.1M) with Phase 2 (Se
       error: e.message || 'Ontology Assistant query failed.',
     });
   }
+});
+
+// ---------------------------------------------------------------------------
+// Minimum CBCM Complaint Mechanism w/ Anti-Retaliation Routing (§16, §49.7, §50)
+// ---------------------------------------------------------------------------
+app.get('/api/cbcm/staff-options', requireAuth, (_req, res) => {
+  const core = readCoreStore();
+  // Return strictly non-contact identifiers so submitters can exclude a named staff member
+  const options = core.users.map((u) => ({
+    id: u.id,
+    full_name: u.full_name,
+    role: u.role,
+  }));
+  return res.json({ staff: options });
+});
+
+app.get('/api/cbcm/complaints', requireAuth, (req: AuthedRequest, res) => {
+  const core = readCoreStore();
+  const visible = filterComplaintsForViewer(core.cbcm_complaints, {
+    user_id: req.session!.user_id,
+    role: req.session!.role,
+  });
+  return res.json({ complaints: visible });
+});
+
+app.post('/api/cbcm/complaints', requireAuth, (req: AuthedRequest, res) => {
+  const schema = z.object({
+    component: z.enum(['COMPONENT_1', 'COMPONENT_2']),
+    channel: z.enum(['Suggestion Box', 'Hotline', 'Email', 'Community Focal Person', 'Anonymous Portal']),
+    anonymous: z.boolean(),
+    category: z.enum([
+      'Programme Feedback',
+      'Service Delay',
+      'Staff Conduct / Misconduct',
+      'Financial / Distribution',
+      'Safeguarding / PSEA',
+    ]),
+    summary: z.string().min(5).max(2000),
+    about_staff_user_id: z.string().max(60).nullable().optional(),
+    event_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid complaint payload.' });
+  }
+  const core = readCoreStore();
+  const nowIso = new Date().toISOString();
+  const entryDate = nowIso.slice(0, 10);
+  const eventDate = parsed.data.event_date || entryDate;
+  const isBackEntered = eventDate < entryDate;
+  const daysSla = parsed.data.category === 'Safeguarding / PSEA' ? 1 : parsed.data.category === 'Staff Conduct / Misconduct' ? 3 : 7;
+  const slaDue = new Date(Date.now() + daysSla * 86400000).toISOString().slice(0, 10);
+
+  let aboutLabel: string | null = null;
+  if (parsed.data.about_staff_user_id) {
+    const target = core.users.find((u) => u.id === parsed.data.about_staff_user_id);
+    if (target) aboutLabel = `${target.full_name} (${target.role})`;
+  }
+
+  const { redacted } = redactPII(parsed.data.summary);
+  const nextNum = core.cbcm_complaints.length + 1;
+  const record: CBCMComplaintRecord = {
+    id: `CMP-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+    reference_no: `CBCM-2026-${String(nextNum).padStart(4, '0')}`,
+    component: parsed.data.component,
+    channel: parsed.data.channel,
+    anonymous: parsed.data.anonymous,
+    category: parsed.data.category,
+    summary_redacted: redacted,
+    about_staff_user_id: parsed.data.about_staff_user_id ?? null,
+    about_staff_label: aboutLabel,
+    assigned_officer_id: null,
+    assigned_officer_name: null,
+    status: parsed.data.category === 'Safeguarding / PSEA' ? 'ESCALATED' : 'RECEIVED',
+    sla_due_date: slaDue,
+    event_date: eventDate,
+    entry_date: entryDate,
+    is_back_entered: isBackEntered,
+    created_by_user_id: parsed.data.anonymous ? null : req.session!.user_id,
+    response_note: null,
+    created_at: nowIso,
+    updated_at: nowIso,
+  };
+
+  core.cbcm_complaints.unshift(record);
+  writeCoreStore(core);
+
+  appendAuditEntry({
+    user_id: parsed.data.anonymous ? 'ANONYMOUS' : req.session!.user_id,
+    user_name: parsed.data.anonymous ? 'Anonymous Channel' : req.session!.full_name,
+    user_role: req.session!.role,
+    action: 'CBCM_COMPLAINT_LOGGED',
+    record_id: record.category === 'Safeguarding / PSEA' ? '[REDACTED]' : record.reference_no,
+    record_type: 'CBCM',
+    previous_value: 'NONE',
+    new_value: record.status,
+    reason: `Channel ${record.channel}; SLA ${record.sla_due_date}; anti-retaliation exclusion: ${Boolean(record.about_staff_user_id)}.`,
+    restricted_masked: record.category === 'Safeguarding / PSEA',
+  });
+
+  return res.status(201).json({ complaint: record });
+});
+
+app.patch('/api/cbcm/complaints/:id', requireAuth, (req: AuthedRequest, res) => {
+  const schema = z.object({
+    status: z.enum(['RECEIVED', 'ACKNOWLEDGED', 'ASSIGNED', 'INVESTIGATING', 'RESPONDED', 'CLOSED', 'ESCALATED']).optional(),
+    response_note: z.string().max(1500).optional(),
+  });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Invalid complaint update.' });
+  }
+  const core = readCoreStore();
+  const c = core.cbcm_complaints.find((item) => item.id === req.params.id);
+  if (!c) return res.status(404).json({ error: 'Complaint not found.' });
+
+  // Hard anti-retaliation rule: NEVER let named staff update or acknowledge complaint about themselves
+  if (c.about_staff_user_id && c.about_staff_user_id === req.session!.user_id) {
+    return res.status(403).json({ error: 'Access denied.' });
+  }
+  if (
+    c.category === 'Safeguarding / PSEA' &&
+    req.session!.role !== 'PROTECTION_OFFICER' &&
+    req.session!.role !== 'SYSTEM_ADMIN'
+  ) {
+    return res.status(403).json({ error: 'Safeguarding complaints require Protection Officer access.' });
+  }
+
+  const prevStatus = c.status;
+  if (parsed.data.status) c.status = parsed.data.status;
+  if (parsed.data.response_note !== undefined) {
+    c.response_note = redactPII(parsed.data.response_note).redacted;
+  }
+  c.assigned_officer_id = req.session!.user_id;
+  c.assigned_officer_name = req.session!.full_name;
+  c.updated_at = new Date().toISOString();
+  writeCoreStore(core);
+
+  appendAuditEntry({
+    user_id: req.session!.user_id,
+    user_name: req.session!.full_name,
+    user_role: req.session!.role,
+    action: 'CBCM_COMPLAINT_UPDATED',
+    record_id: c.category === 'Safeguarding / PSEA' ? '[REDACTED]' : c.reference_no,
+    record_type: 'CBCM',
+    previous_value: prevStatus,
+    new_value: c.status,
+    reason: 'Authorized handler updated complaint status/response.',
+    restricted_masked: c.category === 'Safeguarding / PSEA',
+  });
+
+  return res.json({ complaint: c });
+});
+
+// ---------------------------------------------------------------------------
+// Cumulative Tranche Guard & Fixed-Precision Loan Calculator (§35.1, §43, §49.1–2)
+// ---------------------------------------------------------------------------
+app.get('/api/finance/tranches', requireAuth, requirePermission('canAccessFinance'), (_req, res) => {
+  const core = readCoreStore();
+  return res.json({
+    tranches: core.tranche_ledger,
+    loan_terms: DEFAULT_LOAN_TERMS,
+    cohort_reconciliation: {
+      expected_351_idp_199_host: calculateExpectedCohortLoanDue(351, 199),
+      endline_reported_etb: '2782500.00',
+      disputed_ref: 'REC-S36-06',
+    },
+    cumulative_summary_note:
+      'Existing cohort: 550 members received ETB 15,000; ~200 received ETB 20,000 top-up; only remaining 350 × ETB 20,000 is planned (§35.1).',
+  });
+});
+
+app.post('/api/finance/tranche-check', requireAuth, requirePermission('canAccessFinance'), (req: AuthedRequest, res) => {
+  const schema = z.object({
+    member_ref: z.string().min(3).max(60),
+    cohort: z.enum(['EXISTING_FIRST_200', 'EXISTING_REMAINING_350', 'NEW_COHORT_750']),
+    tranche_type: z.enum(['INITIAL_15K', 'TOPUP_20K', 'NEW_COHORT_25K', 'NEW_COHORT_15K_LOAN']),
+    amount_etb: z.number().positive().max(100000),
+    idempotency_key: z.string().min(4).max(80),
+    event_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    source_ref: z.string().min(2).max(160).optional(),
+    commit: z.boolean().optional(),
+  });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid tranche request.' });
+  }
+  const core = readCoreStore();
+  const check = evaluateTrancheEligibility(core.tranche_ledger, {
+    member_ref: parsed.data.member_ref,
+    tranche_type: parsed.data.tranche_type,
+    idempotency_key: parsed.data.idempotency_key,
+  });
+
+  if (!check.allowed) {
+    appendAuditEntry({
+      user_id: req.session!.user_id,
+      user_name: req.session!.full_name,
+      user_role: req.session!.role,
+      action: 'DUPLICATE_TRANCHE_BLOCKED',
+      record_id: parsed.data.member_ref.toUpperCase(),
+      record_type: 'TRANCHE_LEDGER',
+      previous_value: check.conflicting_id || 'PRIOR',
+      new_value: 'BLOCKED',
+      reason: check.reason,
+    });
+    return res.status(409).json(check);
+  }
+
+  if (parsed.data.commit) {
+    const entryDate = new Date().toISOString().slice(0, 10);
+    const eventDate = parsed.data.event_date || entryDate;
+    const record: TrancheRecord = {
+      id: `TRN-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+      member_ref: parsed.data.member_ref.trim().toUpperCase(),
+      cohort: parsed.data.cohort,
+      tranche_type: parsed.data.tranche_type,
+      amount_etb: parsed.data.amount_etb,
+      status: 'APPROVED',
+      idempotency_key: parsed.data.idempotency_key,
+      event_date: eventDate,
+      entry_date: entryDate,
+      is_back_entered: eventDate < entryDate,
+      source_ref: parsed.data.source_ref || 'Manual entry (confirm w/ JeCCDO before payout)',
+      created_by: req.session!.full_name,
+    };
+    core.tranche_ledger.unshift(record);
+    writeCoreStore(core);
+    appendAuditEntry({
+      user_id: req.session!.user_id,
+      user_name: req.session!.full_name,
+      user_role: req.session!.role,
+      action: 'TRANCHE_RECORDED',
+      record_id: record.id,
+      record_type: 'TRANCHE_LEDGER',
+      previous_value: 'NONE',
+      new_value: `${record.tranche_type} ETB ${record.amount_etb}`,
+      reason: `Member ${record.member_ref}; idempotency key recorded.`,
+    });
+    return res.status(201).json({ ...check, record });
+  }
+
+  return res.json(check);
+});
+
+app.post('/api/finance/loan-calc', requireAuth, (req, res) => {
+  const schema = z.object({
+    displacement_status: z.enum(['IDP', 'HOST_COMMUNITY', 'OCP_REFUGEE']),
+  });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Invalid displacement_status.' });
+  }
+  return res.json(calculateLoanDue(parsed.data.displacement_status));
+});
+
+// ---------------------------------------------------------------------------
+// Part XXII Indicators, Targets & Deterministic Ratio Engine (§37–39, §42)
+// ---------------------------------------------------------------------------
+app.get('/api/indicators', requireAuth, (_req, res) => {
+  return res.json({
+    component_1: COMPONENT_1_INDICATORS,
+    component_2: COMPONENT_2_TARGETS,
+    phase_1_historical: PHASE_1_HISTORICAL_REFERENCE,
+    partner_cbos: PHASE_2_PARTNER_CBOS,
+    institution_aliases: INSTITUTION_ALIASES,
+    note: 'All seeded Part XXII figures carry source citations and remain provisional/disputed until signed agreement verification.',
+  });
+});
+
+app.post('/api/indicators/calculate', requireAuth, (req, res) => {
+  const schema = z.object({
+    indicator_code: z.string().min(1).max(40),
+    version: z.string().min(1).max(20).default('v1.0'),
+    rows: z.array(z.object({ numerator: z.number(), denominator: z.number() })).max(10000),
+    expected_records: z.number().int().min(0),
+    baseline_available: z.boolean(),
+  });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Invalid indicator calculation payload.' });
+  }
+  return res.json(calculateIndicatorRatio(parsed.data));
 });
 
 // Start Vite middleware in dev, static dist in production

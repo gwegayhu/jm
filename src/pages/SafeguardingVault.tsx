@@ -161,7 +161,7 @@ export const SafeguardingVault: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Prominent Segregated Vault Banner */}
-      <div className="p-4 rounded-[12px] bg-[#0D2240] text-white border border-[#C81E1E]/60 flex flex-wrap items-center justify-between gap-3">
+      <div className="p-4 rounded-[12px] bg-[#1F2737] text-white border border-[#F87171]/60/60 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-[10px] bg-[#C81E1E] flex items-center justify-center shrink-0">
             <Lock className="w-4 h-4 text-white" />
@@ -191,7 +191,7 @@ export const SafeguardingVault: React.FC = () => {
               <select
                 value={component}
                 onChange={(e) => setComponent(e.target.value as ConcreteComponentId)}
-                className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white"
+                className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E]"
               >
                 <option value="COMPONENT_1">Component 1 — Addis Ababa</option>
                 <option value="COMPONENT_2">Component 2 — Debre Birhan</option>
@@ -202,7 +202,7 @@ export const SafeguardingVault: React.FC = () => {
               <select
                 value={channel}
                 onChange={(e) => setChannel(e.target.value as CBCMChannel)}
-                className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white"
+                className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E]"
               >
                 <option>Free Hotline</option>
                 <option>Anonymous Suggestion Box</option>
@@ -217,7 +217,7 @@ export const SafeguardingVault: React.FC = () => {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ProtectionCategory)}
-                className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white"
+                className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E]"
               >
                 <option>Standard Feedback</option>
                 <option>Malnutrition / Health</option>
@@ -230,7 +230,7 @@ export const SafeguardingVault: React.FC = () => {
               <select
                 value={severity}
                 onChange={(e) => setSeverity(e.target.value as ProtectionCase['severity'])}
-                className="w-full h-9 px-2.5 border border-[#E1E9F2] rounded-[10px] bg-white"
+                className="w-full h-9 px-2.5 border border-[#232B3B] rounded-[10px] bg-[#11151E]"
               >
                 <option>Standard</option>
                 <option>Elevated</option>
@@ -253,13 +253,13 @@ export const SafeguardingVault: React.FC = () => {
               value={narrative}
               onChange={(e) => setNarrative(e.target.value)}
               placeholder="Example: Anonymous caller reported sustained distress. (Do not enter real names, phones, or IDs.)"
-              className="w-full px-3 py-2 text-[12.5px] border border-[#E1E9F2] rounded-[10px]"
+              className="w-full px-3 py-2 text-[12.5px] border border-[#232B3B] rounded-[10px]"
             />
             <div className="flex flex-wrap gap-2 mt-2">
               <button
                 type="button"
                 onClick={runPiiRedactionTest}
-                className="px-3 py-1.5 text-[12px] font-medium rounded-[7px] border border-[#E1E9F2] bg-white hover:bg-[#F5F9FE]"
+                className="px-3 py-1.5 text-[12px] font-medium rounded-[7px] border border-[#232B3B] bg-[#11151E] hover:bg-[#161B26]"
               >
                 Preview PII Redaction
               </button>
@@ -267,21 +267,21 @@ export const SafeguardingVault: React.FC = () => {
                 type="button"
                 onClick={runAgent4}
                 disabled={running}
-                className="px-3.5 py-1.5 text-[12px] font-medium rounded-[7px] bg-[#0E8A44] text-white hover:bg-[#0A6B34] inline-flex items-center gap-1.5 disabled:opacity-60"
+                className="px-3.5 py-1.5 text-[12px] font-medium rounded-[7px] bg-[#059669] text-white hover:bg-[#047857] inline-flex items-center gap-1.5 disabled:opacity-60"
               >
                 {running ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Bot className="w-3.5 h-3.5" />}
                 Run Agent 4 Triage
               </button>
             </div>
             {redactPreview && (
-              <div className="mt-2 p-2.5 rounded-[10px] bg-[#F5F9FE] border border-[#E1E9F2] text-[11.5px] font-mono text-[#3C516C]">
+              <div className="mt-2 p-2.5 rounded-[10px] bg-[#161B26] border border-[#232B3B] text-[11.5px] font-mono text-[#A5B4C9]">
                 {redactPreview}
               </div>
             )}
           </div>
 
           {agentError && (
-            <div className="mt-3 p-3 rounded-[10px] border border-[#F7D49B] bg-[#FFFBEB] text-[#9A4E0B] text-[12px] flex items-start gap-2">
+            <div className="mt-3 p-3 rounded-[10px] border border-[#F5C451]/35 bg-[#F5C451]/12 text-[#F5C451] text-[12px] flex items-start gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{agentError}</span>
             </div>
@@ -290,12 +290,12 @@ export const SafeguardingVault: React.FC = () => {
           {envelope && <JsonEnvelopeViewer envelope={envelope} />}
 
           {/* Consent Hard Gate */}
-          <div className={`mt-5 p-4 rounded-[10px] border ${consentVerified ? 'bg-[#E6F6EC] border-[#BBE7CC]' : 'bg-[#FEF2F2] border-[#F8C4C4]'}`}>
-            <div className="flex items-center gap-2 text-[12px] font-bold tracking-wide text-[#0D2240]">
-              <ShieldAlert className={`w-4 h-4 ${consentVerified ? 'text-[#0E8A44]' : 'text-[#C81E1E]'}`} />
+          <div className={`mt-5 p-4 rounded-[10px] border ${consentVerified ? 'bg-[#34D399]/12 border-[#34D399]/35' : 'bg-[#F87171]/12 border-[#F87171]/35'}`}>
+            <div className="flex items-center gap-2 text-[12px] font-bold tracking-wide text-[#F8FAFC]">
+              <ShieldAlert className={`w-4 h-4 ${consentVerified ? 'text-[#34D399]' : 'text-[#F87171]'}`} />
               <span>SURVIVOR CONSENT VERIFIED</span>
             </div>
-            <label className="mt-2 flex items-start gap-2 text-[12.5px] text-[#3C516C] cursor-pointer">
+            <label className="mt-2 flex items-start gap-2 text-[12.5px] text-[#A5B4C9] cursor-pointer">
               <input
                 type="checkbox"
                 checked={consentVerified}
@@ -313,7 +313,7 @@ export const SafeguardingVault: React.FC = () => {
                 value={selectedFacility}
                 onChange={(e) => setSelectedFacility(e.target.value)}
                 disabled={!consentVerified}
-                className="h-9 px-2.5 text-[12px] border border-[#E1E9F2] rounded-[10px] bg-white disabled:opacity-50 flex-1 min-w-[200px]"
+                className="h-9 px-2.5 text-[12px] border border-[#232B3B] rounded-[10px] bg-[#11151E] disabled:opacity-50 flex-1 min-w-[200px]"
               >
                 {SERVICE_DIRECTORY.map((s) => (
                   <option key={s.id} value={s.facility_name}>
@@ -325,14 +325,14 @@ export const SafeguardingVault: React.FC = () => {
                 type="button"
                 disabled={!consentVerified}
                 onClick={handleGenerateReferralPacket}
-                className="h-9 px-3.5 text-[12px] font-medium rounded-[10px] bg-[#0D2240] text-white disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+                className="h-9 px-3.5 text-[12px] font-medium rounded-[10px] bg-[#1F2737] text-white disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
               >
                 {consentVerified ? 'Generate Referral Packet' : 'Referral Disabled — Consent Required'}
               </button>
             </div>
 
             {referralPacket && (
-              <pre className="mt-3 p-3 rounded-[10px] bg-white border border-[#BBE7CC] text-[11px] font-mono whitespace-pre-wrap text-[#0A6B34]">
+              <pre className="mt-3 p-3 rounded-[10px] bg-[#11151E] border border-[#34D399]/35 text-[11px] font-mono whitespace-pre-wrap text-[#6EE7B7]">
                 {referralPacket}
               </pre>
             )}
@@ -341,7 +341,7 @@ export const SafeguardingVault: React.FC = () => {
           <button
             type="button"
             onClick={handleSaveCase}
-            className="mt-4 w-full py-2.5 rounded-[10px] bg-[#0E8A44] text-white text-[13px] font-medium hover:bg-[#0A6B34]"
+            className="mt-4 w-full py-2.5 rounded-[10px] bg-[#059669] text-white text-[13px] font-medium hover:bg-[#047857]"
           >
             Save Case inside Segregated Vault
           </button>
@@ -352,15 +352,15 @@ export const SafeguardingVault: React.FC = () => {
           <SectionCard title="Restricted Vault Case Register" subtitle={vaultLoading ? 'Decrypting authorized vault…' : `${protectionCases.length} pseudonymous synthetic cases (AES-256-GCM server vault)`}>
             <div className="space-y-3 max-h-[380px] overflow-y-auto pr-1">
               {vaultLoading && (
-                <div className="p-4 text-[12px] text-[#5B6E87] text-center">Loading encrypted records…</div>
+                <div className="p-4 text-[12px] text-[#7C8DA6] text-center">Loading encrypted records…</div>
               )}
               {!vaultLoading && protectionCases.length === 0 && (
-                <div className="p-4 text-[12px] text-[#5B6E87] text-center">No records loaded from the encrypted vault.</div>
+                <div className="p-4 text-[12px] text-[#7C8DA6] text-center">No records loaded from the encrypted vault.</div>
               )}
               {protectionCases.map((c) => (
-                <div key={c.id} className="p-3.5 rounded-[10px] border border-[#E1E9F2] bg-[#F5F9FE] text-[12px]">
+                <div key={c.id} className="p-3.5 rounded-[10px] border border-[#232B3B] bg-[#161B26] text-[12px]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono font-semibold text-[#0D2240]">{c.case_ref}</span>
+                    <span className="font-mono font-semibold text-[#F8FAFC]">{c.case_ref}</span>
                     <StatusLabel
                       variant={
                         c.category === 'Urgent GBV / PSEA / Child Protection'
@@ -374,18 +374,18 @@ export const SafeguardingVault: React.FC = () => {
                       {c.category}
                     </StatusLabel>
                   </div>
-                  <div className="text-[11px] text-[#5B6E87] mt-1">
+                  <div className="text-[11px] text-[#7C8DA6] mt-1">
                     {c.date_received} · {c.channel} · {c.anonymous ? 'Anonymous' : 'Pseudonymous'} · Status: <strong>{c.follow_up_status}</strong>
                   </div>
-                  <p className="text-[#3C516C] mt-1.5">{c.restricted_summary_redacted}</p>
-                  <div className="mt-2 pt-2 border-t border-[#E1E9F2] flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[#A5B4C9] mt-1.5">{c.restricted_summary_redacted}</p>
+                  <div className="mt-2 pt-2 border-t border-[#232B3B] flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px]">
                       Consent: {c.consent_verified ? (
-                        <span className="text-[#0E8A44] font-semibold inline-flex items-center gap-1">
+                        <span className="text-[#34D399] font-semibold inline-flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" /> Verified
                         </span>
                       ) : (
-                        <span className="text-[#C81E1E] font-semibold">Required (Blocked)</span>
+                        <span className="text-[#F87171] font-semibold">Required (Blocked)</span>
                       )}
                     </span>
                     {!c.consent_verified && c.follow_up_status !== 'Closed' && (
@@ -398,7 +398,7 @@ export const SafeguardingVault: React.FC = () => {
                             'Consent documentation verified by Protection Officer.'
                           )
                         }
-                        className="px-2.5 py-1 text-[11px] font-medium rounded border border-[#E1E9F2] bg-white hover:bg-[#EEF3F9]"
+                        className="px-2.5 py-1 text-[11px] font-medium rounded border border-[#232B3B] bg-[#11151E] hover:bg-[#1B2231]"
                       >
                         Document Consent
                       </button>
@@ -415,13 +415,13 @@ export const SafeguardingVault: React.FC = () => {
           >
             <div className="space-y-2.5 text-[12px]">
               {SERVICE_DIRECTORY.map((srv) => (
-                <div key={srv.id} className="p-3 rounded-[10px] border border-[#E1E9F2] bg-[#F5F9FE]">
+                <div key={srv.id} className="p-3 rounded-[10px] border border-[#232B3B] bg-[#161B26]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-semibold text-[#0D2240]">{srv.facility_name} — {srv.city}</div>
+                    <div className="font-semibold text-[#F8FAFC]">{srv.facility_name} — {srv.city}</div>
                     <StatusLabel variant="amber" icon="warn">Verify Availability</StatusLabel>
                   </div>
-                  <div className="text-[11px] text-[#4A5F79] mt-1">{srv.services.join(' · ')}</div>
-                  <div className="text-[11px] text-[#5B6E87] mt-0.5 flex items-center gap-1">
+                  <div className="text-[11px] text-[#A5B4C9] mt-1">{srv.services.join(' · ')}</div>
+                  <div className="text-[11px] text-[#7C8DA6] mt-0.5 flex items-center gap-1">
                     <FileWarning className="w-3 h-3" />
                     Last check: {srv.last_verified} · {srv.contact_ref}
                   </div>
